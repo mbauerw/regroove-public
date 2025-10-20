@@ -10,6 +10,7 @@ import SpotifyPlayer from '@/components/SpotifyPlayer';
 import Logo from '@/components/Logo';
 import { SpotifyPlaylist } from '@/types';
 import PlaylistHero from '@/components/displays/PlaylistHero';
+import Hero from '@/components/front-page/Hero';
 
 export default function HomePage() {
   const { data: session, status } = useSession();
@@ -18,7 +19,7 @@ export default function HomePage() {
 
   // spotify widget player params
   const [playerLink, setPlayerLink] = useState("5ihDGnhQgMA0F0tk9fNLlA")
-  const [displayPlaylist, setDisplayPlaylist] =useState<SpotifyPlaylist>();
+  const [displayPlaylist, setDisplayPlaylist] = useState<SpotifyPlaylist>();
 
 
   useEffect(() => {
@@ -74,23 +75,26 @@ export default function HomePage() {
         </div>
       </nav>
 
-      {/* hero */}
+     
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-40 pb-16">
-        <div className="text-center">
+
+         {/* hero */}
+         <Hero playerLink={playerLink} session={session} />
+        {/* <div className="text-center">
           <h1 className="text-4xl md:text-6xl font-extrabold text-white mb-6">
             Always Fresh
             <span className="block">
               <span className="text-green-400">Spotify</span> <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">Playlists</span>
             </span>
           </h1>
-          
+
           <p className="text-xl md:text-2xl text-gray-300 mb-8 max-w-[800px] mx-auto">
-            ReGroove automatically finds songs based on your track history to ensure you only get the freshest tunes. 
+            ReGroove automatically finds songs based on your track history to ensure you only get the freshest tunes.
             Drop a playlist to get new songs from your favorite artists or choose a genre and let ReGroove do the rest. Let ReGroove find the songs you didn't know you wanted to hear.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <SpotifyPlayer trackId={playerLink}/> 
+            <SpotifyPlayer trackId={playerLink} />
             {session ? (
               // <Link
               //   href="/dashboard"
@@ -116,18 +120,19 @@ export default function HomePage() {
               </>
             )}
           </div>
+        </div> */}
 
-          {/* Drag and Drop Zone and playlist display */}
-          <div className='py-10 flex flex-col justify-center items-center'>
-            {displayPlaylist && 
-              <div>
-                <PlaylistHero playlist={displayPlaylist} handleChangeTrack={handleChangeTrack}/>
-              </div>}
+        {/* Drag and Drop Zone and playlist display */}
+        <div className='py-10 flex flex-col justify-center items-center'>
+          {displayPlaylist &&
+            <div>
+              <PlaylistHero playlist={displayPlaylist} handleChangeTrack={handleChangeTrack} />
+            </div>}
 
-            <SpotifyDropZone handleChangeTrack={handleChangeTrack} setDisplayPlaylist={setDisplayPlaylist} ></SpotifyDropZone>
+          <SpotifyDropZone handleChangeTrack={handleChangeTrack} setDisplayPlaylist={setDisplayPlaylist} ></SpotifyDropZone>
 
-          </div>
         </div>
+
 
         {/* features */}
         <div className="mt-20 grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -139,7 +144,7 @@ export default function HomePage() {
             </div>
             <h3 className="text-xl font-semibold text-white mb-2">Smart Playlist Creation</h3>
             <p className="text-gray-300">
-              Use advanced algorithms to create playlists based on your listening history, 
+              Use advanced algorithms to create playlists based on your listening history,
               mood, and music preferences.
             </p>
           </div>
@@ -152,7 +157,7 @@ export default function HomePage() {
             </div>
             <h3 className="text-xl font-semibold text-white mb-2">Music Analytics</h3>
             <p className="text-gray-300">
-              Get detailed insights into your music taste, discover patterns, 
+              Get detailed insights into your music taste, discover patterns,
               and explore new genres you might love.
             </p>
           </div>
@@ -165,7 +170,7 @@ export default function HomePage() {
             </div>
             <h3 className="text-xl font-semibold text-white mb-2">Spotify Integration</h3>
             <p className="text-gray-300">
-              Seamlessly connect with your Spotify account to access your music library 
+              Seamlessly connect with your Spotify account to access your music library
               and sync your created playlists.
             </p>
           </div>
