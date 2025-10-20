@@ -5,6 +5,7 @@ import SpotifyPlayer from "../SpotifyPlayer";
 import Link from "next/link";
 import { Session } from "next-auth";
 import { motion } from 'framer-motion';
+import MissionBlurb from "./MissionBlurb";
 
 interface HeroProps {
   playerLink: string;
@@ -13,9 +14,8 @@ interface HeroProps {
 
 const Hero: React.FC<HeroProps> = ({ playerLink, session }) => {
   return (
-    <div className="text-center">
-      <div className="flex flex-col gap-x-3 gap-y-2 text-4xl md:text-6xl font-extrabold mb-6 p-5">
-
+    <div className="text-center grid grid-rows-[5fr_2fr]">
+      <div className="flex flex-col gap-y-2 text-6xl md:text-7xl font-extrabold mb-6 items-center justify-center">
         {/* Always Fresh - slides up */}
         <motion.span
           initial={{ y: 30, opacity: 0 }}
@@ -60,25 +60,10 @@ const Hero: React.FC<HeroProps> = ({ playerLink, session }) => {
           </motion.span>
         </span>
       </div>
-
-      <motion.span
-        initial={{ y: 200, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{
-          duration: 2,
-          delay: 1.8,
-          ease: [0.25, 0.4, 0.25, 1]
-        }}
-        className="inline-block"
-      >
-        <p className="text-xl md:text-2xl text-gray-300 mb-8 max-w-[800px] mx-auto">
-          ReGroove automatically finds songs based on your track history to ensure you only get the freshest tunes.
-          Drop a playlist to get new songs from your favorite artists or choose a genre and let ReGroove do the rest. Let ReGroove find the songs you didn't know you wanted to hear.
-        </p>
-      </motion.span>
+      <MissionBlurb></MissionBlurb>
 
 
-      <div className="flex flex-col sm:flex-row gap-4 justify-center">
+      {/* <div className="flex flex-col sm:flex-row gap-4 justify-center">
         <SpotifyPlayer trackId={playerLink} />
         {session ? (
           <div></div>
@@ -94,11 +79,11 @@ const Hero: React.FC<HeroProps> = ({ playerLink, session }) => {
               href="/login"
               className="bg-gray-800/80 hover:bg-gray-700/80 text-white font-bold py-3 px-8 rounded-lg text-lg transition-colors backdrop-blur-sm border border-gray-700"
             >
-              Sign In
+              Sign Up
             </Link>
           </>
         )}
-      </div>
+      </div> */}
     </div>
   )
 }
