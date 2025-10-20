@@ -9,8 +9,16 @@ export async function GET(
 ) {
   const session = await getServerSession(authOptions);
   
-  if (!session?.spotifyAccessToken) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  let accessToken: string;
+  
+  if (session?.spotifyAccessToken) {
+    accessToken = session.spotifyAccessToken;
+  } else {
+    const tokenResponse = await fetch(
+      `${process.env.NEXTAUTH_URL}/api/spotify/app-token`
+    );
+    const tokenData = await tokenResponse.json();
+    accessToken = tokenData.access_token;
   }
 
   const { searchParams } = new URL(request.url);
@@ -20,7 +28,7 @@ export async function GET(
 
   try {
     const topTracks = await spotifyArtists.getArtistTopTracks(
-      session.spotifyAccessToken,
+      accessToken,
       id,
       market || undefined
     );

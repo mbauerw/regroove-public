@@ -21,7 +21,7 @@ interface UseSpotifyPlaylistsReturn {
   error: string | null;
 
   // Actions
-  fetchPlaylist: (playlistId: string) => Promise<void>;
+  fetchPlaylist: (playlistId: string) => Promise<SpotifyPlaylist | null>;
   fetchPlaylistItems: (
     playlistId: string,
     options?: { limit?: number; offset?: number }
@@ -61,8 +61,10 @@ export const useSpotifyPlaylists = (): UseSpotifyPlaylistsReturn => {
     try {
       const data = await playlistsAPI.getPlaylist(playlistId);
       setPlaylist(data);
+      return data;
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to fetch playlist');
+      return null;
     } finally {
       setLoading(false);
     }

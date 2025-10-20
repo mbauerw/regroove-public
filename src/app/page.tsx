@@ -8,6 +8,8 @@ import SpotifyDropZone from '@/components/SpotifyDropZone';
 import SpotifyPlayer from '@/components/SpotifyPlayer';
 
 import Logo from '@/components/Logo';
+import { SpotifyPlaylist } from '@/types';
+import PlaylistHero from '@/components/displays/PlaylistHero';
 
 export default function HomePage() {
   const { data: session, status } = useSession();
@@ -16,6 +18,7 @@ export default function HomePage() {
 
   // spotify widget player params
   const [playerLink, setPlayerLink] = useState("5ihDGnhQgMA0F0tk9fNLlA")
+  const [displayPlaylist, setDisplayPlaylist] =useState<SpotifyPlaylist>();
 
 
   useEffect(() => {
@@ -113,8 +116,15 @@ export default function HomePage() {
               </>
             )}
           </div>
+
+          {/* Drag and Drop Zone and playlist display */}
           <div className='py-10 flex flex-col justify-center items-center'>
-            <SpotifyDropZone handleChangeTrack={handleChangeTrack}></SpotifyDropZone>
+            {displayPlaylist && 
+              <div>
+                <PlaylistHero playlist={displayPlaylist} handleChangeTrack={handleChangeTrack}/>
+              </div>}
+
+            <SpotifyDropZone handleChangeTrack={handleChangeTrack} setDisplayPlaylist={setDisplayPlaylist} ></SpotifyDropZone>
 
           </div>
         </div>

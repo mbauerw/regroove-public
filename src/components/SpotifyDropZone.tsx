@@ -3,12 +3,15 @@ import { useSpotifyPlaylists, useSpotifyTracks } from '@/hooks';
 import { getPlaylistTracks } from '@/lib/parsers/parseSpotifyPlaylist';
 import CurrentUserPlaylistsTable from './displays/CurrentUserPlaylistsTable';
 import PlaylistTable from './displays/PlaylistTable';
+import PlaylistHero from './displays/PlaylistHero';
+import { SpotifyPlaylist } from '@/types';
 
 interface SpotifyDropZoneProps {
   handleChangeTrack: (trackId: string) => void;
+  setDisplayPlaylist: (displayPlaylist: SpotifyPlaylist) => void;
 }
 
-const SpotifyDropZone: React.FC<SpotifyDropZoneProps> = ({handleChangeTrack}) => {
+const SpotifyDropZone: React.FC<SpotifyDropZoneProps> = ({handleChangeTrack, setDisplayPlaylist}) => {
   // tracks hooks
     const {
       savedTracks,
@@ -37,9 +40,6 @@ const SpotifyDropZone: React.FC<SpotifyDropZoneProps> = ({handleChangeTrack}) =>
     clearData: clearPlaylistsData,
   } = useSpotifyPlaylists();
 
-  const [displayPlaylist, setDisplayPlaylist] = useState(false);
-
-
   const handleDrop = async (e: React.DragEvent<HTMLDivElement>) => {
     e.preventDefault();
     
@@ -48,15 +48,16 @@ const SpotifyDropZone: React.FC<SpotifyDropZoneProps> = ({handleChangeTrack}) =>
                 e.dataTransfer.getData('text/plain');
     
     if (url && url.includes('spotify.com')) {
-      // Extract the ID from the URL
-      // Example: https://open.spotify.com/track/3n3Ppam7vgaVa1iaRUc9Lp
       const spotifyId = url.split('/').pop()?.split('?')[0];
       if (!spotifyId) {
         console.log("couldn't get id");
         return;
       }
-      await fetchPlaylist(spotifyId);
+      const displayPlaylist = await fetchPlaylist(spotifyId);
       console.log('Spotify ID:', spotifyId);
+      if (displayPlaylist){
+        setDisplayPlaylist(displayPlaylist);
+      }    
     }
   };
 
@@ -71,16 +72,7 @@ const SpotifyDropZone: React.FC<SpotifyDropZoneProps> = ({handleChangeTrack}) =>
       className='h-[600px] w-[70%] bg-black rounded-2xl flex justify-center items-center'
     >
       <div className='w-[50%] h-[20%] bg-black border-2 border-dotted border-white z-50 flex justify-center items-center'>
-        {playlist ? ( 
-          <div>
-            <PlaylistTable playlist={playlist} handleChangeTrack={handleChangeTrack} />
-
-
-          </div>
-
-        ) : (<div><h1 className='text-white text-4xl'>Drop Playlist Here</h1></div>) }
-        
-
+        <div><h1 className='text-white text-4xl'>Drop Playlist Here</h1></div>
       </div>
     </div>
   );

@@ -10,7 +10,6 @@ export async function GET(
 ) {
   const session = await getServerSession(authOptions);
   
-  // Try to get user token, otherwise use app token
   let accessToken: string;
   
   if (session?.spotifyAccessToken) {
