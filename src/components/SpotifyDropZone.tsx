@@ -69,7 +69,7 @@ const SpotifyDropZone: React.FC<SpotifyDropZoneProps> = ({handleChangeTrack, set
     <div
       onDrop={handleDrop}
       onDragOver={handleDragOver}
-      className='h-[600px] w-[70%] bg-black rounded-2xl flex justify-center items-center'
+      className='h-[900px] w-[70%] bg-black rounded-2xl flex justify-center items-center'
     >
       <div className='w-[50%] h-[20%] bg-black border-2 border-dotted border-white z-50 flex justify-center items-center'>
         <div><h1 className='text-white text-4xl'>Drop Playlist Here</h1></div>

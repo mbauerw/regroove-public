@@ -78,10 +78,16 @@ export default function HomePage() {
       </nav>
 
 
-      <main className="mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-        <div className='h-full flex flex-col gap-y-20 pt-40'>
+      <main className="mx-auto h-full px-4 sm:px-6 lg:px-8 pb-16">
+        <div className='h-full flex flex-col gap-40 pt-40'>
           {/* hero */}
           <Hero playerLink={playerLink} session={session} />
+
+          <div className='pt-40'>
+            <HowItWorks ></HowItWorks>
+          </div>
+          
+
           {/* Drag and Drop Zone and playlist display */}
           <div className='py-10 flex flex-col justify-center items-center'>
             {displayPlaylist &&

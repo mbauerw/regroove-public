@@ -6,18 +6,18 @@ const MissionBlurb = () => {
   return (
     <div>
       <motion.span
-        initial={{ y: 100, opacity: 0 }}
-        whileInView={{ y:0, opacity: 1}}
+        initial={{ y: 30, opacity: 0 }}
+        whileInView={{ y: 0, opacity: 1}}
         viewport={{
           once: false,  // Animate every time
-          amount: 0.8   // Trigger when 80% visible
+          amount: 1   // Trigger when 80% visible
         }}
         transition={{
           duration: .6
         }}
         className="inline-block"
       >
-        <p className="text-xl md:text-2xl text-gray-300 mb-8 max-w-[800px] mx-auto">
+        <p className="text-3xl md:text-3xl text-gray-300 mb-8 max-w-[900px] mx-auto">
           ReGroove automatically finds songs based on your track history to ensure you only get the freshest tunes.
           Drop a playlist to get new songs from your favorite artists or choose a genre and let ReGroove do the rest. Let ReGroove find the songs you didn't know you wanted to hear.
         </p>

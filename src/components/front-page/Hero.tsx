@@ -14,12 +14,16 @@ interface HeroProps {
 
 const Hero: React.FC<HeroProps> = ({ playerLink, session }) => {
   return (
-    <div className="text-center grid grid-rows-[5fr_2fr]">
+    <div className="text-center grid gap-20 grid-rows-[5fr_2fr]">
       <div className="flex flex-col gap-y-2 text-6xl md:text-7xl font-extrabold mb-6 items-center justify-center">
         {/* Always Fresh - slides up */}
         <motion.span
           initial={{ y: 30, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
+          whileInView={{ y: 0, opacity: 1 }}
+          viewport={{
+            once: false,  // Animate every time
+            amount: .8   // Trigger when 80% visible
+          }}
           transition={{
             duration: 0.6,
             delay: 0.2,
@@ -34,7 +38,11 @@ const Hero: React.FC<HeroProps> = ({ playerLink, session }) => {
           {/* Spotify - slides from left */}
           <motion.span
             initial={{ x: -100, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
+            whileInView={{ x: 0, opacity: 1 }}
+          viewport={{
+            once: false,  // Animate every time
+            amount: .8   // Trigger when 80% visible
+          }}
             transition={{
               duration: 0.6,
               delay: 0.5,
@@ -48,7 +56,11 @@ const Hero: React.FC<HeroProps> = ({ playerLink, session }) => {
           {/* Playlists - slides from right */}
           <motion.span
             initial={{ x: 50, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
+            whileInView={{ x: 0, opacity: 1 }}
+          viewport={{
+            once: false,  // Animate every time
+            amount: .8   // Trigger when 80% visible
+          }}
             transition={{
               duration: 0.6,
               delay: 0.8,
