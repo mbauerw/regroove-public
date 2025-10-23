@@ -4,7 +4,7 @@ import { useSession } from 'next-auth/react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import SpotifyDropZone from '@/components/SpotifyDropZone';
+import SpotifyDropZone from '@/components/dropzone/SpotifyDropZone';
 import SpotifyPlayer from '@/components/SpotifyPlayer';
 
 import Logo from '@/components/Logo';
@@ -79,7 +79,7 @@ export default function HomePage() {
 
 
       <main className="mx-auto h-full px-4 sm:px-6 lg:px-8 pb-16">
-        <div className='h-full flex flex-col gap-40 pt-40'>
+        <div className='h-full flex flex-col pt-40'>
           {/* hero */}
           <Hero playerLink={playerLink} session={session} />
 

@@ -12,7 +12,7 @@ const HowItWorks = () => {
 
   return (
 
-    <div className="flex flex-col gap-y-4 justify-center items-center">
+    <div className="flex flex-col gap-y-4 justify-center items-center overflow-hidden">
       <motion.h2
         initial={{ y: 50, opacity: 0 }}
         whileInView={{ y: 0, opacity: 1 }}

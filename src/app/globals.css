@@ -82,3 +82,16 @@
 .font-serif { font-family: 'Times New Roman', Times, Georgia, serif; }
 .font-mono { font-family: 'Courier New', Courier, monospace; }
 .font-arial { font-family: Arial, Helvetica, sans-serif; }
+
+@keyframes spin-vinyl {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.vinyl-spin {
+  animation: spin-vinyl var(--speed, 20s) linear infinite;
+}
