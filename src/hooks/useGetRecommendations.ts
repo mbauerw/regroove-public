@@ -40,7 +40,7 @@ export const useGetRecommendations = () => {
     clearData: clearAlbumsData,
   } = useSpotifyAlbums();
 
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState<Error | null>(null);
 
   const [sourceTracks, setSourceTracks] = useState<MultipleTracks>();
@@ -61,7 +61,7 @@ export const useGetRecommendations = () => {
       setError(err as Error);
       return null;
     } finally {
-      setLoading(false);
+
     }
   }, [getPlaylistTracks]);
 
@@ -76,9 +76,11 @@ export const useGetRecommendations = () => {
   ): Promise<MultipleTracks | undefined> => {
     if (!tracks) {
       console.log("No source tracks available");
+      setLoading(false);
       return;
     }
 
+    setLoading(true);
 
      /* The problem is that one playlist could have 1000 tracks all from different albums. Need to sort
      top artists first. If artist instances over 3, source from albums. if not, source from top tracks */
@@ -121,7 +123,7 @@ export const useGetRecommendations = () => {
     const combinedTopTracks: MultipleTracks = { tracks: [] };
     
 
-    setLoading(true);
+    
 
     for (const album of albums.albums) {
       if (!album) continue;
@@ -175,7 +177,6 @@ export const useGetRecommendations = () => {
     const combinedTracks: MultipleTracks = { tracks: shuffleArray([...combinedTopTracks.tracks, ...botArtistTopTracks.tracks])};
 
     setError(null);
-    setLoading(false);
     setSourceAlbumTracks(combinedTracks);
     return combinedTracks;
   }, [fetchAlbumTracks, fetchSeveralTracks]);
@@ -212,11 +213,17 @@ export const useGetRecommendations = () => {
       tracks = loadInputTracks(inputTracks);
     }
       
-    if (!tracks) return;
+    if (!tracks){
+      setLoading(false);
+      return;
+    } 
 
     const recommendations = await fetchSourceTracks(tracks);
 
-    if (!recommendations) return;
+    if (!recommendations) {
+      setLoading(false);
+      return;
+    }
 
     console.log("\nThe Source artist from 'RECOMMENDATIONS' is:" + JSON.stringify(recommendations.tracks[0].artists[0]));
 
@@ -225,6 +232,7 @@ export const useGetRecommendations = () => {
     saveArtistsFromTracks(recommendations).catch(error => {
       console.error('Failed to save artists:', error);
     });
+    setLoading(false);
     return recommendations;
   }, [loadPlaylistTracks, fetchSourceTracks]);
 

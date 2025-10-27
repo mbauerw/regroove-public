@@ -28,9 +28,6 @@ const MultipleTracksTable: React.FC<MultipleTracksTableProps> = ({ tracks, handl
   const [albumName, setAlbumName] = useState<string>();
   const [displayAlbum, setDisplayAlbum] = useState<SpotifyAlbum>();
 
-  // refresh token
-  const { getAccessToken } = useSpotifyAuth();
-
   const handlePrevPage = () => {
     setCurrentPage(prev => Math.max(0, prev - 1));
   };

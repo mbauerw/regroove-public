@@ -4,7 +4,7 @@ import { getPlaylistTracks } from '@/lib/parsers/parseSpotifyPlaylist';
 import CurrentUserPlaylistsTable from '../displays/CurrentUserPlaylistsTable';
 import PlaylistTable from '../displays/PlaylistTable';
 import PlaylistHero from '../displays/PlaylistHero';
-import { SpotifyPlaylist } from '@/types';
+import { SpotifyImage, SpotifyPlaylist } from '@/types';
 import Image from "next/image"
 import VinylAnimation from './VinylAnimation';
 
@@ -42,12 +42,16 @@ const SpotifyDropZone: React.FC<SpotifyDropZoneProps> = ({ handleChangeTrack, se
     clearData: clearPlaylistsData,
   } = useSpotifyPlaylists();
 
+  const [isDragHovered, setIsDragHovered] = useState(false);
+
   const [isSpinning, setIsSpinning] = useState(false);
+  const [playlistImage, setPlaylistImage] = useState<SpotifyImage>();
 
   const handleDrop = async (e: React.DragEvent<HTMLDivElement>) => {
     e.preventDefault();
 
     setIsSpinning(true);
+    setIsDragHovered(false);
     // Get the URL data from the drag event
     const url = e.dataTransfer.getData('text/uri-list') ||
       e.dataTransfer.getData('text/plain');
@@ -62,21 +66,32 @@ const SpotifyDropZone: React.FC<SpotifyDropZoneProps> = ({ handleChangeTrack, se
       console.log('Spotify ID:', spotifyId);
       if (displayPlaylist) {
         setDisplayPlaylist(displayPlaylist);
+        setPlaylistImage(displayPlaylist.images[0]);
       }
     }
   };
 
   const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
     e.preventDefault(); // Required to allow drop
+
+    setIsDragHovered(true);
   };
+
+  const handleMouseLeave = (e: React.MouseEvent<HTMLDivElement>) => {
+    e.preventDefault();
+
+    setIsDragHovered(false);
+  }
 
   return (
     <div
       onDrop={handleDrop}
       onDragOver={handleDragOver}
-      className='h-[900px] w-[70%] rounded-2xl flex justify-center items-center'
+      onDragExit={handleMouseLeave}
+      onMouseLeave={handleMouseLeave}
+      className={`h-[900px] w-[70%] rounded-2xl flex justify-center items-center transition-all duration-1000 ${isDragHovered ? '-translate-y-5' : 'translate-y-0'}`}
     >
-     <VinylAnimation isSpinning={isSpinning} setIsSpinning={setIsSpinning}></VinylAnimation>
+     <VinylAnimation isSpinning={isSpinning} setIsSpinning={setIsSpinning} playlistImage={playlistImage}></VinylAnimation>
      
      
      {/*  <Image

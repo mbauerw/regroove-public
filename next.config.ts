@@ -4,9 +4,14 @@ const nextConfig = {
     // Enable if you need any experimental features
   },
   images: {
-    domains: ['i.scdn.co'], // Spotify image domains
+    domains: ['i.scdn.co'],
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'mosaic.scdn.co',
+      },
+    ],
   },
-  // Configure Next.js to work with 127.0.0.1
   async rewrites() {
     return [];
   },

@@ -65,7 +65,7 @@ const HowItWorks = () => {
           </div>
           <h3 className="text-xl font-semibold text-white mb-2">Choose a Playlist</h3>
           <p className="text-gray-300">
-            Drag and Drop a playlist directly from the Spotify App to ReGroove it, simple as that
+            Drag and Drop a playlist directly from the Spotify App onto the Vinyl Record below. If you want to ReGroove one of Spotify's recommended playlists, make a copy first by adding the songs to a new playlist and drop the copy.
           </p>
         </motion.div>
 

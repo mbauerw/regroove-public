@@ -2,14 +2,17 @@
 
 import React, { useRef, useEffect, useState } from 'react';
 import Image from 'next/image';
+import { SpotifyImage } from '@/types';
 
 interface VinylAnimationProps {
   isSpinning: boolean;
   setIsSpinning: (val: boolean) => void;
+  playlistImage: SpotifyImage | undefined;
 }
 
-const VinylAnimation: React.FC<VinylAnimationProps> = ({ isSpinning, setIsSpinning }) => {
+const VinylAnimation: React.FC<VinylAnimationProps> = ({ isSpinning, setIsSpinning, playlistImage }) => {
   const vinylRef = useRef<HTMLDivElement>(null);
+  const tonearmRef = useRef<HTMLDivElement>(null);
   const requestRef = useRef<number>(0);
   const rotationRef = useRef<number>(0);
   const speedRef = useRef<number>(0); // degrees per frame-ish
@@ -35,13 +38,13 @@ const VinylAnimation: React.FC<VinylAnimationProps> = ({ isSpinning, setIsSpinni
 
   // --- Handle start/stop changes ---
   useEffect(() => {
-    targetSpeedRef.current = isSpinning ? 2 : .2; // adjust 3 for faster spin, 0 to stop
+    targetSpeedRef.current = isSpinning ? 1.3 : 0; // adjust 3 for faster spin, 0 to stop
   }, [isSpinning]);
 
   const handleClick = () => setIsSpinning(!isSpinning);
 
   return (
-    <div className="flex items-center justify-center">
+    <div className="flex items-center justify-center bg-yellow-950 p-10 rounded-lg border border-neutral-300 outline-white outline-4 shadow shadow-black shadow-xl">
       <div className="relative cursor-pointer" onClick={handleClick}>
         {/* Glow effect behind the vinyl */}
         {isSpinning && (
@@ -49,29 +52,59 @@ const VinylAnimation: React.FC<VinylAnimationProps> = ({ isSpinning, setIsSpinni
         )}
 
         {/* Drop Zone */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
           <div
-            className={`h-20 w-80 bg-black border-2 border-dotted border-white flex justify-center items-center shadow-indigo-600 shadow-lg rounded-xl transition-all duration-1000 animate-bounce-medium  ${
-              isSpinning ? 'opacity-0' : 'opacity-100'
-            }`}
+            className={`h-20 w-80 bg-indigo-800/80 backdrop-blur-sm flex justify-center items-center rounded-xl transition-all duration-1000 animate-bounce-medium  ${isSpinning || playlistImage ? 'opacity-0' : 'opacity-100'
+              }`}
           >
-            <h1 className="text-white text-4xl">Drop Playlist Here</h1>
+            <h1 className="text-white  text-4xl">Drop Playlist Here</h1>
           </div>
         </div>
 
         {/* Vinyl record */}
-        <div
-          ref={vinylRef}
-          className="w-[80vw] h-[80vh] max-h-[80vw] max-w-[80vh]"
-          style={{ transformOrigin: 'center center' }}
-        >
-          <Image
-            src="/vinyl/vinyl-icon-crop.png"
-            alt="ReGroove Album"
-            width={800}
-            height={800}
-            className="object-contain w-full h-full"
-          />
+        <div className='relative'>
+
+          <div
+            ref={vinylRef}
+            className="w-[80vw] h-[80vh] max-h-[80vw] max-w-[80vh]"
+            style={{ transformOrigin: 'center center' }}
+          >
+            <Image
+              src="/vinyl/vinyl-icon-crop.png"
+              alt="ReGroove Album"
+              width={800}
+              height={800}
+              className="object-contain w-full h-full"
+            />
+            {playlistImage && 
+              <Image  
+                src={playlistImage.url}
+                alt="Playlist Image"
+                width={150}
+                height={150}
+                className='absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2'
+                ></Image>
+                }
+
+          </div>
+
+          {/* Tonearm */}
+          <div
+            ref={tonearmRef}
+            className='absolute -top-12 -right-5 z-50 w-[50%] h-[40%]'
+            style={{
+              transform: 'rotate(0deg)'
+            }}
+          >
+            <Image
+              src="/vinyl/tonearm-white-left.png"
+              alt="tonearm"
+              width={400}
+              height={400}
+              className="object-contain w-full h-full"
+            />
+
+          </div>
         </div>
 
         {/* Optional shadow */}

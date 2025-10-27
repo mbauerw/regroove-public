@@ -4,15 +4,17 @@ import { useSession } from 'next-auth/react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { useGetRecommendations } from '@/hooks/useGetRecommendations';
+
 import SpotifyDropZone from '@/components/dropzone/SpotifyDropZone';
 import SpotifyPlayer from '@/components/SpotifyPlayer';
-
 import Logo from '@/components/Logo';
-import { SpotifyPlaylist } from '@/types';
+import { MultipleTracks, SpotifyPlaylist } from '@/types';
 import PlaylistHero from '@/components/displays/PlaylistHero';
 import Hero from '@/components/front-page/Hero';
 import MissionBlurb from '@/components/front-page/MissionBlurb';
 import HowItWorks from '@/components/front-page/HowItWorks';
+import MultipleTracksTable from '@/components/displays/MultipleTracksTable';
 
 export default function HomePage() {
   const { data: session, status } = useSession();
@@ -22,6 +24,9 @@ export default function HomePage() {
   // spotify widget player params
   const [playerLink, setPlayerLink] = useState("5ihDGnhQgMA0F0tk9fNLlA")
   const [displayPlaylist, setDisplayPlaylist] = useState<SpotifyPlaylist>();
+  const [recommendations, setRecommendations] = useState<MultipleTracks>();
+
+  const { loading: recommendationsLoading, error: recommendationsError, getRecommendations } = useGetRecommendations();
 
 
   useEffect(() => {
@@ -38,6 +43,24 @@ export default function HomePage() {
     const cleanTrack = track.split('?')[0].trim();
     setPlayerLink(cleanTrack);
   }
+
+  useEffect(() => {
+    if (!displayPlaylist) return;
+
+    const getRecommends = async () => {
+      try {
+        const recommends: MultipleTracks | undefined = await getRecommendations(displayPlaylist);
+        setRecommendations(recommends);
+        console.log("Fetched recommends");
+      } catch (err) {
+        console.log("couldn't get recommends");
+        return null;
+      }
+    }
+
+    getRecommends();
+
+  }, [displayPlaylist])
 
   return (
     <div className="min-h-screen bg-neutral-900">
@@ -86,16 +109,40 @@ export default function HomePage() {
           <div className='pt-40'>
             <HowItWorks ></HowItWorks>
           </div>
-          
+
 
           {/* Drag and Drop Zone and playlist display */}
           <div className='py-10 flex flex-col justify-center items-center'>
+
+            <SpotifyDropZone handleChangeTrack={handleChangeTrack} setDisplayPlaylist={setDisplayPlaylist} ></SpotifyDropZone>
+
+
+
+            {recommendationsLoading && (
+              <div className="flex items-center justify-center py-8 px-4">
+                <div className="bg-gray-400 rounded-lg shadow-sm border border-gray-200 p-8 flex flex-col items-center gap-3">
+                  <h1 className="text-3xl font-semibold text-black animate-pulse">
+                    ReGrooving...
+                  </h1>
+                </div>
+              </div>
+            )}
+            {recommendationsError &&
+              <div>
+                <h1>Problem Loading Recommendations</h1>
+              </div>}
+
+            {recommendations &&
+              <div>
+                <MultipleTracksTable tracks={recommendations} handleChangeTrack={handleChangeTrack} />
+              </div>
+            }
             {displayPlaylist &&
               <div>
                 <PlaylistHero playlist={displayPlaylist} handleChangeTrack={handleChangeTrack} />
-              </div>}
+              </div>
+            }
 
-            <SpotifyDropZone handleChangeTrack={handleChangeTrack} setDisplayPlaylist={setDisplayPlaylist} ></SpotifyDropZone>
 
           </div>
 
@@ -117,7 +164,7 @@ export default function HomePage() {
 
             <div className="bg-gray-900/60 backdrop-blur-md rounded-lg p-6 border border-gray-800">
               <div className="w-12 h-12 bg-cyan-600 rounded-lg flex items-center justify-center mb-4">
-                <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-6 eh-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
                 </svg>
               </div>
@@ -142,8 +189,8 @@ export default function HomePage() {
             </div>
           </div>
 
-        
-          
+
+
           {/* Call to Action */}
           <div className="mt-20 text-center">
             <h2 className="text-3xl font-bold text-white mb-4">Ready to Get Started?</h2>

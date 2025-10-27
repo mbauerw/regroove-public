@@ -6,8 +6,16 @@ import { spotifyTracks } from '@/services/spotify-api/tracks';
 export async function GET(request: Request) {
   const session = await getServerSession(authOptions);
   
-  if (!session?.spotifyAccessToken) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  let accessToken: string;
+  
+  if (session?.spotifyAccessToken) {
+    accessToken = session.spotifyAccessToken;
+  } else {
+    const tokenResponse = await fetch(
+      `${process.env.NEXTAUTH_URL}/api/spotify/app-token`
+    );
+    const tokenData = await tokenResponse.json();
+    accessToken = tokenData.access_token;
   }
 
   const { searchParams } = new URL(request.url);
@@ -20,7 +28,7 @@ export async function GET(request: Request) {
 
   try {
     const tracks = await spotifyTracks.getSeveralTracks(
-      session.spotifyAccessToken,
+      accessToken,
       ids.split(','),
       market || undefined
     );
