@@ -1,7 +1,8 @@
 import { useState, useCallback } from 'react';
 import { spotifyArtists } from '@/services/spotify-api/artists';
-import type { SpotifyArtist, ArtistAlbums, MultipleTracks } from '@/types';
+import type { SpotifyArtist, ArtistAlbums, MultipleTracks, CreatePlaylistData } from '@/types';
 import { useSpotifyContext } from '@/contexts/SpotifyContext';
+import { useSpotifyPlaylists } from './useSpotifyPlaylists';
 
 /*
 funcs
@@ -12,3 +13,21 @@ funcs
 
 */
 
+export const useCreatePlaylist = () => {
+
+  const {
+    createdPlaylist,
+    addItemsResponse,
+    loading,
+    error,
+    createPlaylist,
+    addItemsToPlaylist,
+  } = useSpotifyPlaylists();
+
+  const createNewPlaylist = useCallback( async (data: CreatePlaylistData) => {
+
+    
+
+  }, [])
+
+}

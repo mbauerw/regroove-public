@@ -1,4 +1,3 @@
-// src/lib/auth.ts
 import NextAuth, { NextAuthOptions } from 'next-auth'
 import GoogleProvider from 'next-auth/providers/google'
 import SpotifyProvider from 'next-auth/providers/spotify'
@@ -17,7 +16,7 @@ export const authOptions: NextAuthOptions = {
       clientSecret: process.env.SPOTIFY_CLIENT_SECRET!,
       authorization: {
         params: {
-          scope: 'user-read-private user-read-email playlist-read-private playlist-modify-private user-library-read user-follow-read user-read-recently-played'
+          scope: 'user-read-email playlist-read-private playlist-modify-private playlist-modify-public user-library-read user-follow-read user-read-recently-played'
         }
       }
     }),
