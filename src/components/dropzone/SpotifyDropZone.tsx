@@ -7,6 +7,7 @@ import PlaylistHero from '../displays/PlaylistHero';
 import { SpotifyImage, SpotifyPlaylist } from '@/types';
 import Image from "next/image"
 import VinylAnimation from './VinylAnimation';
+import { withSpotifyScopes } from '@/hooks/useSpotifyScopes';
 
 interface SpotifyDropZoneProps {
   handleChangeTrack: (trackId: string) => void;
@@ -89,8 +90,8 @@ const SpotifyDropZone: React.FC<SpotifyDropZoneProps> = ({ handleChangeTrack, se
       onDragOver={handleDragOver}
       onDragExit={handleMouseLeave}
       onMouseLeave={handleMouseLeave}
-      className={`h-[900px] w-[70%] rounded-2xl flex justify-center items-center transition-all duration-1000 ${isDragHovered ? '-translate-y-5' : 'translate-y-0'}`}
-    >
+      className={`h-[85vh] w-[85vh] p-12 rounded-2xl flex justify-center items-center transition-transform duration-1000 border-4 border-dotted border-white ${isDragHovered ? '-translate-y-5' : 'translate-y-0'} ${!isSpinning ? 'border-white' : ' border-transparent'}`}
+      >
      <VinylAnimation isSpinning={isSpinning} setIsSpinning={setIsSpinning} playlistImage={playlistImage}></VinylAnimation>
      
      
@@ -107,4 +108,7 @@ const SpotifyDropZone: React.FC<SpotifyDropZoneProps> = ({ handleChangeTrack, se
   );
 }
 
-export default SpotifyDropZone;
+export default withSpotifyScopes(
+  SpotifyDropZone,
+  'managePlaylists'
+);

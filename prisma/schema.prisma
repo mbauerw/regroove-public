@@ -29,6 +29,7 @@ model User {
   spotifyAccessToken  String?
   spotifyRefreshToken String?
   spotifyTokenExpiry  DateTime?
+  spotifyScopes       String[]  @default([])
 
   // Relationships
   playlistHistory   PlaylistHistory[]

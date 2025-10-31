@@ -7,6 +7,7 @@ declare module "next-auth" {
     spotifyTokenExpires?: number
     user: {
       id: string
+      spotifyScopes?: string[] // Add scopes to user
     } & DefaultSession["user"]
   }
 
@@ -21,5 +22,6 @@ declare module "next-auth/jwt" {
     spotifyAccessToken?: string
     spotifyRefreshToken?: string
     spotifyTokenExpires?: number
+    spotifyScopes?: string[] // Add scopes to JWT
   }
 }

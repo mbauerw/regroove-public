@@ -4,6 +4,13 @@ import SpotifyProvider from 'next-auth/providers/spotify'
 import CredentialsProvider from 'next-auth/providers/credentials'
 import { prisma } from '@/lib/prisma'
 import bcrypt from 'bcryptjs'
+import { SPOTIFY_SCOPES, formatScopesForAuth, parseScopesFromString } from '@/lib/scopes'
+
+// Minimal required scopes for basic authentication
+const BASIC_SCOPES = formatScopesForAuth([
+  SPOTIFY_SCOPES.USER_READ_EMAIL,
+  SPOTIFY_SCOPES.USER_READ_PRIVATE,
+]);
 
 export const authOptions: NextAuthOptions = {
   providers: [
@@ -16,7 +23,7 @@ export const authOptions: NextAuthOptions = {
       clientSecret: process.env.SPOTIFY_CLIENT_SECRET!,
       authorization: {
         params: {
-          scope: 'user-read-email playlist-read-private playlist-modify-private playlist-modify-public user-library-read user-follow-read user-read-recently-played'
+          scope: BASIC_SCOPES,
         }
       }
     }),
@@ -73,6 +80,7 @@ export const authOptions: NextAuthOptions = {
       }
     })
   ],
+  debug: true,
   pages: {
     signIn: '/login',
     error: '/login',
@@ -85,6 +93,12 @@ export const authOptions: NextAuthOptions = {
             where: { email: user.email! }
           })
 
+          // Parse the granted scopes from the account
+          const grantedScopes = account.scope ? 
+            parseScopesFromString(account.scope) : [];
+
+          console.log("THE GRANTED SCOPES ARE: " + grantedScopes);
+
           if (!existingUser) {
             const newUser = await prisma.user.create({
               data: {
@@ -95,6 +109,7 @@ export const authOptions: NextAuthOptions = {
                 spotifyAccessToken: account.access_token,
                 spotifyRefreshToken: account.refresh_token,
                 spotifyTokenExpiry: account.expires_at ? new Date(account.expires_at * 1000) : null,
+                spotifyScopes: grantedScopes, // Store granted scopes
               }
             })
             user.id = newUser.id
@@ -106,6 +121,7 @@ export const authOptions: NextAuthOptions = {
                 spotifyAccessToken: account.access_token,
                 spotifyRefreshToken: account.refresh_token,
                 spotifyTokenExpiry: account.expires_at ? new Date(account.expires_at * 1000) : null,
+                spotifyScopes: grantedScopes, // Update granted scopes
                 name: user.name,
                 image: user.image,
               }
@@ -151,26 +167,43 @@ export const authOptions: NextAuthOptions = {
         token.id = user.id
       }
 
-      // Store Spotify tokens in JWT when user signs in with Spotify
+      // Store Spotify tokens and scopes in JWT when user signs in with Spotify
       if (account?.provider === 'spotify') {
         token.spotifyAccessToken = account.access_token
         token.spotifyRefreshToken = account.refresh_token
         token.spotifyTokenExpires = account.expires_at
+        token.spotifyScopes = account.scope ? parseScopesFromString(account.scope) : []
+      }
+
+      // On subsequent requests, load scopes from database if not in token
+      if (!token.spotifyScopes && token.id) {
+        try {
+          const user = await prisma.user.findUnique({
+            where: { id: token.id as string },
+            select: { spotifyScopes: true }
+          });
+          token.spotifyScopes = user?.spotifyScopes || [];
+        } catch (error) {
+          console.error('Error loading scopes:', error);
+        }
       }
 
       return token
     },
     async session({ session, token }) {
-      // Add user id to session - use token.id instead of token.sub for consistency
+      // Add user id to session
       if (session.user && token.id) {
-        session.user.id = token.id
+        session.user.id = token.id as string
       }
       
-      // Add Spotify token info to session
+      // Add Spotify info to session
       session.spotifyAccessToken = token.spotifyAccessToken as string | undefined
       session.spotifyTokenExpires = token.spotifyTokenExpires as number | undefined
+      session.user.spotifyScopes = token.spotifyScopes as string[] || []
       
       return session
     }
   }
 }
+
+
