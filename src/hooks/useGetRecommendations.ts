@@ -119,7 +119,7 @@ export const useGetRecommendations = () => {
     const albums = getMultipleTrackAlbums(topTracks);
     const botArtistTopTracks: MultipleTracks = await getMultipleArtistsRandomTopTrack(botArtists);
     
-    let numberOfTracksToSelect = 2;
+    let numberOfTracksToSelect = 1;
     const combinedTopTracks: MultipleTracks = { tracks: [] };
     
 

@@ -23,6 +23,8 @@ export default function HomePage() {
 
   // spotify widget player params
   const [playerLink, setPlayerLink] = useState("5ihDGnhQgMA0F0tk9fNLlA")
+  const [playerExpand, setPlayerExpand] = useState(false);
+  const [expandClickCount, setExpandClickCount] = useState(0);
   const [displayPlaylist, setDisplayPlaylist] = useState<SpotifyPlaylist>();
   const [recommendations, setRecommendations] = useState<MultipleTracks>();
 
@@ -43,6 +45,34 @@ export default function HomePage() {
     const cleanTrack = track.split('?')[0].trim();
     setPlayerLink(cleanTrack);
   }
+
+  const handlePlayerClick = (e: React.MouseEvent) => {
+    const target = e.target as HTMLElement;
+    if (target.tagName === 'IFRAME' || target.closest('iframe')) {
+      console.log("Sup clicksy")
+      return;
+    }
+
+    console.log("Player Click");
+    const newCount = expandClickCount + 1;
+    
+    if (newCount >= 1) {
+      setPlayerExpand(prev => !prev);
+      setExpandClickCount(0);
+    } else {
+      setExpandClickCount(newCount);
+    }
+  }
+
+  // click reset
+  useEffect(() => {
+    if (expandClickCount > 0) {
+      const timer = setTimeout(() => {
+        setExpandClickCount(0);
+      }, 1000);
+      return () => clearTimeout(timer);
+    }
+  }, [expandClickCount]);
 
   useEffect(() => {
     if (!displayPlaylist) return;
@@ -102,6 +132,7 @@ export default function HomePage() {
 
 
       <main className="mx-auto h-full px-4 sm:px-6 lg:px-8 pb-16">
+
         <div className='h-full flex flex-col pt-40'>
           {/* hero */}
           <Hero playerLink={playerLink} session={session} />
@@ -112,9 +143,22 @@ export default function HomePage() {
 
 
           {/* Drag and Drop Zone and playlist display */}
-          <div className='py-10 flex flex-col justify-center items-center'>
+          <div className='py-20 flex flex-col justify-center items-center relative'>
 
             <SpotifyDropZone handleChangeTrack={handleChangeTrack} setDisplayPlaylist={setDisplayPlaylist} ></SpotifyDropZone>
+
+            <div
+              
+              className={`fixed h-auto top-20 z-50 hover:cursor-pointer transition-all duration-1000 ease-in-out ${
+                playerExpand ? 'left-0' : '-left-[350px]'
+              } ${expandClickCount === 1 ? 'ring-2 ring-green-400' : ''}`}
+              style={{ width: '400px' }}
+            >
+              <div onClick={handlePlayerClick} className='absolute right-0 z-100 hover:cursor-pointer h-[100px] w-[74%] '></div>
+              <SpotifyPlayer trackId={playerLink} width={400} height={160} className='z-40' />
+            </div>
+
+
 
 
 

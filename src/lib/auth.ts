@@ -24,8 +24,18 @@ export const authOptions: NextAuthOptions = {
       authorization: {
         params: {
           scope: BASIC_SCOPES,
+          // We'll override this dynamically if needed
         }
-      }
+      },
+      // This is the key - we can customize the authorization URL
+      async profile(profile, tokens) {
+        return {
+          id: profile.id,
+          name: profile.display_name,
+          email: profile.email,
+          image: profile.images?.[0]?.url,
+        }
+      },
     }),
     CredentialsProvider({
       name: "credentials",
@@ -88,18 +98,23 @@ export const authOptions: NextAuthOptions = {
   callbacks: {
     async signIn({ user, account, profile }) {
       try {
+        console.log('🔵 SignIn callback triggered for provider:', account?.provider);
+        
         if (account?.provider === 'spotify') {
-          const existingUser = await prisma.user.findUnique({
-            where: { email: user.email! }
-          })
-
           // Parse the granted scopes from the account
           const grantedScopes = account.scope ? 
             parseScopesFromString(account.scope) : [];
-
-          console.log("THE GRANTED SCOPES ARE: " + grantedScopes);
-
+    
+          console.log('🔵 Spotify sign-in detected');
+          console.log('📋 Granted scopes from OAuth:', grantedScopes);
+          console.log('📧 User email:', user.email);
+    
+          const existingUser = await prisma.user.findUnique({
+            where: { email: user.email! }
+          })
+    
           if (!existingUser) {
+            console.log('🆕 Creating new user');
             const newUser = await prisma.user.create({
               data: {
                 email: user.email!,
@@ -109,30 +124,66 @@ export const authOptions: NextAuthOptions = {
                 spotifyAccessToken: account.access_token,
                 spotifyRefreshToken: account.refresh_token,
                 spotifyTokenExpiry: account.expires_at ? new Date(account.expires_at * 1000) : null,
-                spotifyScopes: grantedScopes, // Store granted scopes
+                spotifyScopes: grantedScopes,
               }
             })
             user.id = newUser.id
+            console.log('✅ Created new Spotify user:', {
+              id: newUser.id,
+              email: newUser.email,
+              scopes: newUser.spotifyScopes
+            });
           } else {
-            await prisma.user.update({
+            console.log('🔄 Updating existing user:', existingUser.id);
+            console.log('📋 Previous scopes in DB:', existingUser.spotifyScopes);
+            
+            // MERGE SCOPES: Keep all unique scopes from both existing and newly granted
+            const existingScopes = existingUser.spotifyScopes || [];
+            const allScopes = [...new Set([...existingScopes, ...grantedScopes])];
+            
+            console.log('🔄 Merging scopes:', {
+              existing: existingScopes,
+              granted: grantedScopes,
+              merged: allScopes
+            });
+            
+            const updatedUser = await prisma.user.update({
               where: { id: existingUser.id },
               data: {
                 spotifyId: account.providerAccountId,
                 spotifyAccessToken: account.access_token,
                 spotifyRefreshToken: account.refresh_token,
                 spotifyTokenExpiry: account.expires_at ? new Date(account.expires_at * 1000) : null,
-                spotifyScopes: grantedScopes, // Update granted scopes
+                spotifyScopes: allScopes, // Merged scopes - never lose permissions
                 name: user.name,
                 image: user.image,
               }
             })
             user.id = existingUser.id
+            
+            console.log('✅ Updated existing user:', {
+              id: updatedUser.id,
+              email: updatedUser.email,
+              oldScopes: existingUser.spotifyScopes,
+              newScopes: updatedUser.spotifyScopes,
+              scopesChanged: JSON.stringify(existingUser.spotifyScopes) !== JSON.stringify(updatedUser.spotifyScopes),
+              scopesAdded: allScopes.length > existingScopes.length
+            });
+    
+            // Verify the update actually persisted
+            const verifyUser = await prisma.user.findUnique({
+              where: { id: existingUser.id },
+              select: { spotifyScopes: true }
+            });
+            console.log('🔍 Verification - scopes in DB:', verifyUser?.spotifyScopes);
           }
         } else if (account?.provider === 'google') {
+          console.log('🔵 Google sign-in detected');
+          
           const existingUser = await prisma.user.findUnique({
             where: { email: user.email! }
           })
-
+    
           if (!existingUser) {
             const newUser = await prisma.user.create({
               data: {
@@ -152,45 +203,120 @@ export const authOptions: NextAuthOptions = {
               }
             })
             user.id = existingUser.id
+            console.log('✅ Updated Google user:', existingUser.email)
           }
         }
-
+    
         return true
       } catch (error) {
-        console.error('Error in signIn callback:', error)
+        console.error('❌ Error in signIn callback:', error)
         return false
       }
     },
-    async jwt({ token, user, account }) {
+    
+    async jwt({ token, user, account, trigger, session }) {
+      console.log('🔵 JWT callback triggered:', { 
+        trigger, 
+        hasUser: !!user, 
+        hasAccount: !!account,
+        provider: account?.provider 
+      });
+    
       // If user object exists (sign in), add id to token
       if (user) {
         token.id = user.id
+        console.log('🔵 Added user ID to token:', token.id);
       }
-
+    
       // Store Spotify tokens and scopes in JWT when user signs in with Spotify
       if (account?.provider === 'spotify') {
+        const newScopes = account.scope ? parseScopesFromString(account.scope) : [];
+        
+        console.log('🔵 Updating JWT with Spotify data');
+        console.log('📋 New scopes from account:', newScopes);
+        
         token.spotifyAccessToken = account.access_token
         token.spotifyRefreshToken = account.refresh_token
         token.spotifyTokenExpires = account.expires_at
-        token.spotifyScopes = account.scope ? parseScopesFromString(account.scope) : []
+        token.spotifyScopes = newScopes
+        
+        console.log('✅ JWT updated with scopes:', token.spotifyScopes);
       }
-
-      // On subsequent requests, load scopes from database if not in token
-      if (!token.spotifyScopes && token.id) {
+    
+      // CRITICAL FIX: Always reload from database when update is triggered
+      if (trigger === 'update' && token.id) {
+        console.log('🔄 Session update triggered, reloading scopes from database');
+        try {
+          const user = await prisma.user.findUnique({
+            where: { id: token.id as string },
+            select: { 
+              spotifyScopes: true,
+              spotifyAccessToken: true,
+              spotifyTokenExpiry: true,
+            }
+          });
+          
+          if (user) {
+            token.spotifyScopes = user.spotifyScopes || [];
+            token.spotifyAccessToken = user.spotifyAccessToken || undefined;
+            if (user.spotifyTokenExpiry) {
+              token.spotifyTokenExpires = Math.floor(user.spotifyTokenExpiry.getTime() / 1000);
+            }
+            console.log('✅ Reloaded scopes from DB:', token.spotifyScopes);
+          }
+        } catch (error) {
+          console.error('❌ Error reloading scopes from database:', error);
+        }
+      }
+    
+      // NEW: On EVERY request, compare DB scopes with token scopes and reload if different
+      // This ensures we catch scope updates even when trigger !== 'update'
+      if (token.id && token.spotifyScopes) {
         try {
           const user = await prisma.user.findUnique({
             where: { id: token.id as string },
             select: { spotifyScopes: true }
           });
-          token.spotifyScopes = user?.spotifyScopes || [];
+          
+          const dbScopes = user?.spotifyScopes || [];
+          const tokenScopes = token.spotifyScopes as string[];
+          
+          // Check if scopes are different
+          const scopesChanged = JSON.stringify(dbScopes.sort()) !== JSON.stringify(tokenScopes.sort());
+          
+          if (scopesChanged) {
+            console.log('🔄 Scopes mismatch detected, updating from DB');
+            console.log('📋 Token scopes:', tokenScopes);
+            console.log('📋 DB scopes:', dbScopes);
+            token.spotifyScopes = dbScopes;
+            console.log('✅ Token scopes updated to match DB');
+          }
         } catch (error) {
-          console.error('Error loading scopes:', error);
+          console.error('❌ Error checking scope mismatch:', error);
         }
       }
-
+    
+      // On initial requests, load scopes from database if not in token
+      if (!token.spotifyScopes && token.id) {
+        try {
+          console.log('🔍 Loading scopes from database for user:', token.id);
+          const user = await prisma.user.findUnique({
+            where: { id: token.id as string },
+            select: { spotifyScopes: true }
+          });
+          token.spotifyScopes = user?.spotifyScopes || [];
+          console.log('📋 Loaded scopes from DB:', token.spotifyScopes);
+        } catch (error) {
+          console.error('❌ Error loading scopes from database:', error);
+        }
+      }
+    
       return token
     },
+    
     async session({ session, token }) {
+      console.log('🔵 Session callback triggered');
+
       // Add user id to session
       if (session.user && token.id) {
         session.user.id = token.id as string
@@ -201,9 +327,9 @@ export const authOptions: NextAuthOptions = {
       session.spotifyTokenExpires = token.spotifyTokenExpires as number | undefined
       session.user.spotifyScopes = token.spotifyScopes as string[] || []
       
+      console.log('📋 Session scopes:', session.user.spotifyScopes);
+      
       return session
     }
   }
 }
-
-

@@ -8,6 +8,7 @@ interface SpotifyPlayerProps {
   width?: string | number;
   height?: string | number;
   theme?: 'dark' | 'light'; // Note: only 'dark' is officially supported
+  className?: string;
 }
 
 declare global {
@@ -21,7 +22,8 @@ const SpotifyPlayer: React.FC<SpotifyPlayerProps> = ({
   trackId, 
   width = '50%', 
   height = '160',
-  theme = 'dark'
+  theme = 'dark',
+  className = ''
 }) => {
   const embedRef = useRef<HTMLDivElement>(null);
   const controllerRef = useRef<any>(null);
@@ -87,10 +89,10 @@ const SpotifyPlayer: React.FC<SpotifyPlayerProps> = ({
   }, [trackId]);
 
   return (
-    <div 
+    <div
       ref={embedRef} 
       id="spotify-embed"
-      className="rounded-lg overflow-hidden shadow-lg" // Add custom styling here
+      className={`rounded-lg shadow-lg ${className}`} // Add custom styling here
     />
   );
 };

@@ -8,9 +8,10 @@ interface VinylAnimationProps {
   isSpinning: boolean;
   setIsSpinning: (val: boolean) => void;
   playlistImage: SpotifyImage | undefined;
+  className?: string;
 }
 
-const VinylAnimation: React.FC<VinylAnimationProps> = ({ isSpinning, setIsSpinning, playlistImage }) => {
+const VinylAnimation: React.FC<VinylAnimationProps> = ({ isSpinning, setIsSpinning, playlistImage, className }) => {
   const vinylRef = useRef<HTMLDivElement>(null);
   const tonearmRef = useRef<HTMLDivElement>(null);
   const requestRef = useRef<number>(0);
@@ -41,22 +42,13 @@ const VinylAnimation: React.FC<VinylAnimationProps> = ({ isSpinning, setIsSpinni
   const handleClick = () => setIsSpinning(!isSpinning);
 
   return (
-    <div className=" flex items-center justify-center bg-yellow-950 p-10 rounded-lg border border-neutral-300 outline-white outline-4 shadow shadow-black shadow-xl">
-      <div className="relative cursor-pointer w-full h-full" onClick={handleClick}>
+    <div className={`aspect-square w-full max-w-full max-h-full flex items-center justify-center bg-yellow-950 p-10 rounded-lg border border-neutral-300 outline-white outline-4 shadow shadow-black shadow-xl`}>
+      
+      <div className="relative cursor-pointer " onClick={handleClick}>
         {/* Glow effect behind the vinyl */}
         {isSpinning && (
           <div className="absolute inset-0 blur-2xl opacity-50 bg-pink-500 rounded-full animate-pulse"></div>
         )}
-
-        {/* Drop Zone Text */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
-          <div
-            className={`h-20 !w-60 bg-indigo-800/90 backdrop-blur-sm flex justify-center items-center rounded-xl transition-all duration-1000   ${isSpinning || playlistImage ? 'opacity-0' : 'opacity-100 border border-4 border-dotted'
-              }`}
-          >
-            <h1 className="text-white text-center tracking-wide text-wrap  text-3xl">Drag & Drop Playlist Here</h1>
-          </div>
-        </div>
 
         {/* Vinyl record */}
         <div className='relative '>
@@ -69,9 +61,9 @@ const VinylAnimation: React.FC<VinylAnimationProps> = ({ isSpinning, setIsSpinni
             <Image
               src="/vinyl/vinyl-icon-crop.png"
               alt="ReGroove Album"
-              width={1200}
-              height={1200}
-              className="object-contain w-full h-full"
+              width={800}
+              height={800}
+              className="object-contain "
             />
             {playlistImage && 
               <Image  

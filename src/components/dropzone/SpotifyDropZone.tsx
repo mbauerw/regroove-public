@@ -90,12 +90,23 @@ const SpotifyDropZone: React.FC<SpotifyDropZoneProps> = ({ handleChangeTrack, se
       onDragOver={handleDragOver}
       onDragExit={handleMouseLeave}
       onMouseLeave={handleMouseLeave}
-      className={`h-[85vh] w-[85vh] p-12 rounded-2xl flex justify-center items-center transition-transform duration-1000 border-4 border-dotted border-white ${isDragHovered ? '-translate-y-5' : 'translate-y-0'} ${!isSpinning ? 'border-white' : ' border-transparent'}`}
-      >
-     <VinylAnimation isSpinning={isSpinning} setIsSpinning={setIsSpinning} playlistImage={playlistImage}></VinylAnimation>
-     
-     
-     {/*  <Image
+      className={`h-full w-full max-w-[700px] relative rounded-2xl flex flex-col justify-center items-center transition-all duration-1000 border-4 border-dotted border-white ${isDragHovered ? '-translate-y-5' : 'translate-y-0'} ${isSpinning || playlistImage ? '!border-transparent ' : ' border-white'}`}
+    >
+      {/* Drop Zone Text */}
+      <div className="flex items-center w-full p-10 justify-center z-20">
+        <div
+          className={`h-20 !w-60 bg-indigo-800/90 backdrop-blur-sm flex justify-center items-center rounded-xl transition-all duration-1000   ${isSpinning || playlistImage ? 'opacity-0' : 'opacity-100 border border-4 border-dotted'
+            }`}
+        >
+          <h1 className="text-white text-center tracking-wide text-wrap  text-3xl">Drag & Drop Playlist Here</h1>
+        </div>
+      </div>
+      <div className='px-20 pb-20 col-span-1 row-span-1 w-full h-full flex items-center justify-center'>
+        <VinylAnimation isSpinning={isSpinning} setIsSpinning={setIsSpinning} playlistImage={playlistImage} className=''></VinylAnimation>
+      </div>
+
+
+      {/*  <Image
         src="/vinyl/vinyl-icon.png"
         alt="ReGroove Album"
         width={900}

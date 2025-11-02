@@ -4,6 +4,7 @@ import { Music } from 'lucide-react';
 import { IoIosMusicalNotes} from "react-icons/io";
 import { FaSpotify, FaHeadphonesAlt } from "react-icons/fa";
 import { ImHeadphones } from "react-icons/im";
+import Image from "next/image"
 
 
 
@@ -12,7 +13,7 @@ const HowItWorks = () => {
 
   return (
 
-    <div className="flex flex-col gap-y-4 justify-center items-center overflow-hidden">
+    <div className="flex flex-col gap-y-4 justify-center items-center overflow-hidden py-10">
       <motion.h2
         initial={{ y: 50, opacity: 0 }}
         whileInView={{ y: 0, opacity: 1 }}
@@ -63,9 +64,9 @@ const HowItWorks = () => {
           <div className="w-16 h-16 bg-green-700 rounded-full flex items-center justify-center mx-auto mb-4 text-white font-bold text-xl">
             <IoIosMusicalNotes className="w-10 h-10 text-neutral-900"/>
           </div>
-          <h3 className="text-xl font-semibold text-white mb-2">Choose a Playlist</h3>
+          <h3 className="text-xl font-semibold text-white mb-2">Choose Your Playlists</h3>
           <p className="text-gray-300">
-            Drag and Drop a playlist directly from the Spotify App onto the Vinyl Record below. If you want to ReGroove one of Spotify's recommended playlists, make a copy first by adding the songs to a new playlist and drop the copy.
+            Decide which playlists you want ReGrooved. Up to three playlists at a time. 
           </p>
         </motion.div>
 
@@ -82,12 +83,12 @@ const HowItWorks = () => {
             ease: [0.25, 0.4, 0.25, 1]
           }}
           className="text-center">
-          <div className="w-16 h-16 bg-cyan-900 rounded-full flex items-center justify-center mx-auto mb-4 text-white font-bold text-xl">
-            <FaSpotify className='w-10 h-10 text-green-400'></FaSpotify>
+          <div className="w-16 h-16 bg-emerald-700 rounded-full flex items-center justify-center mx-auto mb-4 text-white font-bold text-xl">
+            <Image src="/black-logo-album.png" alt="white album" width={50} height={50} />
           </div>
-          <h3 className="text-xl font-semibold text-white mb-2">Connect Spotify</h3>
+          <h3 className="text-xl font-semibold text-white mb-2">ReGroove Them</h3>
           <p className="text-gray-300">
-            Connect your Spotify Profile to mix and match multiple playlists and get personalized music suggestions
+            Drag and Drop your playlists directly from the Spotify App onto the area below. ReGroove will automatically generate a new playlist with fresh songs based on your selections.
           </p>
         </motion.div>
         <motion.div
@@ -103,12 +104,12 @@ const HowItWorks = () => {
             ease: [0.25, 0.4, 0.25, 1]
           }}
           className="text-center">
-          <div className="w-16 h-16 bg-green-800 rounded-full flex items-center justify-center mx-auto mb-4 text-white font-bold text-xl">
-          <ImHeadphones className='w-10 h-10 text-neutral-900' />
+          <div className="w-16 h-16 bg-cyan-900 rounded-full flex items-center justify-center mx-auto mb-4 text-white font-bold text-xl">
+            <FaSpotify className='w-10 h-10 text-green-400'></FaSpotify>
           </div>
-          <h3 className="text-xl font-semibold text-white mb-2">Enjoy & Share</h3>
+          <h3 className="text-xl font-semibold text-white mb-2">Connect Spotify</h3>
           <p className="text-gray-300">
-            Listen to your unique playlists and share them with friends on Spotify.
+            Connect your Spotify Account to have the playlist uploaded directly to your profile. If you'd rather not connect your account, upload the playlist to the public ReGroove account and access it from there!
           </p>
         </motion.div>
       </div>
