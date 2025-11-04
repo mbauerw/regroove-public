@@ -113,7 +113,7 @@ export async function GET(request: Request) {
       orderBy: {
         popularity: 'desc',
       },
-    });
+    })
 
     return NextResponse.json({ 
       success: true, 

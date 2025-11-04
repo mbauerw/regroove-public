@@ -23,7 +23,7 @@ interface UseScopesReturn {
 }
 
 export function useSpotifyScopes(): UseScopesReturn {
-  const { data: session, update } = useSession();
+  const { data: session, update, status } = useSession();
   const [isRequesting, setIsRequesting] = useState(false);
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -53,12 +53,10 @@ export function useSpotifyScopes(): UseScopesReturn {
 
   const requestScopes = useCallback(async (requiredScopes: SpotifyScope[]) => {
     // Check if user is signed in
-    if (!session) {
+    if (status === 'unauthenticated' || !session) {
       console.log('❌ No session found, redirecting to sign in');
       setIsRequesting(true);
       
-      // Redirect to sign in with Spotify
-      // After sign-in, they'll be redirected back and this will run again
       await signIn('spotify', {
         callbackUrl: window.location.pathname + window.location.search,
       });
@@ -112,7 +110,6 @@ export function useSpotifyScopes(): UseScopesReturn {
   };
 }
 
-// Higher-order component remains the same
 export function withSpotifyScopes<P extends object>(
   Component: React.ComponentType<P>,
   requiredFeature: keyof typeof FEATURE_SCOPES

@@ -1,10 +1,13 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { MultipleTracks, AlbumTrack, AlbumTracks, SpotifyAlbum } from '@/types';
 import { getAlbumTrackIds } from '@/lib/parsers/parseAlbumTracks';
 import AlbumTracksTable from './AlbumTracksTable';
 import { useSpotifyAlbums } from '@/hooks';
 import { useSpotifyAuth } from '@/hooks';
+import Image from 'next/image';
 
+type SortField = 'track' | 'artist' | 'duration' | 'popularity' | 'explicit';
+type SortDirection = 'asc' | 'desc';
 
 interface MultipleTracksTableProps {
   tracks: MultipleTracks
@@ -13,20 +16,67 @@ interface MultipleTracksTableProps {
 }
 
 const MultipleTracksTable: React.FC<MultipleTracksTableProps> = ({ tracks, handleChangeTrack, title = `Sorted Tracks` }) => {
-
-
   const [currentPage, setCurrentPage] = useState(0);
+  const [sortField, setSortField] = useState<SortField | null>(null);
+  const [sortDirection, setSortDirection] = useState<SortDirection>('asc');
   const tracksPerPage = 10;
   
   const validTracks = tracks.tracks.filter(t => t !== null);
-  const totalPages = Math.ceil(validTracks.length / tracksPerPage);
-  
-  const startIndex = currentPage * tracksPerPage;
-  const endIndex = startIndex + tracksPerPage;
-  const currentTracks = validTracks.slice(startIndex, endIndex);
 
   const [albumName, setAlbumName] = useState<string>();
   const [displayAlbum, setDisplayAlbum] = useState<SpotifyAlbum>();
+
+  // Sort the tracks based on current sort field and direction
+  const sortedTracks = useMemo(() => {
+    if (!sortField) return validTracks;
+
+    const sorted = [...validTracks].sort((a, b) => {
+      let comparison = 0;
+
+      switch (sortField) {
+        case 'track':
+          comparison = a!.name.localeCompare(b!.name);
+          break;
+        case 'artist':
+          const artistA = a!.artists.map(artist => artist.name).join(', ');
+          const artistB = b!.artists.map(artist => artist.name).join(', ');
+          comparison = artistA.localeCompare(artistB);
+          break;
+        case 'duration':
+          comparison = a!.duration_ms - b!.duration_ms;
+          break;
+        case 'popularity':
+          comparison = a!.popularity - b!.popularity;
+          break;
+        case 'explicit':
+          comparison = (a!.explicit ? 1 : 0) - (b!.explicit ? 1 : 0);
+          break;
+      }
+
+      return sortDirection === 'asc' ? comparison : -comparison;
+    });
+
+    return sorted;
+  }, [validTracks, sortField, sortDirection]);
+
+  const totalPages = Math.ceil(sortedTracks.length / tracksPerPage);
+  
+  const startIndex = currentPage * tracksPerPage;
+  const endIndex = startIndex + tracksPerPage;
+  const currentTracks = sortedTracks.slice(startIndex, endIndex);
+
+  const handleSort = (field: SortField) => {
+    if (sortField === field) {
+      // Toggle direction if clicking the same field
+      setSortDirection(sortDirection === 'asc' ? 'desc' : 'asc');
+    } else {
+      // Set new field with ascending direction
+      setSortField(field);
+      setSortDirection('asc');
+    }
+    // Reset to first page when sorting changes
+    setCurrentPage(0);
+  };
 
   const handlePrevPage = () => {
     setCurrentPage(prev => Math.max(0, prev - 1));
@@ -36,28 +86,26 @@ const MultipleTracksTable: React.FC<MultipleTracksTableProps> = ({ tracks, handl
     setCurrentPage(prev => Math.min(totalPages - 1, prev + 1));
   };
 
-  // const handleGetAlbumTracks = async (album: SpotifyAlbum) => {
-  //   const token = await getAccessToken();
-  //   console.log(token);
-  //   if (token) {
-  //     try {
-  //       await fetchAlbumTracks(token, album.id);
-  //       setAlbumName(album.name);
-        
-  //       console.log("WE GOTTEM ALBUM TRACKS BOYS");   
-  //     } catch (error) {
-  //       console.error("couldn't get albumb tracks from MTs", error);
-  //     }
-  //   } 
-  //   else {
-  //     console.log("No token fetching album tracks");
-  //   }
-    
-  // }
-
   const handleGetAlbumTracks = (album: SpotifyAlbum) => {
     setDisplayAlbum(album)
   }
+
+  // Helper component for sortable column headers
+  const SortableHeader: React.FC<{ field: SortField; children: React.ReactNode }> = ({ field, children }) => (
+    <th 
+      className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider cursor-pointer hover:text-gray-200 select-none transition-colors"
+      onClick={() => handleSort(field)}
+    >
+      <div className="flex items-center gap-2">
+        {children}
+        {sortField === field && (
+          <span className="text-gray-300">
+            {sortDirection === 'asc' ? '↑' : '↓'}
+          </span>
+        )}
+      </div>
+    </th>
+  );
 
   return (
     <div className="bg-gray-800 rounded-lg shadow-xl overflow-hidden mt-6 border border-gray-700">
@@ -66,21 +114,22 @@ const MultipleTracksTable: React.FC<MultipleTracksTableProps> = ({ tracks, handl
           {title} ({validTracks.length} tracks)
         </h3>
         <p className="text-sm text-gray-400">
-          Ranked from most to least popular - Showing {startIndex + 1}-{Math.min(endIndex, validTracks.length)} of {validTracks.length}
+          {sortField ? `Sorted by ${sortField} (${sortDirection === 'asc' ? 'ascending' : 'descending'}) - ` : 'Ranked from most to least popular - '}
+          Showing {startIndex + 1}-{Math.min(endIndex, sortedTracks.length)} of {sortedTracks.length}
         </p>
       </div>
       <div className="overflow-x-auto">
         <table className="min-w-full divide-y divide-gray-700">
           <thead className="bg-gray-900">
             <tr>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Rank</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Track</th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">#</th>
+              <SortableHeader field="track">Track</SortableHeader>
               <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider"></th>
               <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider"></th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Artist</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Duration</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Popularity</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Explicit</th>
+              <SortableHeader field="artist">Artist</SortableHeader>
+              <SortableHeader field="duration">Duration</SortableHeader>
+              <SortableHeader field="popularity">Popularity</SortableHeader>
+              <SortableHeader field="explicit">Explicit</SortableHeader>
             </tr>
           </thead>
           <tbody className="bg-gray-800 divide-y divide-gray-700">
@@ -89,10 +138,13 @@ const MultipleTracksTable: React.FC<MultipleTracksTableProps> = ({ tracks, handl
               return (
                 <tr key={`${track!.id}-${actualRank}`} className="hover:bg-gray-700">
                   <td className="px-6 py-4 whitespace-nowrap">
-                    <div className="font-bold text-gray-100">#{actualRank}</div>
+                    <div className="font-bold text-gray-100">{actualRank}</div>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
-                    <div className="font-medium text-gray-100">{track!.name}</div>
+                    <div className='flex flex-row justify-start space-x-5 items-center' > 
+                      <Image src={track!.album.images[0].url} alt={track!.album.name} width={50} height={50}/>
+                      <div className="font-medium text-gray-100">{track!.name}</div>
+                    </div>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
                     <button

@@ -4,13 +4,20 @@ import SpotifyProvider from 'next-auth/providers/spotify'
 import CredentialsProvider from 'next-auth/providers/credentials'
 import { prisma } from '@/lib/prisma'
 import bcrypt from 'bcryptjs'
-import { SPOTIFY_SCOPES, formatScopesForAuth, parseScopesFromString } from '@/lib/scopes'
+import { FEATURE_SCOPES, SPOTIFY_SCOPES, formatScopesForAuth, parseScopesFromString } from '@/lib/scopes'
 
 // Minimal required scopes for basic authentication
 const BASIC_SCOPES = formatScopesForAuth([
   SPOTIFY_SCOPES.USER_READ_EMAIL,
   SPOTIFY_SCOPES.USER_READ_PRIVATE,
+  SPOTIFY_SCOPES.PLAYLIST_MODIFY_PRIVATE,
+  SPOTIFY_SCOPES.PLAYLIST_MODIFY_PUBLIC,
+  SPOTIFY_SCOPES.PLAYLIST_READ_COLLABORATIVE,
+  SPOTIFY_SCOPES.PLAYLIST_READ_PRIVATE
 ]);
+
+const TOTAL_ACCESS_SCOPES = formatScopesForAuth(FEATURE_SCOPES.totalAccess);
+
 
 export const authOptions: NextAuthOptions = {
   providers: [
@@ -23,11 +30,9 @@ export const authOptions: NextAuthOptions = {
       clientSecret: process.env.SPOTIFY_CLIENT_SECRET!,
       authorization: {
         params: {
-          scope: BASIC_SCOPES,
-          // We'll override this dynamically if needed
+          scope: TOTAL_ACCESS_SCOPES,
         }
       },
-      // This is the key - we can customize the authorization URL
       async profile(profile, tokens) {
         return {
           id: profile.id,
@@ -239,6 +244,7 @@ export const authOptions: NextAuthOptions = {
         token.spotifyRefreshToken = account.refresh_token
         token.spotifyTokenExpires = account.expires_at
         token.spotifyScopes = newScopes
+        token.spotifyId = account.providerAccountId 
         
         console.log('✅ JWT updated with scopes:', token.spotifyScopes);
       }
@@ -253,12 +259,14 @@ export const authOptions: NextAuthOptions = {
               spotifyScopes: true,
               spotifyAccessToken: true,
               spotifyTokenExpiry: true,
+              spotifyId: true
             }
           });
           
           if (user) {
             token.spotifyScopes = user.spotifyScopes || [];
             token.spotifyAccessToken = user.spotifyAccessToken || undefined;
+            token.spotifyId = user.spotifyId || undefined;  // ← ADD THIS LINE
             if (user.spotifyTokenExpiry) {
               token.spotifyTokenExpires = Math.floor(user.spotifyTokenExpiry.getTime() / 1000);
             }
@@ -296,18 +304,24 @@ export const authOptions: NextAuthOptions = {
         }
       }
     
-      // On initial requests, load scopes from database if not in token
-      if (!token.spotifyScopes && token.id) {
+      if ((!token.spotifyScopes || !token.spotifyId) && token.id) {
         try {
-          console.log('🔍 Loading scopes from database for user:', token.id);
+          console.log('🔍 Loading Spotify data from database for user:', token.id);
           const user = await prisma.user.findUnique({
             where: { id: token.id as string },
-            select: { spotifyScopes: true }
+            select: { 
+              spotifyScopes: true,
+              spotifyId: true  // Add this
+            }
           });
           token.spotifyScopes = user?.spotifyScopes || [];
-          console.log('📋 Loaded scopes from DB:', token.spotifyScopes);
+          token.spotifyId = user?.spotifyId || undefined;  // Add this
+          console.log('📋 Loaded from DB:', { 
+            scopes: token.spotifyScopes,
+            spotifyId: token.spotifyId 
+          });
         } catch (error) {
-          console.error('❌ Error loading scopes from database:', error);
+          console.error('❌ Error loading data from database:', error);
         }
       }
     
@@ -326,6 +340,7 @@ export const authOptions: NextAuthOptions = {
       session.spotifyAccessToken = token.spotifyAccessToken as string | undefined
       session.spotifyTokenExpires = token.spotifyTokenExpires as number | undefined
       session.user.spotifyScopes = token.spotifyScopes as string[] || []
+      session.user.spotifyId = token.spotifyId as string | undefined  // Add this
       
       console.log('📋 Session scopes:', session.user.spotifyScopes);
       

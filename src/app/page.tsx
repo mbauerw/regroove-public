@@ -5,16 +5,18 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { useGetRecommendations } from '@/hooks/useGetRecommendations';
+import { useCreatePlaylist } from '@/hooks/useCreatePlaylist';
 
 import SpotifyDropZone from '@/components/dropzone/SpotifyDropZone';
 import SpotifyPlayer from '@/components/SpotifyPlayer';
 import Logo from '@/components/Logo';
-import { MultipleTracks, SpotifyPlaylist } from '@/types';
+import { MultipleTracks, SpotifyPlaylist, CreatePlaylistData } from '@/types';
 import PlaylistHero from '@/components/displays/PlaylistHero';
 import Hero from '@/components/front-page/Hero';
 import MissionBlurb from '@/components/front-page/MissionBlurb';
 import HowItWorks from '@/components/front-page/HowItWorks';
 import MultipleTracksTable from '@/components/displays/MultipleTracksTable';
+import PlaylistForm from '@/components/PlaylistForm';
 
 export default function HomePage() {
   const { data: session, status } = useSession();
@@ -28,7 +30,17 @@ export default function HomePage() {
   const [displayPlaylist, setDisplayPlaylist] = useState<SpotifyPlaylist>();
   const [recommendations, setRecommendations] = useState<MultipleTracks>();
 
-  const { loading: recommendationsLoading, error: recommendationsError, getRecommendations } = useGetRecommendations();
+  const { 
+    loading: recommendationsLoading, 
+    error: recommendationsError, 
+    getRecommendations } = useGetRecommendations();
+
+  const {
+    playlist: createPlaylist,
+    error: createPlaylistError,
+    loading: createPlaylistLoading,
+    createNewPlaylist
+  } = useCreatePlaylist();
 
 
   useEffect(() => {
@@ -55,7 +67,7 @@ export default function HomePage() {
 
     console.log("Player Click");
     const newCount = expandClickCount + 1;
-    
+
     if (newCount >= 1) {
       setPlayerExpand(prev => !prev);
       setExpandClickCount(0);
@@ -63,6 +75,15 @@ export default function HomePage() {
       setExpandClickCount(newCount);
     }
   }
+
+  const handlePlaylistSubmit = (data: CreatePlaylistData) => {
+    // Access the form data here!
+    console.log(data.name);
+    console.log(data.description);
+    console.log(data.public);
+
+    createNewPlaylist(data);
+  };
 
   // click reset
   useEffect(() => {
@@ -148,10 +169,9 @@ export default function HomePage() {
             <SpotifyDropZone handleChangeTrack={handleChangeTrack} setDisplayPlaylist={setDisplayPlaylist} ></SpotifyDropZone>
 
             <div
-              
-              className={`fixed h-auto top-20 z-50 hover:cursor-pointer transition-all duration-1000 ease-in-out ${
-                playerExpand ? 'left-0' : '-left-[350px]'
-              } ${expandClickCount === 1 ? 'ring-2 ring-green-400' : ''}`}
+
+              className={`fixed h-auto top-20 z-50 hover:cursor-pointer transition-all duration-1000 ease-in-out ${playerExpand ? 'left-0' : '-left-[350px]'
+                } ${expandClickCount === 1 ? 'ring-2 ring-green-400' : ''}`}
               style={{ width: '400px' }}
             >
               <div onClick={handlePlayerClick} className='absolute right-0 z-100 hover:cursor-pointer h-[100px] w-[74%] '></div>
@@ -178,7 +198,18 @@ export default function HomePage() {
 
             {recommendations &&
               <div>
-                <MultipleTracksTable tracks={recommendations} handleChangeTrack={handleChangeTrack} />
+                <div>
+                  <PlaylistForm onSubmit={handlePlaylistSubmit} />
+                </div>
+                {createPlaylist && 
+                  <div>
+                    <h1>Damn bruv you did it </h1>
+                    <br/>
+                    <p> {JSON.stringify(createPlaylist)} </p>
+                    </div>}
+                <div>
+                  <MultipleTracksTable tracks={recommendations} handleChangeTrack={handleChangeTrack} />
+                </div>
               </div>
             }
             {displayPlaylist &&

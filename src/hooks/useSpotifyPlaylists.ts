@@ -36,7 +36,7 @@ interface UseSpotifyPlaylistsReturn {
   createPlaylist: ( 
     userId: string, 
     data: CreatePlaylistData
-  ) => Promise<void>;
+  ) => Promise<SpotifyPlaylist | null>;
   addItemsToPlaylist: (
     playlistId: string, 
     trackUris: string[]
@@ -120,14 +120,16 @@ export const useSpotifyPlaylists = (): UseSpotifyPlaylistsReturn => {
   const createPlaylist = useCallback(async (
     userId: string,
     data: CreatePlaylistData
-  ) => {
+  )  => {
     setLoading(true);
     setError(null);
     try {
       const result = await playlistsAPI.createPlaylist(userId, data);
       setCreatedPlaylist(result);
+      return result;
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to create playlist');
+      return null;
     } finally {
       setLoading(false);
     }

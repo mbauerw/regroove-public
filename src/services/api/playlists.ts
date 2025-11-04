@@ -77,13 +77,12 @@ export const playlistsAPI = {
   },
 
   async createPlaylist(
-    userId: string,
     data: CreatePlaylistData
   ): Promise<SpotifyPlaylist> {
     const res = await fetch(`/api/spotify/playlists/create`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ userId, ...data }),
+      body: JSON.stringify({ ...data }),
     });
     if (!res.ok) throw new Error('Failed to create playlist');
     return res.json();
