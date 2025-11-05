@@ -137,7 +137,7 @@ const PlaylistTable: React.FC<PlaylistTableProps> = ({
 
       <div>
         {playlistTracks && (
-          <MultipleTracksTable tracks={playlistTracks} handleChangeTrack={handleChangeTrack} />
+          <MultipleTracksTable tracks={playlistTracks} handleChangeTrack={handleChangeTrack} title={playlist.name} />
         )}
         {playlistTopArtists && (
           <PlaylistTopArtistsTable topArtists={playlistTopArtists} />

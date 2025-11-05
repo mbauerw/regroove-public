@@ -61,7 +61,7 @@ export async function saveArtistsFromTracks(tracks: MultipleTracks) {
 }
 
 export async function addArtists(artists: SpotifyArtist[]) {
-  const response = await fetch('/api/artists', {
+  const response = await fetch('/api/db/artists', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -92,7 +92,7 @@ export async function getArtists(params: {
     }
   });
 
-  const response = await fetch(`/api/artists?${searchParams.toString()}`);
+  const response = await fetch(`/api/db/artists?${searchParams.toString()}`);
 
   if (!response.ok) {
     const error = await response.json();
@@ -103,7 +103,7 @@ export async function getArtists(params: {
 }
 
 export async function deleteArtists(spotifyIds: string[]) {
-  const response = await fetch('/api/artists', {
+  const response = await fetch('/api/db/artists', {
     method: 'DELETE',
     headers: {
       'Content-Type': 'application/json',

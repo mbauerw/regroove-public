@@ -76,6 +76,7 @@ export const playlistsAPI = {
     return res.json();
   },
 
+  // changed to no longer expose userId
   async createPlaylist(
     data: CreatePlaylistData
   ): Promise<SpotifyPlaylist> {

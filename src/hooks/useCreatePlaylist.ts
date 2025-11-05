@@ -23,7 +23,8 @@ interface useCreatePlaylistReturn {
   playlist: SpotifyPlaylist | null;
   loading: boolean;
   error: string | null;
-  createNewPlaylist: (data: CreatePlaylistData) => Promise<SpotifyPlaylist | undefined>;
+  createNewPlaylist: (data: CreatePlaylistData, tracks: MultipleTracks) => Promise<SpotifyPlaylist | undefined>;
+  clearData: () => void;
 }
 
 export const useCreatePlaylist = (): useCreatePlaylistReturn => {
@@ -34,7 +35,14 @@ export const useCreatePlaylist = (): useCreatePlaylistReturn => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const createNewPlaylist = useCallback(async (data: CreatePlaylistData) => {
+  const {
+    addItemsResponse,
+    addItemsToPlaylist,
+    loading: playlistLoading,
+    error: playlistError,
+  } = useSpotifyPlaylists();
+
+  const createNewPlaylist = useCallback(async (data: CreatePlaylistData, tracks: MultipleTracks) => {
     setLoading(true);
     setError(null);
 
@@ -45,6 +53,11 @@ export const useCreatePlaylist = (): useCreatePlaylistReturn => {
 
       if (!newPlaylist) {
         throw new Error('Failed to create playlist');
+      }
+
+      const addResponse: {snapshot_id: string} | null = await addSongsToPlaylist(newPlaylist.id, tracks)
+      if (!addResponse){
+        throw new Error('No response from trying to add songs to playlist');
       }
 
       setPlaylist(newPlaylist);
@@ -62,11 +75,41 @@ export const useCreatePlaylist = (): useCreatePlaylistReturn => {
 
   }, [playlistsAPI.createPlaylist, session])
 
+  const addSongsToPlaylist = useCallback(async (playlistId: string, tracks: MultipleTracks) => {
+    setLoading(true);
+    setError(null);
+    const trackUris = tracks.tracks.map(track => track.uri);
+    try {
+      const addResponse: {snapshot_id: string} | null = await addItemsToPlaylist(playlistId, trackUris);
+      if (!addResponse) {
+        throw new Error('No response from adding items to playlist');
+      }
+
+      return addResponse;
+    } catch (error){
+      setError(error instanceof Error ? error.message : 'Failed to add items to playlist');
+      return null;
+    } finally {
+      setLoading(false);
+      setError(null);
+    }
+    
+  }, [addItemsToPlaylist])
+
+  const clearData = useCallback(() => {
+    setPlaylist(null);
+    setLoading(false);
+    setError(null);
+  }, []);
+
   return {
     playlist,
     error,
     loading,
-    createNewPlaylist
+    createNewPlaylist,
+    clearData
   };
+
+
 
 };

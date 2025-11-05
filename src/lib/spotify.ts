@@ -21,6 +21,7 @@ export async function refreshSpotifyToken(userId: string) {
     throw new Error('Missing Spotify client credentials in environment variables');
   }
 
+  // refresh from spot api. Only need refresh token, no user id
   const response = await fetch('https://accounts.spotify.com/api/token', {
     method: 'POST',
     headers: {

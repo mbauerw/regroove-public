@@ -30,7 +30,8 @@
     "react-dom": "19.1.0",
     "react-icons": "^5.5.0",
     "react-spotify-embed": "^2.0.4",
-    "zod": "^3.22.4"
+    "zod": "^3.22.4",
+    "zustand": "^5.0.8"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",

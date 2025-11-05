@@ -17,6 +17,7 @@ import MissionBlurb from '@/components/front-page/MissionBlurb';
 import HowItWorks from '@/components/front-page/HowItWorks';
 import MultipleTracksTable from '@/components/displays/MultipleTracksTable';
 import PlaylistForm from '@/components/PlaylistForm';
+import PlaylistTable from '@/components/displays/PlaylistTable';
 
 export default function HomePage() {
   const { data: session, status } = useSession();
@@ -30,16 +31,17 @@ export default function HomePage() {
   const [displayPlaylist, setDisplayPlaylist] = useState<SpotifyPlaylist>();
   const [recommendations, setRecommendations] = useState<MultipleTracks>();
 
-  const { 
-    loading: recommendationsLoading, 
-    error: recommendationsError, 
+  const {
+    loading: recommendationsLoading,
+    error: recommendationsError,
     getRecommendations } = useGetRecommendations();
 
   const {
     playlist: createPlaylist,
     error: createPlaylistError,
     loading: createPlaylistLoading,
-    createNewPlaylist
+    createNewPlaylist,
+    clearData: clearCreatePlaylistData,
   } = useCreatePlaylist();
 
 
@@ -82,8 +84,16 @@ export default function HomePage() {
     console.log(data.description);
     console.log(data.public);
 
-    createNewPlaylist(data);
+    if (!recommendations) {
+      console.log("No recommendations set for playlist add items");
+      return;
+    }
+    createNewPlaylist(data, recommendations);
   };
+
+  const handleClearData = () => {
+    clearCreatePlaylistData();
+  }
 
   // click reset
   useEffect(() => {
@@ -168,17 +178,19 @@ export default function HomePage() {
 
             <SpotifyDropZone handleChangeTrack={handleChangeTrack} setDisplayPlaylist={setDisplayPlaylist} ></SpotifyDropZone>
 
+            {/* spotify player */}
             <div
-
-              className={`fixed h-auto top-20 z-50 hover:cursor-pointer transition-all duration-1000 ease-in-out ${playerExpand ? 'left-0' : '-left-[350px]'
-                } ${expandClickCount === 1 ? 'ring-2 ring-green-400' : ''}`}
+              className={`fixed h-auto top-20 z-50 hover:cursor-pointer transition-all duration-1000 ease-in-out 
+                ${playerExpand ? 'left-0' : '-left-[350px]'} ${expandClickCount === 1 ? 'ring-2 ring-green-400' : ''}`}
               style={{ width: '400px' }}
             >
               <div onClick={handlePlayerClick} className='absolute right-0 z-100 hover:cursor-pointer h-[100px] w-[74%] '></div>
               <SpotifyPlayer trackId={playerLink} width={400} height={160} className='z-40' />
             </div>
 
-
+            <div>
+              <button onClick={handleClearData} className='w-200 h-100 border-2 border-white bg-red-600'> CLEAR DATA</button>
+            </div>
 
 
 
@@ -198,17 +210,20 @@ export default function HomePage() {
 
             {recommendations &&
               <div>
-                <div>
-                  <PlaylistForm onSubmit={handlePlaylistSubmit} />
-                </div>
-                {createPlaylist && 
+                {!createPlaylist &&
+                  <div>
+                    <PlaylistForm onSubmit={handlePlaylistSubmit} />
+                  </div>
+                }
+
+                {createPlaylist &&
                   <div>
                     <h1>Damn bruv you did it </h1>
-                    <br/>
-                    <p> {JSON.stringify(createPlaylist)} </p>
-                    </div>}
+                    <br />
+                    <PlaylistTable playlist={createPlaylist} handleChangeTrack={handleChangeTrack} />
+                  </div>}
                 <div>
-                  <MultipleTracksTable tracks={recommendations} handleChangeTrack={handleChangeTrack} />
+                  <MultipleTracksTable tracks={recommendations} handleChangeTrack={handleChangeTrack} title='ReGroove Recommendations' />
                 </div>
               </div>
             }

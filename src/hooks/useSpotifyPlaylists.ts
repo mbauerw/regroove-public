@@ -33,14 +33,13 @@ interface UseSpotifyPlaylistsReturn {
     userId: string,
     options?: { limit?: number; offset?: number }
   ) => Promise<void>;
-  createPlaylist: ( 
-    userId: string, 
+  createPlaylist: (
     data: CreatePlaylistData
   ) => Promise<SpotifyPlaylist | null>;
   addItemsToPlaylist: (
     playlistId: string, 
     trackUris: string[]
-  ) => Promise<void>;
+  ) => Promise<{ snapshot_id: string } | null>;
   clearData: () => void;
 }
 
@@ -118,13 +117,12 @@ export const useSpotifyPlaylists = (): UseSpotifyPlaylistsReturn => {
   }, []);
 
   const createPlaylist = useCallback(async (
-    userId: string,
     data: CreatePlaylistData
   )  => {
     setLoading(true);
     setError(null);
     try {
-      const result = await playlistsAPI.createPlaylist(userId, data);
+      const result = await playlistsAPI.createPlaylist(data);
       setCreatedPlaylist(result);
       return result;
     } catch (err) {
@@ -144,8 +142,10 @@ export const useSpotifyPlaylists = (): UseSpotifyPlaylistsReturn => {
     try {
       const result = await playlistsAPI.addItemsToPlaylist(playlistId, trackUris);
       setAddItemsResponse(result);
+      return result;
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to add items to playlist');
+      return null;
     } finally {
       setLoading(false);
     }

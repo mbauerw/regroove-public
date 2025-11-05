@@ -9,7 +9,6 @@ import { FEATURE_SCOPES, SPOTIFY_SCOPES, formatScopesForAuth, parseScopesFromStr
 // Minimal required scopes for basic authentication
 const BASIC_SCOPES = formatScopesForAuth([
   SPOTIFY_SCOPES.USER_READ_EMAIL,
-  SPOTIFY_SCOPES.USER_READ_PRIVATE,
   SPOTIFY_SCOPES.PLAYLIST_MODIFY_PRIVATE,
   SPOTIFY_SCOPES.PLAYLIST_MODIFY_PUBLIC,
   SPOTIFY_SCOPES.PLAYLIST_READ_COLLABORATIVE,
@@ -30,7 +29,7 @@ export const authOptions: NextAuthOptions = {
       clientSecret: process.env.SPOTIFY_CLIENT_SECRET!,
       authorization: {
         params: {
-          scope: TOTAL_ACCESS_SCOPES,
+          scope: BASIC_SCOPES,
         }
       },
       async profile(profile, tokens) {
