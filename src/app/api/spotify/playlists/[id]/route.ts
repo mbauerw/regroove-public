@@ -3,18 +3,30 @@ import { NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
 import { spotifyPlaylists } from '@/services/spotify-api/playlists';
+import { refreshSpotifyToken } from '@/lib/spotify';
 
 export async function GET(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
   const session = await getServerSession(authOptions);
-  
+
+
   let accessToken: string;
-  
-  if (session?.spotifyAccessToken) {
-    accessToken = session.spotifyAccessToken;
-  } else {
+
+  if (session?.user.id) {
+    try {
+      const { accessToken: token } = await refreshSpotifyToken(session.user.id);
+      console.log("token refreshed");
+      accessToken = token;
+
+    } catch (error) {
+      return NextResponse.json(
+        { error: 'Unable to refresh token' },
+        { status: 401 }
+      );
+    }
+   } else {
     // Get app-level token for unauthenticated requests
     try {
       const tokenResponse = await fetch(

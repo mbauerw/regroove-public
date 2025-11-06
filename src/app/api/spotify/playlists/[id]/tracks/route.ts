@@ -2,23 +2,42 @@ import { NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
 import { spotifyPlaylists } from '@/services/spotify-api/playlists';
+import { refreshSpotifyToken } from '@/lib/spotify';
 
 export async function GET(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
   const session = await getServerSession(authOptions);
-  
+
   let accessToken: string;
-  
-  if (session?.spotifyAccessToken) {
-    accessToken = session.spotifyAccessToken;
+
+  if (session?.user.id) {
+    try {
+      const { accessToken: token } = await refreshSpotifyToken(session.user.id);
+      console.log("token refreshed");
+      accessToken = token;
+
+    } catch (error) {
+      return NextResponse.json(
+        { error: 'Unable to refresh token' },
+        { status: 401 }
+      );
+    }
   } else {
-    const tokenResponse = await fetch(
-      `${process.env.NEXTAUTH_URL}/api/spotify/app-token`
-    );
-    const tokenData = await tokenResponse.json();
-    accessToken = tokenData.access_token;
+    // Get app-level token for unauthenticated requests
+    try {
+      const tokenResponse = await fetch(
+        `${process.env.NEXTAUTH_URL}/api/spotify/app-token`
+      );
+      const tokenData = await tokenResponse.json();
+      accessToken = tokenData.access_token;
+    } catch (error) {
+      return NextResponse.json(
+        { error: 'Unable to authenticate with Spotify' },
+        { status: 401 }
+      );
+    }
   }
 
   const { searchParams } = new URL(request.url);
@@ -58,7 +77,26 @@ export async function POST(
   { params }: { params: Promise<{ id: string }> }
 ) {
   const session = await getServerSession(authOptions);
-  
+
+  let accessToken: string;
+
+  if (session?.user.id) {
+    try {
+      const { accessToken: token } = await refreshSpotifyToken(session.user.id);
+      console.log("token refreshed");
+      accessToken = token;
+
+
+    } catch (error) {
+      return NextResponse.json(
+        { error: 'Unable to refresh token' },
+        { status: 401 }
+      );
+    }
+  } else {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
   if (!session?.spotifyAccessToken) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
@@ -75,7 +113,7 @@ export async function POST(
 
   try {
     const result = await spotifyPlaylists.addItemsToPlaylist(
-      session.spotifyAccessToken,
+      accessToken,
       id,
       body.uris
     );
@@ -95,7 +133,7 @@ export async function DELETE(
   { params }: { params: Promise<{ id: string }> }
 ) {
   const session = await getServerSession(authOptions);
-  
+
   if (!session?.spotifyAccessToken) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }

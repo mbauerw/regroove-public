@@ -4,7 +4,9 @@ import { JWT } from "next-auth/jwt"
 declare module "next-auth" {
   interface Session {
     spotifyAccessToken?: string
+    spotifyRefreshToken?: string
     spotifyTokenExpires?: number
+    error?: string
     user: {
       id: string
       spotifyId?: string  // Add this

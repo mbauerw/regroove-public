@@ -7,12 +7,30 @@ export async function refreshSpotifyToken(userId: string) {
     */
   const user = await prisma.user.findUnique({
     where: { id: userId },
-    select: { spotifyRefreshToken: true }
+    select: {
+      spotifyAccessToken: true,
+      spotifyTokenExpiry: true,
+      spotifyRefreshToken: true }
   })
 
   if (!user?.spotifyRefreshToken) {
     throw new Error('No refresh token available')
   }
+
+  const TEN_MINUTES_MS = 10 * 60 * 1000;
+  const THIRTY_MINUTES_MS = 30 * 60 * 1000;
+  const ONE_HOUR_MS = 60 * 60 * 1000;
+
+  if (user?.spotifyTokenExpiry) {
+    if (user?.spotifyTokenExpiry > new Date(Date.now() + TEN_MINUTES_MS)){
+      return {
+        accessToken: user.spotifyAccessToken,
+        expiresAt: user.spotifyTokenExpiry
+      } 
+    }
+    
+  }
+
 
   console.log("Got Prisma User");
   console.log("User refresh token exists:", !!user.spotifyRefreshToken);

@@ -3,7 +3,7 @@
 import { useSession } from 'next-auth/react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { useGetRecommendations } from '@/hooks/useGetRecommendations';
 import { useCreatePlaylist } from '@/hooks/useCreatePlaylist';
 
@@ -18,17 +18,24 @@ import HowItWorks from '@/components/front-page/HowItWorks';
 import MultipleTracksTable from '@/components/displays/MultipleTracksTable';
 import PlaylistForm from '@/components/PlaylistForm';
 import PlaylistTable from '@/components/displays/PlaylistTable';
+import CreatePlaylistPopup from '@/components/CreatePlaylistPopup';
 
 export default function HomePage() {
   const { data: session, status } = useSession();
   const router = useRouter();
   const [showContent, setShowContent] = useState(false);
 
+  // UI params
+  const [showPlaylistForm, setShowPlaylistForm] = useState(false);
+  const [open, setOpen] = useState(false);
+  const modalRef = useRef<HTMLDivElement | null>(null);
+
+
   // spotify widget player params
   const [playerLink, setPlayerLink] = useState("5ihDGnhQgMA0F0tk9fNLlA")
   const [playerExpand, setPlayerExpand] = useState(false);
   const [expandClickCount, setExpandClickCount] = useState(0);
-  const [displayPlaylist, setDisplayPlaylist] = useState<SpotifyPlaylist>();
+  const [displayPlaylist, setDisplayPlaylist] = useState<SpotifyPlaylist | null>();
   const [recommendations, setRecommendations] = useState<MultipleTracks>();
 
   const {
@@ -50,7 +57,7 @@ export default function HomePage() {
       setShowContent(true);
     } else {
 
-      const timer = setTimeout(() => setShowContent(true), 1000);
+      const timer = setTimeout(() => setShowContent(true), 10);
       return () => clearTimeout(timer);
     }
   }, [status]);
@@ -59,6 +66,26 @@ export default function HomePage() {
     const cleanTrack = track.split('?')[0].trim();
     setPlayerLink(cleanTrack);
   }
+
+  // modal click away listener
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (modalRef.current && !modalRef.current.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    }
+
+    if (open) {
+      document.addEventListener("mousedown", handleClickOutside);
+    } else {
+      document.removeEventListener("mousedown", handleClickOutside);
+    }
+
+    // Cleanup listener when unmounted or closed
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [open]);
 
   const handlePlayerClick = (e: React.MouseEvent) => {
     const target = e.target as HTMLElement;
@@ -78,7 +105,14 @@ export default function HomePage() {
     }
   }
 
-  const handlePlaylistSubmit = (data: CreatePlaylistData) => {
+  const handleCreatePlaylistButton = () => {
+    setShowPlaylistForm(prev => !prev)
+    setOpen(true)
+    console.log("Show playlist clicked")
+
+  }
+
+  const handlePlaylistSubmit = async (data: CreatePlaylistData) => {
     // Access the form data here!
     console.log(data.name);
     console.log(data.description);
@@ -88,11 +122,12 @@ export default function HomePage() {
       console.log("No recommendations set for playlist add items");
       return;
     }
-    createNewPlaylist(data, recommendations);
+    await createNewPlaylist(data, recommendations);
   };
 
   const handleClearData = () => {
     clearCreatePlaylistData();
+    setDisplayPlaylist(null);
   }
 
   // click reset
@@ -211,11 +246,12 @@ export default function HomePage() {
             {recommendations &&
               <div>
                 {!createPlaylist &&
-                  <div>
-                    <PlaylistForm onSubmit={handlePlaylistSubmit} />
-                  </div>
-                }
+                  <div className="flex items-center justify-center py-8 px-4" >
+                  <CreatePlaylistPopup handlePlaylistSubmit={handlePlaylistSubmit}/>
+                  </div> 
 
+                }
+                 
                 {createPlaylist &&
                   <div>
                     <h1>Damn bruv you did it </h1>
@@ -304,10 +340,10 @@ export default function HomePage() {
             )}
           </div>
         </div>
-      </main>
+      </main >
 
       {/* footer */}
-      <footer className="bg-gray-900/50 backdrop-blur-sm border-t border-gray-800 mt-20">
+      < footer className="bg-gray-900/50 backdrop-blur-sm border-t border-gray-800 mt-20" >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="text-center text-gray-400">
             <p>&copy; 2025 ReGroove. All rights reserved.</p>
@@ -316,7 +352,7 @@ export default function HomePage() {
             </p>
           </div>
         </div>
-      </footer>
-    </div>
+      </footer >
+    </div >
   );
 }

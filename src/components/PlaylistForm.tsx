@@ -33,7 +33,6 @@ export default function PlaylistForm({ onSubmit }: PlaylistFormProps) {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 to-blue-50 flex items-center justify-center p-4">
       <div className="bg-white rounded-lg shadow-lg p-8 w-full max-w-md">
         <h2 className="text-2xl font-bold text-gray-800 mb-6">Create Playlist</h2>
         
@@ -91,6 +90,5 @@ export default function PlaylistForm({ onSubmit }: PlaylistFormProps) {
           </button>
         </form>
       </div>
-    </div>
   );
 }
