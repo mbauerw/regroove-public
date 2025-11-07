@@ -5,6 +5,8 @@ import AlbumTracksTable from './AlbumTracksTable';
 import { useSpotifyAlbums } from '@/hooks';
 import { useSpotifyAuth } from '@/hooks';
 import Image from 'next/image';
+import { HiOutlinePlayPause, HiPlay, HiPlayPause, HiMiniPlayPause } from "react-icons/hi2";
+
 
 type SortField = 'track' | 'artist' | 'duration' | 'popularity' | 'explicit';
 type SortDirection = 'asc' | 'desc';
@@ -67,14 +69,11 @@ const MultipleTracksTable: React.FC<MultipleTracksTableProps> = ({ tracks, handl
 
   const handleSort = (field: SortField) => {
     if (sortField === field) {
-      // Toggle direction if clicking the same field
       setSortDirection(sortDirection === 'asc' ? 'desc' : 'asc');
     } else {
-      // Set new field with ascending direction
       setSortField(field);
       setSortDirection('asc');
     }
-    // Reset to first page when sorting changes
     setCurrentPage(0);
   };
 
@@ -107,16 +106,18 @@ const MultipleTracksTable: React.FC<MultipleTracksTableProps> = ({ tracks, handl
     </th>
   );
 
+  const bgTable = 'bg-gradient-to-b from-cyan-700 via-black to-black'
+  
   return (
-    <div className="bg-gray-800 rounded-lg shadow-xl overflow-hidden mt-6 border border-gray-700">
+    <div className={`${bgTable} rounded-lg shadow-xl overflow-hidden mt-6 border border-gray-700`}>
       <div className="px-6 py-4 border-b border-gray-700">
-        <h3 className="text-xl font-bold text-gray-100">
+        <h3 className="text-3xl font-bold text-gray-100">
           {title} ({validTracks.length} tracks)
         </h3>
-        <p className="text-sm text-gray-400">
+        {/* <p className="text-sm text-gray-400">
           {sortField ? `Sorted by ${sortField} (${sortDirection === 'asc' ? 'ascending' : 'descending'}) - ` : 'Ranked from most to least popular - '}
           Showing {startIndex + 1}-{Math.min(endIndex, sortedTracks.length)} of {sortedTracks.length}
-        </p>
+        </p> */}
       </div>
       <div className="overflow-x-auto">
         <table className="min-w-full divide-y divide-gray-700">
@@ -132,7 +133,7 @@ const MultipleTracksTable: React.FC<MultipleTracksTableProps> = ({ tracks, handl
               <SortableHeader field="explicit">Explicit</SortableHeader>
             </tr>
           </thead>
-          <tbody className="bg-gray-800 divide-y divide-gray-700">
+          <tbody className=" divide-y divide-transparent">
             {currentTracks.map((track, index) => {
               const actualRank = startIndex + index + 1;
               return (
@@ -148,11 +149,11 @@ const MultipleTracksTable: React.FC<MultipleTracksTableProps> = ({ tracks, handl
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
                     <button
-                      className='bg-green-500 shadow-md hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-green-400 focus:ring-opacity-75 
-                      border border-solid border-gray-600 rounded-md px-2 text-gray-900 font-medium transition-all duration-600'
+                      className=' w-[3vw] h-[3vw] bg-green-500 shadow-md hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-green-400 focus:ring-opacity-75 
+                      border border-solid border-gray-600 rounded-full px-2 text-gray-900 font-medium transition-all duration-600'
                       onClick={() => handleChangeTrack(track!.id)}
                     >
-                      Play
+                      <HiPlayPause className='text-black h-full w-full'/>
                     </button>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">

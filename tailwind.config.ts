@@ -12,6 +12,7 @@ const config: Config = {
       colors: {
         background: 'var(--background)',
         foreground: 'var(--foreground)',
+        
       },
       animation: {
         // Custom slower bounce (4 seconds per cycle)

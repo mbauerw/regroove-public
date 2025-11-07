@@ -236,6 +236,11 @@ export const useGetRecommendations = () => {
     return recommendations;
   }, [loadPlaylistTracks, fetchSourceTracks]);
 
+  const clearData = () => {
+    clearAlbumsData();
+    clearTracksData();
+  }
+
   return {
     sourceTracks,
     sourceAlbumTracks,
@@ -245,6 +250,7 @@ export const useGetRecommendations = () => {
     loadInputTracks,
     fetchSourceTracks,
     getRecommendations,
+    clearData
   };
 };
 

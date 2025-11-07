@@ -35,13 +35,18 @@ export default function HomePage() {
   const [playerLink, setPlayerLink] = useState("5ihDGnhQgMA0F0tk9fNLlA")
   const [playerExpand, setPlayerExpand] = useState(false);
   const [expandClickCount, setExpandClickCount] = useState(0);
+
+  // playlist params
   const [displayPlaylist, setDisplayPlaylist] = useState<SpotifyPlaylist | null>();
-  const [recommendations, setRecommendations] = useState<MultipleTracks>();
+  const [recommendations, setRecommendations] = useState<MultipleTracks | null>();
+  const [recommendationsTitle, setRecommendationsTitle] = useState<String>()
 
   const {
     loading: recommendationsLoading,
     error: recommendationsError,
-    getRecommendations } = useGetRecommendations();
+    getRecommendations,
+    clearData: clearRecommendationsData 
+  } = useGetRecommendations();
 
   const {
     playlist: createPlaylist,
@@ -128,6 +133,9 @@ export default function HomePage() {
   const handleClearData = () => {
     clearCreatePlaylistData();
     setDisplayPlaylist(null);
+    setRecommendations(null);
+    clearRecommendationsData();
+
   }
 
   // click reset
@@ -146,6 +154,9 @@ export default function HomePage() {
     const getRecommends = async () => {
       try {
         const recommends: MultipleTracks | undefined = await getRecommendations(displayPlaylist);
+        if (displayPlaylist.name){
+          setRecommendationsTitle(displayPlaylist.name);
+        }
         setRecommendations(recommends);
         console.log("Fetched recommends");
       } catch (err) {
@@ -158,10 +169,12 @@ export default function HomePage() {
 
   }, [displayPlaylist])
 
+  const bgTable = 'bg-gradient-to-b from-gray-800 via-slate-600 to-slate-500'
+
   return (
     <div className="min-h-screen bg-neutral-900">
       {/* nav */}
-      <nav className="bg-black/40 backdrop-blur-md border-b border-gray-800 fixed w-full z-50">
+      <nav className={`bg-black/40 backdrop-blur-md border-b border-gray-800 fixed w-full z-50`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center py-2">
             <div className="flex items-center">
@@ -247,25 +260,28 @@ export default function HomePage() {
               <div>
                 {!createPlaylist &&
                   <div className="flex items-center justify-center py-8 px-4" >
-                  <CreatePlaylistPopup handlePlaylistSubmit={handlePlaylistSubmit}/>
+                   <CreatePlaylistPopup handlePlaylistSubmit={handlePlaylistSubmit}/>
                   </div> 
 
                 }
-                 
+                 {/* Created playlist table  */}
                 {createPlaylist &&
                   <div>
                     <h1>Damn bruv you did it </h1>
                     <br />
-                    <PlaylistTable playlist={createPlaylist} handleChangeTrack={handleChangeTrack} />
-                  </div>}
+                      <PlaylistTable playlist={createPlaylist} handleChangeTrack={handleChangeTrack} />
+                  </div>
+                }
+
+                {/* Recommendations table  */}
                 <div>
-                  <MultipleTracksTable tracks={recommendations} handleChangeTrack={handleChangeTrack} title='ReGroove Recommendations' />
+                  <MultipleTracksTable tracks={recommendations} handleChangeTrack={handleChangeTrack} title={recommendationsTitle ? `Re x ${recommendationsTitle}` : 'ReGroove Recommendations'} />
                 </div>
               </div>
             }
             {displayPlaylist &&
               <div>
-                <PlaylistHero playlist={displayPlaylist} handleChangeTrack={handleChangeTrack} />
+                {/* <PlaylistHero playlist={displayPlaylist} handleChangeTrack={handleChangeTrack} /> */}
               </div>
             }
 

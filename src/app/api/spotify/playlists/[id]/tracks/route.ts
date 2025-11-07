@@ -3,6 +3,7 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
 import { spotifyPlaylists } from '@/services/spotify-api/playlists';
 import { refreshSpotifyToken } from '@/lib/spotify';
+import { getSpotifyIdByUserId } from '@/lib/db/users';
 
 export async function GET(
   request: Request,
@@ -25,7 +26,6 @@ export async function GET(
       );
     }
   } else {
-    // Get app-level token for unauthenticated requests
     try {
       const tokenResponse = await fetch(
         `${process.env.NEXTAUTH_URL}/api/spotify/app-token`
@@ -94,10 +94,29 @@ export async function POST(
       );
     }
   } else {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    const adminId = process.env.ADMIN_ID;
+    const params = new URLSearchParams();
+    if (!adminId) {
+      throw new Error('Admin email not configured');
+    }
+
+    const user = await getSpotifyIdByUserId(adminId);
+
+    if (!user.spotifyId) {
+      return NextResponse.json(
+        { error: 'Could not get spot ID from admid ID' },
+        { status: 500 }
+      );
+    }
+    const { accessToken: token, expiresAt } = await refreshSpotifyToken(user.id);
+
+    console.log(" api/playlists/create : Admin token retrieved")
+
+    accessToken = token;
+
   }
 
-  if (!session?.spotifyAccessToken) {
+  if (!accessToken) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
