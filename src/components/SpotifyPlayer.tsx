@@ -5,6 +5,8 @@ import { useEffect, useRef, useState } from 'react';
 
 interface SpotifyPlayerProps {
   trackId: string;
+  shouldPause: boolean;
+  handleChangeTrack?: (trackId: string) => void;
   width?: string | number;
   height?: string | number;
   theme?: 'dark' | 'light'; // Note: only 'dark' is officially supported
@@ -19,7 +21,9 @@ declare global {
 }
 
 const SpotifyPlayer: React.FC<SpotifyPlayerProps> = ({ 
-  trackId, 
+  trackId,
+  shouldPause,
+  handleChangeTrack,
   width = '50%', 
   height = '160',
   theme = 'dark',
@@ -28,6 +32,8 @@ const SpotifyPlayer: React.FC<SpotifyPlayerProps> = ({
   const embedRef = useRef<HTMLDivElement>(null);
   const controllerRef = useRef<any>(null);
   const [isReady, setIsReady] = useState(false);
+  const [prevTrackId, setPrevTrackId] = useState<string>('');
+  const [isPaused, setIsPaused] = useState<Boolean>(false);
 
   useEffect(() => {
     let script = document.querySelector('script[src="https://open.spotify.com/embed/iframe-api/v1"]') as HTMLScriptElement;
@@ -79,14 +85,33 @@ const SpotifyPlayer: React.FC<SpotifyPlayerProps> = ({
   }, [isReady, trackId, width, height]);
 
   useEffect(() => {
+    if (trackId == prevTrackId && shouldPause){
+      console.log(' Previous track, pause');
+      setTimeout(() => {
+        controllerRef.current?.pause();
+      }, 200);
+      setIsPaused(true);
+      return;
+    }
+    if (trackId == prevTrackId && !shouldPause){
+      console.log(' unpause');
+      
+      controllerRef.current?.resume();
+      
+      setIsPaused(false);
+      return;
+    }
     if (controllerRef.current && trackId) {
+      console.log("Why must I suffer");
       const cleanTrackId = trackId.split('?')[0].trim();
       controllerRef.current.loadUri(`spotify:track:${cleanTrackId}`);
+      setPrevTrackId(trackId);
+      setIsPaused(false);
       setTimeout(() => {
         controllerRef.current?.play();
       }, 300);
     }
-  }, [trackId]);
+  }, [trackId, shouldPause, handleChangeTrack]);
 
   return (
     <div

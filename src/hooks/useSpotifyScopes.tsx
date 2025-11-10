@@ -3,9 +3,9 @@
 import React, { useState, useCallback, useEffect } from 'react';
 import { useSession, signIn } from 'next-auth/react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { 
-  SpotifyScope, 
-  hasRequiredScopes, 
+import {
+  SpotifyScope,
+  hasRequiredScopes,
   getMissingScopes,
   formatScopesForAuth,
   FEATURE_SCOPES,
@@ -56,7 +56,7 @@ export function useSpotifyScopes(): UseScopesReturn {
     if (status === 'unauthenticated' || !session) {
       console.log('❌ No session found, redirecting to sign in');
       setIsRequesting(true);
-      
+
       await signIn('spotify', {
         callbackUrl: window.location.pathname + window.location.search,
       });
@@ -72,14 +72,14 @@ export function useSpotifyScopes(): UseScopesReturn {
     console.log('📋 Missing scopes:', missingScopes);
 
     setIsRequesting(true);
-    
+
     try {
       // Combine existing + new scopes
       const allScopes = [...new Set([...grantedScopes, ...requiredScopes])];
       const scopeString = formatScopesForAuth(allScopes as SpotifyScope[]);
-      
+
       console.log('🔄 Requesting reauthorization with scopes:', scopeString);
-      
+
       // Redirect to our custom reauth endpoint
       window.location.href = `/api/auth/spotify/reauth?scopes=${encodeURIComponent(scopeString)}`;
     } catch (error) {
@@ -120,24 +120,26 @@ export function withSpotifyScopes<P extends object>(
 
     if (!hasFeature(requiredFeature) && !hasRequestedOnce) {
       return (
-        <div>
+        <div className='w-full h-full flex flex-col items-center'>
+          <div className="pb-8 text-center ">
+            <button
+              onClick={() => {
+                setHasRequestedOnce(true);
+                requestFeature(requiredFeature);
+              }}
+              disabled={isRequesting}
+              className="group relative bg-green-600 bg-opacity-50 hover:bg-green-700/80 backdrop-blur-xl outline outline-1 outline-green-500 text-white px-6 py-3 rounded-lg disabled:opacity-50"
+            >
+              {isRequesting ? 'Redirecting...' : 'Connect Spotify'}
+              <div className="absolute left-1/2 -translate-x-1/2 bottom-full mb-2 hidden group-hover:block
+                              bg-gray-800 text-white text-sm px-2 py-1 rounded whitespace-nowrap
+                              opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-[2000ms] z-10">
+                Connect Spotify to add playlists directly
+              </div>
+            </button>
+
+          </div>
           <Component {...props} />
-        
-        <div className="p-8 text-center">
-          <p className="text-gray-600 mb-6">
-            Connect Spotify to download playlists
-          </p>
-          <button
-            onClick={() => {
-              setHasRequestedOnce(true);
-              requestFeature(requiredFeature);
-            }}
-            disabled={isRequesting}
-            className="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg disabled:opacity-50"
-          >
-            {isRequesting ? 'Redirecting...' : 'Connect Spotify'}
-          </button>
-        </div>
         </div>
       );
     }
@@ -145,9 +147,8 @@ export function withSpotifyScopes<P extends object>(
     return <Component {...props} />;
   };
 
-  ProtectedComponent.displayName = `withSpotifyScopes(${
-    Component.displayName || Component.name || 'Component'
-  })`;
+  ProtectedComponent.displayName = `withSpotifyScopes(${Component.displayName || Component.name || 'Component'
+    })`;
 
   return ProtectedComponent;
 }

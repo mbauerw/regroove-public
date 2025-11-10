@@ -53,7 +53,6 @@ const SpotifyDropZone: React.FC<SpotifyDropZoneProps> = ({ handleChangeTrack, se
 
     setIsSpinning(true);
     setIsDragHovered(false);
-    // Get the URL data from the drag event
     const url = e.dataTransfer.getData('text/uri-list') ||
       e.dataTransfer.getData('text/plain');
 
@@ -73,7 +72,7 @@ const SpotifyDropZone: React.FC<SpotifyDropZoneProps> = ({ handleChangeTrack, se
   };
 
   const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
-    e.preventDefault(); // Required to allow drop
+    e.preventDefault(); 
 
     setIsDragHovered(true);
   };
@@ -89,7 +88,7 @@ const SpotifyDropZone: React.FC<SpotifyDropZoneProps> = ({ handleChangeTrack, se
       onDrop={handleDrop}
       onDragOver={handleDragOver}
       onDragExit={handleMouseLeave}
-      className={`h-full w-full max-w-[700px] relative rounded-2xl flex flex-col justify-center items-center transition-all duration-1000 border-4 border-dotted border-white ${isDragHovered ? '-translate-y-5' : 'translate-y-0'} ${isSpinning || playlistImage ? '!border-transparent ' : ' border-white'}`}
+      className={`h-full w-full max-w-[800px] relative rounded-2xl flex flex-col justify-center items-center transition-all duration-1000 border-4 border-dotted border-white ${isDragHovered ? '-translate-y-5' : 'translate-y-0'} ${isSpinning || playlistImage ? '!border-transparent ' : ' border-white'}`}
     >
       {/* Drop Zone Text */}
       <div className="flex items-center w-full p-10 justify-center z-20">
@@ -100,7 +99,7 @@ const SpotifyDropZone: React.FC<SpotifyDropZoneProps> = ({ handleChangeTrack, se
           <h1 className="text-white text-center tracking-wide text-wrap  text-3xl">Drag & Drop Playlist Here</h1>
         </div>
       </div>
-      <div className='px-20 pb-20 col-span-1 row-span-1 w-full h-full flex items-center justify-center'>
+      <div className='px-20 pb-20 col-span-1 row-span-1 max-w-[700px] w-full h-full flex items-center justify-center'>
         <VinylAnimation isSpinning={isSpinning} setIsSpinning={setIsSpinning} playlistImage={playlistImage} className=''></VinylAnimation>
       </div>
 

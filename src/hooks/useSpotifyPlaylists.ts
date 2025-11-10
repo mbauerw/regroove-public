@@ -28,7 +28,7 @@ interface UseSpotifyPlaylistsReturn {
   ) => Promise<void>;
   fetchCurrentUserPlaylists: (
     options?: { limit?: number; offset?: number }
-  ) => Promise<void>;
+  ) => Promise<CurrentUserPlaylists | null>;
   fetchUserPlaylists: (
     userId: string,
     options?: { limit?: number; offset?: number }
@@ -93,8 +93,10 @@ export const useSpotifyPlaylists = (): UseSpotifyPlaylistsReturn => {
     try {
       const data = await playlistsAPI.getCurrentUserPlaylists(options);
       setCurrentUserPlaylists(data);
+      return data;
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to fetch current user playlists');
+      return null;
     } finally {
       setLoading(false);
     }

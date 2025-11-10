@@ -15,9 +15,10 @@ interface MultipleTracksTableProps {
   tracks: MultipleTracks
   handleChangeTrack: (trackId: string) => void
   title?: string
+  displayImage?: string
 }
 
-const MultipleTracksTable: React.FC<MultipleTracksTableProps> = ({ tracks, handleChangeTrack, title = `Sorted Tracks` }) => {
+const MultipleTracksTable: React.FC<MultipleTracksTableProps> = ({ tracks, handleChangeTrack, title = `Sorted Tracks`, displayImage="/white-logo-album.png" }) => {
   const [currentPage, setCurrentPage] = useState(0);
   const [sortField, setSortField] = useState<SortField | null>(null);
   const [sortDirection, setSortDirection] = useState<SortDirection>('asc');
@@ -110,9 +111,10 @@ const MultipleTracksTable: React.FC<MultipleTracksTableProps> = ({ tracks, handl
   
   return (
     <div className={`${bgTable} rounded-lg shadow-xl overflow-hidden mt-6 border border-gray-700`}>
-      <div className="px-6 py-4 border-b border-gray-700">
-        <h3 className="text-3xl font-bold text-gray-100">
-          {title} ({validTracks.length} tracks)
+      <div className="px-10 py-6 space-x-20 border-b border-gray-700 flex flex-row justify-start items-center">
+        <Image src={displayImage} alt="Recommendations Image" height={120} width={120} />
+        <h3 className="text-5xl font-bold text-gray-100">
+          {title}
         </h3>
         {/* <p className="text-sm text-gray-400">
           {sortField ? `Sorted by ${sortField} (${sortDirection === 'asc' ? 'ascending' : 'descending'}) - ` : 'Ranked from most to least popular - '}
@@ -120,8 +122,8 @@ const MultipleTracksTable: React.FC<MultipleTracksTableProps> = ({ tracks, handl
         </p> */}
       </div>
       <div className="overflow-x-auto">
-        <table className="min-w-full divide-y divide-gray-700">
-          <thead className="bg-gray-900">
+        <table className="min-w-full divide-y divide-gray-700 bg-gray-900/50 backdrop-blur-xl">
+          <thead className="backdrop-blur-xl">
             <tr>
               <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">#</th>
               <SortableHeader field="track">Track</SortableHeader>
