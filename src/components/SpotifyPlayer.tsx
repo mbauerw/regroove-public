@@ -9,8 +9,9 @@ interface SpotifyPlayerProps {
   handleChangeTrack?: (trackId: string) => void;
   width?: string | number;
   height?: string | number;
-  theme?: 'dark' | 'light'; // Note: only 'dark' is officially supported
+  theme?: 'dark' | 'light';
   className?: string;
+  mirrored?: boolean; // New prop
 }
 
 declare global {
@@ -27,7 +28,8 @@ const SpotifyPlayer: React.FC<SpotifyPlayerProps> = ({
   width = '50%', 
   height = '160',
   theme = 'dark',
-  className = ''
+  className = '',
+  mirrored = true // Default to false
 }) => {
   const embedRef = useRef<HTMLDivElement>(null);
   const controllerRef = useRef<any>(null);
@@ -117,7 +119,7 @@ const SpotifyPlayer: React.FC<SpotifyPlayerProps> = ({
     <div
       ref={embedRef} 
       id="spotify-embed"
-      className={`rounded-lg shadow-lg ${className}`} // Add custom styling here
+      className={`rounded-lg shadow-lg ${className}`}
     />
   );
 };

@@ -60,16 +60,6 @@ export default function HomePage() {
   } = useCreatePlaylist();
 
 
-  // useEffect(() => {
-  //   if (status !== 'loading') {
-  //     setShowContent(true);
-  //   } else {
-
-  //     const timer = setTimeout(() => setShowContent(true), 10);
-  //     return () => clearTimeout(timer);
-  //   }
-  // }, [status]);
-
   const handleChangeTrack = (track: string) => {
     const cleanTrack = track.split('?')[0].trim();
     if (cleanTrack == playerLink) {
@@ -146,7 +136,7 @@ export default function HomePage() {
         if (displayPlaylist.name) {
           setRecommendationsTitle(displayPlaylist.name);
         }
-        if (displayPlaylist.images[0].url){
+        if (displayPlaylist.images[0].url) {
           setRecommendationsImage(displayPlaylist.images[0].url);
         }
         setRecommendations(recommends);
@@ -214,34 +204,31 @@ export default function HomePage() {
 
           {/* spotify player */}
           <div
-              className={`fixed h-auto top-20 z-50 hover:cursor-pointer transition-all duration-1000 ease-in-out 
+            className={`fixed h-auto top-20 z-50 hover:cursor-pointer transition-all duration-1000 ease-in-out 
                 ${playerExpand ? 'left-0' : '-left-[350px]'} ${expandClickCount === 1 ? 'ring-2 ring-green-400' : ''}`}
-              style={{ width: '400px' }}
-            >
-              <div onClick={handlePlayerClick} className='absolute right-0 z-100 hover:cursor-pointer h-[100px] w-[74%] '></div>
-              <SpotifyPlayer trackId={playerLink} shouldPause={shouldPause} handleChangeTrack={handleChangeTrack} width={400} height={160} className='z-40' />
-            </div>
+            style={{ width: '400px' }}
+          >
+            <div onClick={handlePlayerClick} className='absolute right-0 z-100 hover:cursor-pointer h-[100px] w-[74%] '></div>
+            <SpotifyPlayer trackId={playerLink} shouldPause={shouldPause} handleChangeTrack={handleChangeTrack} width={400} height={160} className='z-40' />
+          </div>
 
 
           {/* Drag and Drop Zone and playlist display */}
-          <div className='w-full py-20 flex flex-col justify-center items-center relative bg-black backdrop-blur-xl'>
+          <div className='w-full h-full flex flex-col bg-black px-5'>
 
-            <div className='absolute left-0'>
+          
+          <div className='w-full h-full py-20 px-5 gap-x-5 flex flex-row-reverse justify-start items-start relative bg-black backdrop-blur-xl'>
+
+            <div className=''>
               <CurrentUserPlaylistSelector></CurrentUserPlaylistSelector>
-              
+
             </div>
             <SpotifyDropZone handleChangeTrack={handleChangeTrack} setDisplayPlaylist={setDisplayPlaylist} ></SpotifyDropZone>
-
-            <div>
-              <button onClick={handleClearData} className='w-200 h-100 border-2 border-white bg-red-600'> CLEAR DATA</button>
-            </div>
-
-
-
+          </div>
             {recommendationsLoading && (
-              <div className="flex items-center justify-center py-8 px-4">
-                <div className="bg-gray-400 rounded-lg shadow-sm border border-gray-200 p-8 flex flex-col items-center gap-3">
-                  <h1 className="text-3xl font-semibold text-black animate-pulse">
+              <div className="flex items-center justify-center px-4">
+                <div className=" rounded-lg flex flex-col items-center gap-3">
+                  <h1 className="text-6xl font-semibold text-white animate-pulse">
                     ReGrooving...
                   </h1>
                 </div>
@@ -255,7 +242,7 @@ export default function HomePage() {
             {recommendations &&
               <div>
                 {!createPlaylist &&
-                  <div className="flex items-center justify-center py-8 px-4" >
+                  <div className="flex items-center justify-center px-4" >
                     <CreatePlaylistPopup handlePlaylistSubmit={handlePlaylistSubmit} />
                   </div>
 
@@ -263,8 +250,6 @@ export default function HomePage() {
                 {/* Created playlist table  */}
                 {createPlaylist &&
                   <div>
-                    <h1>Damn bruv you did it </h1>
-                    <br />
                     <PlaylistTable playlist={createPlaylist} handleChangeTrack={handleChangeTrack} />
                   </div>
                 }
@@ -272,6 +257,9 @@ export default function HomePage() {
                 {/* Recommendations table  */}
                 <div>
                   <MultipleTracksTable tracks={recommendations} handleChangeTrack={handleChangeTrack} title={recommendationsTitle ? `ReGrooved ${recommendationsTitle}` : 'ReGroove Recommendations'} displayImage={recommendationsImage} />
+                </div>
+                <div>
+                  <button onClick={handleClearData} className='w-200 h-100 border-2 border-white bg-red-600'> CLEAR DATA</button>
                 </div>
               </div>
             }

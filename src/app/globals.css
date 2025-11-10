@@ -95,3 +95,15 @@
 .vinyl-spin {
   animation: spin-vinyl var(--speed, 20s) linear infinite;
 }
+
+/* globals.css or app.css */
+.hide-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;  /* Chrome, Safari, Opera */
+  scrollbar-width: none;
+  scrollbar-color: black;
+}

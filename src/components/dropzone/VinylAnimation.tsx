@@ -42,16 +42,16 @@ const VinylAnimation: React.FC<VinylAnimationProps> = ({ isSpinning, setIsSpinni
   const handleClick = () => setIsSpinning(!isSpinning);
 
   return (
-    <div className={`aspect-square w-full max-w-full max-h-full flex items-center justify-center bg-yellow-950 p-10 rounded-lg border border-neutral-300 outline-white outline-4 shadow shadow-black shadow-xl`}>
+    <div onClick={handleClick} className={`aspect-square w-full cursor-pointer max-w-full max-h-full flex items-center justify-center bg-yellow-950 p-10 rounded-lg border border-neutral-300 outline-white outline-4 shadow shadow-black shadow-xl z-10`}>
       
-      <div className="relative cursor-pointer " onClick={handleClick}>
+      <div  className="relative cursor-pointer" >
         {/* Glow effect behind the vinyl */}
         {isSpinning && (
           <div className="absolute inset-0 blur-2xl opacity-50 bg-pink-500 rounded-full animate-pulse"></div>
         )}
 
         {/* Vinyl record */}
-        <div className='relative '>
+        <div  className='relative '>
 
           <div
             ref={vinylRef}
@@ -63,7 +63,7 @@ const VinylAnimation: React.FC<VinylAnimationProps> = ({ isSpinning, setIsSpinni
               alt="ReGroove Album"
               width={800}
               height={800}
-              className="object-contain "
+              className="object-contain"
             />
             {playlistImage && 
               <Image  
@@ -90,7 +90,7 @@ const VinylAnimation: React.FC<VinylAnimationProps> = ({ isSpinning, setIsSpinni
               alt="tonearm"
               width={400}
               height={400}
-              className="object-contain w-full h-full"
+              className="object-contain w-full h-full pointer-events-none"
             />
 
           </div>

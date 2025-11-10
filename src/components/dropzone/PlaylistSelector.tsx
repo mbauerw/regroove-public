@@ -5,6 +5,8 @@ import { useGetRecommendations } from '@/hooks/useGetRecommendations';
 import { useSpotifyPlaylists } from '@/hooks';
 import { getPlaylistArtists, getPlaylistTopArtists, getPlaylistTracks, rankPlaylistTracks } from '@/lib/parsers/parseSpotifyPlaylist';
 import { useSession } from 'next-auth/react';
+import { IoMdArrowDropupCircle } from "react-icons/io";
+
 
 
 interface CurrentUserPlaylistSelectorProps {
@@ -22,6 +24,8 @@ const CurrentUserPlaylistSelector: React.FC<CurrentUserPlaylistSelectorProps> = 
 
   const [userSelectedPlaylist, setUserSelectedPlaylist] = useState<SpotifyPlaylist>();
   const [currentPlaylists, setCurrentPlaylists] = useState<CurrentUserPlaylists>();
+
+  const [selectorExpand, setSelectorExpand] = useState<Boolean>(true);
 
 
   const {
@@ -115,10 +119,51 @@ const CurrentUserPlaylistSelector: React.FC<CurrentUserPlaylistSelectorProps> = 
   const handleGetRecommendations = async (playlist: SpotifyPlaylist) => {
     await getRecommendations(playlist);
   }
+
+  const handleExpandClick = () => {
+    setSelectorExpand(prev => !prev)
+
+  }
+
+  const handleDragStart = (e: React.DragEvent<HTMLTableRowElement>, playlist: SpotifyPlaylist) => {
+    // Construct a Spotify URL that the drop zone can parse
+    const spotifyUrl = `https://open.spotify.com/playlist/${playlist.id}`;
+    
+    // Set both formats for compatibility
+    e.dataTransfer.setData('text/uri-list', spotifyUrl);
+    e.dataTransfer.setData('text/plain', spotifyUrl);
+    
+    // Optional: Set drag effect
+    e.dataTransfer.effectAllowed = 'copy';
+  }
+
+  const bgTable = 'bg-gradient-to-b from-cyan-700 via-black to-black'
+  const outlineTable = 'outline-cyan-800'
+  const textColor = 'text-white'
+
   if (!currentPlaylists){
     return (
-      <div className="bg-white rounded-lg shadow overflow-hidden max-w-[500px]">
+      <div className={`${bgTable} scrollbar-hide rounded-lg shadow overflow-hidden max-w-[260px]`}>
+        <div className={`px-6 py-4 border-b`}>
+          <h3 className={`text-xl font-bold ${textColor}`}>
+            Your Playlists
+          </h3>
+        </div>
         <h1>No Profile Connected</h1>
+        <div className={`overflow-x-auto scrollbar-hide`}>
+          <table className={`min-w-full divide-y divide-transparent`}>
+            <thead className={`bg-gray-50 sticky top-0 z-10`}>
+              <tr>
+                <th className={`px-6 py-3 text-left text-xs font-medium ${textColor} uppercase tracking-wider`}>
+                  Playlist
+                </th>
+                <th className={`px-6 py-3 text-left text-xs font-medium ${textColor} uppercase tracking-wider`}>
+                  Tracks
+                </th>
+              </tr>
+            </thead>
+          </table>
+      </div>
       </div>
 
 
@@ -126,61 +171,61 @@ const CurrentUserPlaylistSelector: React.FC<CurrentUserPlaylistSelectorProps> = 
   }
 
     return (
-      <div className="bg-white rounded-lg shadow overflow-hidden max-w-[500px]">
-        <div className="px-6 py-4 border-b">
-          <h3 className="text-xl font-bold text-gray-900">
+    <div className=' scrollbar-hide'>
+      <div className={`${bgTable} rounded-lg outline outline-2  ${outlineTable}  overflow-hidden max-w-[260px] z-50`}>
+        <div className={`px-6 py-4 `}>
+          <h3 className={`text-lg font-bold ${textColor}`}>
             Your Playlists ({currentPlaylists.total} total)
           </h3>
-          <p className="text-sm text-gray-500">
-            Showing {currentPlaylists.items.length} playlists (offset: {currentPlaylists.offset})
-          </p>
         </div>
-        <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-gray-50 sticky top-0 z-10">
+        <div className={` !scrollbar-hide overflow-x-auto transition-[max-height] duration-2000  ${selectorExpand ? 'xl:!max-h-[700px] md:!max-h-[500px] max-h-[600px] ' : ' max-h-0'}`}>          
+          <table className={`min-w-full divide-y divide-transparent`}>
+            <thead className={`bg-black/80 sticky top-0 z-10`}>
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className={`px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider`}>
                   Playlist
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className={`px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider`}>
                   Tracks
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className={`px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider`}>
                   Public
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className={`px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider`}>
                   Collaborative
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className={`px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider`}>
                   Description
                 </th>
               </tr>
             </thead>
-          </table>
-          <div className="overflow-y-auto" style={{ maxHeight: '600px' }}>
-            <table className="min-w-full divide-y divide-gray-200">
-              <tbody className="bg-white divide-y divide-gray-200">
+         
+              <tbody className={`divide-y divide-transparent`}>
                 {currentPlaylists.items.map((playlist, index) => (
-                  <tr key={playlist.id || index} className="hover:bg-gray-50">
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="flex items-center">
+                  <tr 
+                    key={playlist.id || index} 
+                    className={`hover:bg-slate-900 cursor-grab active:cursor-grabbing`}
+                    draggable={true}
+                    onDragStart={(e) => handleDragStart(e, playlist)}
+                  >
+                    <td className={`px-6 py-4 whitespace-nowrap`}>
+                      <div className={`flex items-center`}>
                         {playlist.images?.[0] && (
                           <img
                             src={playlist.images[0].url}
                             alt={playlist.name}
-                            className="w-10 h-10 rounded mr-3"
+                            className={`w-10 h-10 rounded mr-3`}
                           />
                         )}
                         <div>
-                          <div className="font-medium text-gray-900">{playlist.name}</div>
-                          <div className="text-sm text-gray-500">{playlist.id}</div>
+                          <div className={`font-medium ${textColor}`}>{playlist.name}</div>
                         </div>
                       </div>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                    <td className={`px-6 py-4 whitespace-nowrap text-sm ${textColor}`}>
                       {playlist.tracks.total}
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                    <td className={`px-6 py-4 whitespace-nowrap text-sm ${textColor}`}>
                       <span className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${playlist.public
                         ? 'bg-green-100 text-green-800'
                         : 'bg-red-100 text-red-800'
@@ -188,7 +233,7 @@ const CurrentUserPlaylistSelector: React.FC<CurrentUserPlaylistSelectorProps> = 
                         {playlist.public ? 'Public' : 'Private'}
                       </span>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                    <td className={`px-6 py-4 whitespace-nowrap text-sm ${textColor}`}>
                       <span className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${playlist.collaborative
                         ? 'bg-blue-100 text-blue-800'
                         : 'bg-gray-100 text-gray-800'
@@ -196,7 +241,7 @@ const CurrentUserPlaylistSelector: React.FC<CurrentUserPlaylistSelectorProps> = 
                         {playlist.collaborative ? 'Yes' : 'No'}
                       </span>
                     </td>
-                    <td className="px-6 py-4 text-sm text-gray-500 max-w-xs truncate">
+                    <td className={`px-6 py-4 text-sm ${textColor} max-w-xs truncate`}>
                       {playlist.description || 'No description'}
                     </td>
                   </tr>
@@ -204,10 +249,16 @@ const CurrentUserPlaylistSelector: React.FC<CurrentUserPlaylistSelectorProps> = 
               </tbody>
             </table>
           </div>
-        </div>
+        
         <div>
-        </div>
       </div>
+      
+    </div>
+    <button onClick={handleExpandClick} className={`pt-1 w-full h-15 bg-cyan-700 flex justify-center items-center outline-black hover:bg-cyan-500 rounded-b-xl transition-color duration-500`}>
+      <IoMdArrowDropupCircle className={`w-8 h-8 transition-all duration-2000 ${selectorExpand ? '' : 'rotate-180'}`}></IoMdArrowDropupCircle>
+
+    </button>
+    </div>
   );
 };
 
