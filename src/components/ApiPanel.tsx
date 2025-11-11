@@ -913,7 +913,7 @@ const ApiPanel = ({
         )}
       </div>
       {/* <Spotify link={`https://open.spotify.com/track/${playerLink}`} /> */}
-      <SpotifyPlayer trackId={playerLink} width="50%" height={260} />
+      <SpotifyPlayer trackId={playerLink} width="50%" height={260} shouldPause={false} />
     </div>
   )
 }

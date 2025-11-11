@@ -8,7 +8,7 @@ import { motion } from 'framer-motion';
 import MissionBlurb from "./MissionBlurb";
 
 interface HeroProps {
-  playerLink: string;
+  playerLink: string | undefined;
   session: Session | null;
 }
 

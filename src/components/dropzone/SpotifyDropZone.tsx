@@ -99,7 +99,7 @@ const SpotifyDropZone: React.FC<SpotifyDropZoneProps> = ({ handleChangeTrack, se
           <h1 className="text-white text-center tracking-wide text-wrap  text-3xl">Drag & Drop Playlist Here</h1>
         </div>
       </div>
-      <div className='px-20 py-20 col-span-1 row-span-1 max-w-[800px] w-full h-full flex items-center content-center justify-center'>
+      <div className='p-2 xs:p-5 sm:p-10 lg:p-15 xl:p-20 col-span-1 row-span-1 max-w-[800px] w-full h-full flex items-center content-center justify-center'>
         <VinylAnimation isSpinning={isSpinning} setIsSpinning={setIsSpinning} playlistImage={playlistImage} className=''></VinylAnimation>
       </div>
 
@@ -117,7 +117,4 @@ const SpotifyDropZone: React.FC<SpotifyDropZoneProps> = ({ handleChangeTrack, se
   );
 }
 
-export default withSpotifyScopes(
-  SpotifyDropZone,
-  'managePlaylists'
-);
+export default SpotifyDropZone ;

@@ -118,29 +118,36 @@ export function withSpotifyScopes<P extends object>(
     const { hasFeature, requestFeature, isRequesting } = useSpotifyScopes();
     const [hasRequestedOnce, setHasRequestedOnce] = useState(false);
 
-    if (!hasFeature(requiredFeature) && !hasRequestedOnce) {
+    const ConnectButton = () => {
       return (
-        <div className='w-full h-full flex flex-col items-center'>
-          <div className="pb-8 text-center ">
-            <button
-              onClick={() => {
-                setHasRequestedOnce(true);
-                requestFeature(requiredFeature);
-              }}
-              disabled={isRequesting}
-              className="group relative bg-green-600 bg-opacity-50 hover:bg-green-700/80 backdrop-blur-xl outline outline-1 outline-green-500 text-white px-6 py-3 rounded-lg disabled:opacity-50"
-            >
-              {isRequesting ? 'Redirecting...' : 'Connect Spotify'}
-              <div className="absolute left-1/2 -translate-x-1/2 bottom-full mb-2 hidden group-hover:block
+        
+
+        <button
+          onClick={() => {
+            setHasRequestedOnce(true);
+            requestFeature(requiredFeature);
+          }}
+          disabled={isRequesting}
+          className="group relative h-12 bg-green-500 hover:bg-green-600 backdrop-blur-xl outline outline-1 outline-green-500 text-white  py-1 px-1 sm:py-2 sm:px-1 md:px-4 md:py-3 rounded-lg disabled:opacity-50 !overflow-visible"
+        >
+          {isRequesting ? 'Redirecting...' : 'Connect Spotify'}
+          <div className="absolute left-1/2 -translate-x-1/2 bottom-full mb-2 hidden group-hover:block
                               bg-gray-800 text-white text-sm px-2 py-1 rounded whitespace-nowrap
                               opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-[2000ms] z-10">
-                Connect Spotify to add playlists directly
-              </div>
-            </button>
-
+            Connect Spotify to add playlists directly
           </div>
-          <Component {...props} />
-        </div>
+        </button>
+                  
+    
+      )
+    }
+
+    if (!hasFeature(requiredFeature) && !hasRequestedOnce) {
+
+      return (
+        
+          <Component {...props}> <ConnectButton/> </Component>
+
       );
     }
 

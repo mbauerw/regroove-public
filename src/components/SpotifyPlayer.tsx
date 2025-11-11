@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 interface SpotifyPlayerProps {
-  trackId: string;
+  trackId: string | undefined;
   shouldPause: boolean;
   handleChangeTrack?: (trackId: string) => void;
   width?: string | number;
@@ -66,10 +66,10 @@ const SpotifyPlayer: React.FC<SpotifyPlayerProps> = ({
 
   useEffect(() => {
     if (isReady && embedRef.current && window.SpotifyIFrameAPI && !controllerRef.current) {
-      const cleanTrackId = trackId.split('?')[0].trim();
-      
+      const defaultUri = trackId ? `spotify:track:${trackId.split('?')[0].trim()}` : '';
+
       const options = {
-        uri: `spotify:track:${cleanTrackId}`,
+        uri: defaultUri || 'https://open.spotify.com/track/2bNCdW4rLnCTzgqUXTTDO1',
         width: width,
         height: height,
       };

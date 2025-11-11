@@ -33,7 +33,7 @@ export default function HomePage() {
 
 
   // spotify widget player params
-  const [playerLink, setPlayerLink] = useState("5ihDGnhQgMA0F0tk9fNLlA");
+  const [playerLink, setPlayerLink] = useState<string>();
   const [playerExpand, setPlayerExpand] = useState(false);
   const [expandClickCount, setExpandClickCount] = useState(0);
   const [shouldPause, setShouldPause] = useState(true);
@@ -192,13 +192,13 @@ export default function HomePage() {
       </nav>
 
 
-      <main className="mx-auto h-full px-4 sm:px-6 lg:px-8 pb-16">
+      <main className="mx-auto h-full  pb-16">
 
         <div className='h-full flex flex-col pt-40'>
           {/* hero */}
           <Hero playerLink={playerLink} session={session} />
 
-          <div className='pt-40'>
+          <div className='pt-20 mt-[200px] pb-10 bg-black '>
             <HowItWorks ></HowItWorks>
           </div>
 
@@ -214,17 +214,24 @@ export default function HomePage() {
 
 
           {/* Drag and Drop Zone and playlist display */}
-          <div className='w-full h-full flex flex-col bg-black px-5'>
+          <div className='w-full h-full flex flex-col bg-black px-5 '>
 
-          
-          <div className='w-full h-full py-20 px-5 gap-x-5 flex flex-row-reverse justify-start items-start relative bg-black backdrop-blur-xl'>
 
-            <div className=''>
-              <CurrentUserPlaylistSelector></CurrentUserPlaylistSelector>
+            <div className='w-full h-full py-20 px-5 gap-x-5 grid grid-cols-[1fr_3fr_minmax(300px,1fr)] items-start relative bg-black backdrop-blur-xl'>
 
+              <div className='w-full'>
+
+              </div>
+              <div className='flex justify-center items-center'>
+                <SpotifyDropZone handleChangeTrack={handleChangeTrack} setDisplayPlaylist={setDisplayPlaylist} ></SpotifyDropZone>
+
+
+              </div>
+              <div className=''>
+                <CurrentUserPlaylistSelector></CurrentUserPlaylistSelector>
+
+              </div>
             </div>
-            <SpotifyDropZone handleChangeTrack={handleChangeTrack} setDisplayPlaylist={setDisplayPlaylist} ></SpotifyDropZone>
-          </div>
             {recommendationsLoading && (
               <div className="flex items-center justify-center px-4">
                 <div className=" rounded-lg flex flex-col items-center gap-3">
@@ -241,12 +248,7 @@ export default function HomePage() {
 
             {recommendations &&
               <div>
-                {!createPlaylist &&
-                  <div className="flex items-center justify-center px-4" >
-                    <CreatePlaylistPopup handlePlaylistSubmit={handlePlaylistSubmit} />
-                  </div>
 
-                }
                 {/* Created playlist table  */}
                 {createPlaylist &&
                   <div>
@@ -256,7 +258,13 @@ export default function HomePage() {
 
                 {/* Recommendations table  */}
                 <div>
-                  <MultipleTracksTable tracks={recommendations} handleChangeTrack={handleChangeTrack} title={recommendationsTitle ? `ReGrooved ${recommendationsTitle}` : 'ReGroove Recommendations'} displayImage={recommendationsImage} />
+                  <MultipleTracksTable tracks={recommendations} handleChangeTrack={handleChangeTrack} title={recommendationsTitle ? `ReGrooved ${recommendationsTitle}` : 'ReGroove Recommendations'} displayImage={recommendationsImage}>
+                    {!createPlaylist &&
+                      <div className="flex items-center justify-center px-4" >
+                        <CreatePlaylistPopup handlePlaylistSubmit={handlePlaylistSubmit} />
+                      </div>
+                    }
+                  </MultipleTracksTable>
                 </div>
                 <div>
                   <button onClick={handleClearData} className='w-200 h-100 border-2 border-white bg-red-600'> CLEAR DATA</button>

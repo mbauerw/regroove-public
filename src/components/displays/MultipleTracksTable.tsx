@@ -12,13 +12,14 @@ type SortField = 'track' | 'artist' | 'duration' | 'popularity' | 'explicit';
 type SortDirection = 'asc' | 'desc';
 
 interface MultipleTracksTableProps {
+  children?: React.ReactNode
   tracks: MultipleTracks
   handleChangeTrack: (trackId: string) => void
   title?: string
   displayImage?: string
 }
 
-const MultipleTracksTable: React.FC<MultipleTracksTableProps> = ({ tracks, handleChangeTrack, title = `Sorted Tracks`, displayImage="/white-logo-album.png" }) => {
+const MultipleTracksTable: React.FC<MultipleTracksTableProps> = ({children, tracks, handleChangeTrack, title = `Sorted Tracks`, displayImage="/white-logo-album.png" }) => {
   const [currentPage, setCurrentPage] = useState(0);
   const [sortField, setSortField] = useState<SortField | null>(null);
   const [sortDirection, setSortDirection] = useState<SortDirection>('asc');
@@ -111,15 +112,15 @@ const MultipleTracksTable: React.FC<MultipleTracksTableProps> = ({ tracks, handl
   
   return (
     <div className={`${bgTable} rounded-lg shadow-xl overflow-hidden mt-6 border border-gray-700`}>
-      <div className="px-10 py-6 space-x-20 border-b border-gray-700 flex flex-row justify-start items-center">
+      <div className="px-2 sm:px-5 md:px-10 py-6 space-x-5 sm:space-x-10 md:space-x-20 border-b border-gray-700 flex flex-row justify-start items-center">
         <Image src={displayImage} alt="Recommendations Image" height={120} width={120} />
-        <h3 className="text-5xl font-bold text-gray-100">
+        <h3 className="text-2xl sm:text-3xl md:text-5xl font-bold text-gray-100">
           {title}
         </h3>
-        {/* <p className="text-sm text-gray-400">
-          {sortField ? `Sorted by ${sortField} (${sortDirection === 'asc' ? 'ascending' : 'descending'}) - ` : 'Ranked from most to least popular - '}
-          Showing {startIndex + 1}-{Math.min(endIndex, sortedTracks.length)} of {sortedTracks.length}
-        </p> */}
+        <div className='flex justify-end w-full'>
+          {children}
+        </div>
+        
       </div>
       <div className="overflow-x-auto">
         <table className="min-w-full divide-y divide-gray-700 bg-gray-900/50 backdrop-blur-xl">
@@ -128,7 +129,7 @@ const MultipleTracksTable: React.FC<MultipleTracksTableProps> = ({ tracks, handl
               <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">#</th>
               <SortableHeader field="track">Track</SortableHeader>
               <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider"></th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider"></th>
+              {/* <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider"></th> */}
               <SortableHeader field="artist">Artist</SortableHeader>
               <SortableHeader field="duration">Duration</SortableHeader>
               <SortableHeader field="popularity">Popularity</SortableHeader>
@@ -146,19 +147,19 @@ const MultipleTracksTable: React.FC<MultipleTracksTableProps> = ({ tracks, handl
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div className='flex flex-row justify-start space-x-5 items-center' > 
                       <Image src={track!.album.images[0].url} alt={track!.album.name} width={50} height={50}/>
-                      <div className="font-medium text-gray-100">{track!.name}</div>
+                      <div className="font-medium text-gray-100 truncate">{track!.name}</div>
                     </div>
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap">
+                  <td className=" min-w-[50px] min-h-[50px] whitespace-nowrap">
                     <button
-                      className=' w-[3vw] h-[3vw] bg-green-500 shadow-md hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-green-400 focus:ring-opacity-75 
+                      className=' h-[40px] w-[40px] bg-green-500 shadow-md hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-green-400 focus:ring-opacity-75 
                       border border-solid border-gray-600 rounded-full px-2 text-gray-900 font-medium transition-all duration-600'
                       onClick={() => handleChangeTrack(track!.id)}
                     >
                       <HiPlayPause className='text-black h-full w-full'/>
                     </button>
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap">
+                  {/* <td className="px-6 py-4 whitespace-nowrap">
                     <button
                       className='bg-violet-600 shadow-md hover:bg-violet-700 focus:outline-none focus:ring-2 focus:ring-green-400 focus:ring-opacity-75 
                       border border-solid border-gray-600 rounded-md px-2 text-gray-900 font-medium transition-all duration-600'
@@ -166,7 +167,7 @@ const MultipleTracksTable: React.FC<MultipleTracksTableProps> = ({ tracks, handl
                     >
                       Get Album
                     </button>
-                  </td>
+                  </td> */}
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-300">
                     {track!.artists.map(artist => artist.name).join(', ')}
                   </td>
@@ -196,7 +197,7 @@ const MultipleTracksTable: React.FC<MultipleTracksTableProps> = ({ tracks, handl
         <button
           onClick={handlePrevPage}
           disabled={currentPage === 0}
-          className="px-4 py-2 bg-gray-700 text-gray-200 rounded hover:bg-gray-600 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="px-4 py-2 bg-gray-500 text-neutral-50 rounded hover:bg-gray-600 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           Previous
         </button>
@@ -206,7 +207,7 @@ const MultipleTracksTable: React.FC<MultipleTracksTableProps> = ({ tracks, handl
         <button
           onClick={handleNextPage}
           disabled={currentPage === totalPages - 1}
-          className="px-4 py-2 bg-gray-700 text-gray-200 rounded hover:bg-gray-600 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="px-4 py-2 bg-gray-500 text-neutral-50 rounded hover:bg-gray-600 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           Next
         </button>
