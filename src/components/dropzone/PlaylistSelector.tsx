@@ -146,7 +146,7 @@ const CurrentUserPlaylistSelector: React.FC<CurrentUserPlaylistSelectorProps> = 
   if (!currentPlaylists) {
     return (
       <div className={`${bgTable} scrollbar-hide rounded-lg shadow overflow-visible max-w-[260px] lg:!max-w-[360px] outline outline-2  ${outlineTable}`}>
-        <div className={`px-6 py-4 border-b`}>
+        <div className={`px-6 py-4`}>
           <h3 className={`text-xl font-bold ${textColor}`}>
             Your Spotify Playlists
           </h3>
@@ -165,16 +165,16 @@ const CurrentUserPlaylistSelector: React.FC<CurrentUserPlaylistSelectorProps> = 
   }
 
   return (
-    <div className=' scrollbar-hide'>
-      <div className={`${bgTable} rounded-lg outline outline-2  ${outlineTable}  overflow-hidden max-w-[260px] z-50`}>
+    <div className=''>
+      <div className={`${bgTable} rounded-lg outline outline-2  ${outlineTable}  overflow-hidden max-w-[260px] md: max-w-full z-50`}>
         <div className={`px-6 py-4 `}>
           <h3 className={`text-lg font-bold ${textColor}`}>
             Your Playlists ({currentPlaylists.total} total)
           </h3>
         </div>
-        <div className={` !scrollbar-hide overflow-x-auto transition-[max-height] duration-2000  ${selectorExpand ? 'xl:!max-h-[700px] md:!max-h-[500px] max-h-[600px] ' : ' max-h-0'}`}>
-          <table className={`min-w-full divide-y divide-transparent`}>
-            <thead className={`bg-black/80 sticky top-0 z-10`}>
+        <div className={` transition-[max-height] duration-2000 overflow-x-auto scrollbar [scrollbar-gutter:stable] ${selectorExpand ? 'xl:!max-h-[700px] md:!max-h-[500px] max-h-[600px] ' : ' max-h-0'}`}>
+          <table className={`min-w-full divide-y divide-transparent `}>
+            <thead className={`bg-black/80 sticky top-0`}>
               <tr>
                 <th className={`px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider`}>
                   Playlist
@@ -193,7 +193,7 @@ const CurrentUserPlaylistSelector: React.FC<CurrentUserPlaylistSelectorProps> = 
                 </th>
               </tr>
             </thead>
-
+          
             <tbody className={`divide-y divide-transparent`}>
               {currentPlaylists.items.map((playlist, index) => (
                 <tr

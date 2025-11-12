@@ -120,7 +120,7 @@ export function withSpotifyScopes<P extends object>(
 
     const ConnectButton = () => {
       return (
-        
+
 
         <button
           onClick={() => {
@@ -131,22 +131,23 @@ export function withSpotifyScopes<P extends object>(
           className="group relative h-12 bg-green-500 hover:bg-green-600 backdrop-blur-xl outline outline-1 outline-green-500 text-white  py-1 px-1 sm:py-2 sm:px-1 md:px-4 md:py-3 rounded-lg disabled:opacity-50 !overflow-visible"
         >
           {isRequesting ? 'Redirecting...' : 'Connect Spotify'}
-          <div className="absolute left-1/2 -translate-x-1/2 bottom-full mb-2 hidden group-hover:block
-                              bg-gray-800 text-white text-sm px-2 py-1 rounded whitespace-nowrap
-                              opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-[2000ms] z-10">
+          <div
+            className=" absolute left-1/2 -translate-x-1/2 bottom-full mb-2 bg-gray-800 text-white text-sm px-2 py-1 rounded whitespace-nowrap
+                opacity-0 group-hover:opacity-100 transition-opacity duration-100 delay-0 group-hover:delay-[2000ms] pointer-events-none z-10"
+          >
             Connect Spotify to add playlists directly
           </div>
         </button>
-                  
-    
+
+
       )
     }
 
     if (!hasFeature(requiredFeature) && !hasRequestedOnce) {
 
       return (
-        
-          <Component {...props}> <ConnectButton/> </Component>
+
+        <Component {...props}> <ConnectButton /> </Component>
 
       );
     }

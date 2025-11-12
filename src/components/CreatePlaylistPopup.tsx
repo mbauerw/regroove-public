@@ -3,13 +3,15 @@ import PlaylistForm from "./PlaylistForm";
 import { CreatePlaylistData } from "@/types";
 import { MdClear, MdClose } from "react-icons/md";
 import { X } from 'lucide-react';
+import { MdOutlineLibraryMusic } from "react-icons/md";
 
 
 interface CreatePlaylistPopupProps {
   handlePlaylistSubmit: (data: CreatePlaylistData) => void;
+
 }
 
-const CreatePlaylistPopup: React.FC<CreatePlaylistPopupProps> = ({handlePlaylistSubmit}) => {
+const CreatePlaylistPopup: React.FC<CreatePlaylistPopupProps> = ({ handlePlaylistSubmit }) => {
   const [open, setOpen] = useState(false);
   const modalRef = useRef<HTMLDivElement | null>(null);
 
@@ -31,20 +33,34 @@ const CreatePlaylistPopup: React.FC<CreatePlaylistPopupProps> = ({handlePlaylist
     };
   }, [open]);
 
+  const blackB = "relative px-4 py-2 group h-20 min-w-[120px] bg-black backdrop-blur-xl text-neutral-200 text-xl outline outline-[2px] outline-gray-800 truncate font-semibold rounded-md transition-all duration-600 shadow-md shadow-white hover:shadow-lg hover:shadow-white hover:-translate-y-1 "
+
   return (
-    <div className="flex flex-row-reverse justify-start items-end gap-5 space-x-25">
-      <div id="button-cont" className="flex justify-center items-center ">
+    <div className="flex flex-row-reverse justify-start items-end gap-5 space-x-25 ">
+      <div id="button-cont" className="flex relative group justify-center items-center overflow-visible">
+        <div
+            className=" absolute left-1/2 -translate-x-1/2 bottom-full mb-3 bg-gray-800 text-white text-sm px-2 py-1 rounded whitespace-nowrap
+                opacity-0 group-hover:opacity-100 transition-opacity duration-100 delay-0 group-hover:delay-[1000ms] pointer-events-none z-100"
+          >
+            Upload playlist directly to Spotify
+          </div>
         <button
           onClick={() => setOpen(true)}
-          className="px-4 py-2 h-12 min-w-[120px] bg-cyan-500/50 backdrop-blur-xl text-white text-xl truncate font-semibold rounded-md transition-all duration-600 shadow-md shadow-black hover:shadow-lg hover:shadow-black hover:-translate-y-1  outline outline-[.1px] outline-white"
+          className="relative px-4 py-2 group h-20 min-w-[120px] bg-none backdrop-blur-xl text-neutral-200 text-xl outline outline-[4px] outline-white truncate font-semibold rounded-md transition-all duration-600 shadow-lg shadow-black hover:shadow-xl hover:shadow-black hover:-translate-y-1 "
         >
-          Get Playlist
+          <MdOutlineLibraryMusic className="w-full h-full text-neutral-200" />
         </button>
       </div>
-      <div className="flex h-full items-center justify-center pb-1">
-        <X className="w-6 text-gray-200 shadow-md shadow-black" strokeWidth={3}></X>
+      <div className="flex h-full relative group items-center justify-center pb-1 overflow-visible">
+        <div
+            className=" absolute left-1/2 -translate-x-1/2 bottom-full mb-3 bg-gray-800 text-white text-sm px-2 py-1 rounded whitespace-nowrap
+                opacity-0 group-hover:opacity-100 transition-opacity duration-100 delay-0 group-hover:delay-[1000ms] pointer-events-none z-100"
+          >
+            Clear Playlist
+          </div>
+        <X className="w-6 text-gray-200 hover:-translate-y-1 cursor-pointer transition-all duration-600" strokeWidth={3}></X>
       </div>
-      
+
       {open && (
         <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-70 backdrop-blur-sm z-50">
           {/* Modal Content */}
@@ -64,15 +80,15 @@ const CreatePlaylistPopup: React.FC<CreatePlaylistPopupProps> = ({handlePlaylist
                 </svg>
               </button>
             </div>
-            
+
             <p className="text-gray-400 mb-6 text-sm">
               Fill in the details below to create your new playlist.
             </p>
-            
+
             <PlaylistForm onSubmit={(data) => {
               handlePlaylistSubmit(data);
               setOpen(false);
-            }}/>
+            }} />
           </div>
         </div>
       )}

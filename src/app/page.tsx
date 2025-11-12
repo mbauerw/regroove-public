@@ -20,6 +20,7 @@ import PlaylistForm from '@/components/PlaylistForm';
 import PlaylistTable from '@/components/displays/PlaylistTable';
 import CreatePlaylistPopup from '@/components/CreatePlaylistPopup';
 import CurrentUserPlaylistSelector from '@/components/dropzone/PlaylistSelector';
+import DenseMenu from '@/components/nav/DenseMenu';
 
 export default function HomePage() {
   const { data: session, status } = useSession();
@@ -157,7 +158,7 @@ export default function HomePage() {
     <div className="min-h-screen bg-neutral-900">
       {/* nav */}
       <nav className={`bg-black/40 backdrop-blur-md border-b border-gray-800 fixed w-full z-50`}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div id="navwrap" className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-24">
           <div className="flex justify-between items-center py-2">
             <div className="flex items-center">
               <Logo />
@@ -186,6 +187,7 @@ export default function HomePage() {
                   </Link>
                 </>
               )}
+              <DenseMenu></DenseMenu>
             </div>
           </div>
         </div>
@@ -266,9 +268,7 @@ export default function HomePage() {
                     }
                   </MultipleTracksTable>
                 </div>
-                <div>
-                  <button onClick={handleClearData} className='w-200 h-100 border-2 border-white bg-red-600'> CLEAR DATA</button>
-                </div>
+    
               </div>
             }
             {displayPlaylist &&

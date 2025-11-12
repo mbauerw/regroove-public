@@ -102,8 +102,38 @@
   scrollbar-width: none;  /* Firefox */
 }
 
-.hide-scrollbar::-webkit-scrollbar {
-  display: none;  /* Chrome, Safari, Opera */
-  scrollbar-width: none;
-  scrollbar-color: black;
+@layer utilities {
+
+  
+  .scrollbar::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+    scrollbar-gutter: stable;
+  }
+
+  .scrollbar::-webkit-scrollbar-track {
+    background: rgb(51, 51, 51);
+    border-radius: 100vh;
+    scrollbar-gutter: stable;
+  }
+
+  .scrollbar::-webkit-scrollbar-thumb {
+    background: rgb(25, 25, 25);
+    border-radius: 100vh;
+    scrollbar-gutter: stable;
+  }
+
+  /* .scrollbar::-webkit-scrollbar-thumb:hover {
+    background: black;
+    border-radius: 100vh;
+    
+  }
+  .scrollbar::-webkit-scrollbar-track:hover {
+    border-radius: 100vh;
+    background: gray; 
+  }*/
+  .scrollbar::-webkit-scrollbar-corner {
+    background: black;
+    scrollbar-gutter: stable;
+  }
 }
