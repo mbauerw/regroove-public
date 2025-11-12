@@ -4,6 +4,7 @@ import { authOptions } from '@/lib/auth';
 import { spotifyPlaylists } from '@/services/spotify-api/playlists';
 import { refreshSpotifyToken } from '@/lib/spotify';
 import { getSpotifyIdByUserId } from '@/lib/db/users';
+import { prisma } from '@/lib/prisma'; // Import your Prisma client
 
 export async function POST(request: Request) {
   try {
@@ -11,17 +12,17 @@ export async function POST(request: Request) {
 
     let userSpotifyId: string;
     let accessToken: string;
+    let userId: string; 
 
     if (session?.user?.spotifyId) {
-      userSpotifyId = session.user.spotifyId
+      userSpotifyId = session.user.spotifyId;
+      userId = session.user.id; 
       if (!session?.spotifyAccessToken) {
         return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
       }
       accessToken = session.spotifyAccessToken;
     } else {
-
       const adminId = process.env.ADMIN_ID;
-      const params = new URLSearchParams();
       if (!adminId) {
         throw new Error('Admin email not configured');
       }
@@ -30,18 +31,19 @@ export async function POST(request: Request) {
 
       if (!user.spotifyId){
         return NextResponse.json(
-          { error: 'Could not get spot ID from admid ID' },
+          { error: 'Could not get spot ID from admin ID' },
           { status: 500 }
         );
       }
       const { accessToken: token, expiresAt } = await refreshSpotifyToken(user.id);
 
-      console.log(" api/playlists/create : Admin token retrieved")
+      console.log("api/playlists/create: Admin token retrieved");
 
       accessToken = token;
       userSpotifyId = user.spotifyId;
-
+      userId = user.id; // Use admin user's id
     }
+    
     const body = await request.json();
 
     if (!body.name) {
@@ -60,6 +62,19 @@ export async function POST(request: Request) {
         playlistData
       );
 
+      const createdPlaylist = await prisma.createdPlaylist.create({
+        data: {
+          userId: userId,
+          playlistName: playlist.name,
+          description: playlist.description,
+          isPublic: playlist.public,
+          collaborative: playlist.collaborative,
+          spotifyPlaylistId: playlist.id,
+        },
+      });
+
+      console.log("playlist created in DB successfully");
+
       return NextResponse.json(playlist);
     } catch (error) {
       console.error('Failed to create playlist:', error);
@@ -69,14 +84,12 @@ export async function POST(request: Request) {
       );
     }
 
-
   } catch (err) {
     const errorMessage = err instanceof Error ? err.message : 'Failed to create playlist';
     console.error('Error creating playlist through endpoint:', err);
-    return NextResponse.json( // ✅ Added return statement
+    return NextResponse.json(
       { error: errorMessage },
       { status: 500 }
     );
   }
-
 }

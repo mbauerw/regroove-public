@@ -158,7 +158,7 @@ export default function HomePage() {
     <div className="min-h-screen bg-neutral-900">
       {/* nav */}
       <nav className={`bg-black/40 backdrop-blur-md border-b border-gray-800 fixed w-full z-50`}>
-        <div id="navwrap" className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-24">
+        <div id="navwrap" className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-2">
           <div className="flex justify-between items-center py-2">
             <div className="flex items-center">
               <Logo />
@@ -216,7 +216,7 @@ export default function HomePage() {
 
 
           {/* Drag and Drop Zone and playlist display */}
-          <div className='w-full h-full flex flex-col bg-black px-5 '>
+          <div className='w-full h-full flex flex-col bg-black px-5 pb-20'>
 
 
             <div className='w-full h-full py-20 px-5 gap-x-5 grid grid-cols-[1fr_3fr_minmax(300px,1fr)] items-start relative bg-black backdrop-blur-xl'>
@@ -235,7 +235,7 @@ export default function HomePage() {
               </div>
             </div>
             {recommendationsLoading && (
-              <div className="flex items-center justify-center px-4">
+              <div className="flex items-center justify-center px-4 pb-10">
                 <div className=" rounded-lg flex flex-col items-center gap-3">
                   <h1 className="text-6xl font-semibold text-white animate-pulse">
                     ReGrooving...
