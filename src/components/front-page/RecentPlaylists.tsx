@@ -36,7 +36,7 @@ const RecentPlaylists: React.FC<RecentPlaylistsProps> = ({ handleChangeTrack }) 
 
   const variants = {
     enter: (direction: number) => ({
-      x: direction > 0 ? 1000 : -1000,
+      x: direction > 0 ? 500 : -500,
       opacity: 0,
       scale: 0.8
     }),
@@ -46,7 +46,7 @@ const RecentPlaylists: React.FC<RecentPlaylistsProps> = ({ handleChangeTrack }) 
       scale: 1
     },
     exit: (direction: number) => ({
-      x: direction > 0 ? -1000 : 1000,
+      x: direction > 0 ? -500 : 500,
       opacity: 0,
       scale: 0.6
     })
@@ -120,7 +120,7 @@ const RecentPlaylists: React.FC<RecentPlaylistsProps> = ({ handleChangeTrack }) 
   }
 
   return (
-    <div className='min-h-[150vh] min-w-screen overflow-hidden bg-neutral-100 pt-40 pb-20 flex flex-col justify-start gap-4'>
+    <div className='min-h-[180vh] min-w-screen overflow-hidden bg-neutral-100 pt-40 pb-20 flex flex-col justify-start gap-4'>
       <div className="relative flex flex-col gap-y-2 text-4xl md:text-5xl mb-6 items-center justify-center">
         <motion.span
           initial={{ y: 30, opacity: 0 }}
