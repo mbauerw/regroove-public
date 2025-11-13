@@ -87,8 +87,8 @@ const SpotifyDropZone: React.FC<SpotifyDropZoneProps> = ({ handleChangeTrack, se
     <div
       onDrop={handleDrop}
       onDragOver={handleDragOver}
-      onDragExit={handleMouseLeave}
-      className={`h-full w-full max-w-[900px] relative rounded-2xl flex flex-col justify-center items-center transition-all duration-1000 border-4 border-dotted border-white ${isDragHovered ? '-translate-y-5' : 'translate-y-0'} ${isSpinning || playlistImage ? '!border-transparent ' : ' border-white'}`}
+      onDragLeave={handleMouseLeave}
+      className={`h-full w-full max-w-[900px] relative rounded-2xl flex flex-col justify-center items-center transition-all duration-1000 border-4 border-dotted border-white ${isDragHovered ? '-translate-y-5' : '!translate-y-0'} ${isSpinning || playlistImage ? '!border-transparent ' : ' border-white'}`}
     >
       {/* Drop Zone Text */}
       <div className={`absolute inset-0 flex items-center w-full p-10 justify-center content-center pointer-events-none z-30`}>

@@ -146,8 +146,8 @@ const CurrentUserPlaylistSelector: React.FC<CurrentUserPlaylistSelectorProps> = 
   if (!currentPlaylists) {
     return (
       <div className={`${bgTable} scrollbar-hide rounded-lg shadow overflow-visible max-w-[260px] lg:!max-w-[360px] outline outline-2  ${outlineTable}`}>
-        <div className={`px-6 py-4`}>
-          <h3 className={`text-xl font-bold ${textColor}`}>
+        <div className={`px-6 py-4 border-b-2 border-cyan-900`}>
+          <h3 className={`text-2xl font-bold ${textColor}`}>
             Your Spotify Playlists
           </h3>
         </div>

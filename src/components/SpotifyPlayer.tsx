@@ -113,7 +113,7 @@ const SpotifyPlayer: React.FC<SpotifyPlayerProps> = ({
         controllerRef.current?.play();
       }, 300);
     }
-  }, [trackId, shouldPause, handleChangeTrack]);
+  }, [trackId, shouldPause]);
 
   return (
     <div

@@ -7,6 +7,11 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        body: ['Roboto', 'sans-serif'],
+        heading: ['Montserrat', 'sans-serif'],
+        regroove: ['Raleway', 'sans-serif']
+      },
       colors: {
         background: 'var(--background)',
         foreground: 'var(--foreground)',

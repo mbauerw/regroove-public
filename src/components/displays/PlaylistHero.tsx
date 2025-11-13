@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { SpotifyPlaylist, MultipleTracks, PlaylistArtists, PlaylistTopArtists } from '@/types';
 import MultipleTracksTable from './MultipleTracksTable';
+import MultipleTracksTableNoHeader from './MultipleTracksTableNoHeader';
 import PlaylistTopArtistsTable from './PlaylistTopArtistsTable';
 import { useGetRecommendations } from '@/hooks/useGetRecommendations';
 import { getPlaylistArtists, getPlaylistTopArtists, getPlaylistTracks, rankPlaylistTracks } from '@/lib/parsers/parseSpotifyPlaylist';
@@ -9,12 +10,14 @@ import { getPlaylistArtists, getPlaylistTopArtists, getPlaylistTracks, rankPlayl
 interface PlaylistHeroProps {
   playlist: SpotifyPlaylist;
   handleChangeTrack: (trackId: string) => void;
+  preloadedData?: any;
   handleFetchArtistTopTracks?: (artistId: string, market?: string) => Promise<MultipleTracks | null>;
 }
 
 const PlaylistHero: React.FC<PlaylistHeroProps> = ({ 
   playlist, 
   handleChangeTrack,
+  preloadedData
 }) => {
 
   const [playlistTracks, setPlaylistTracks] = useState<MultipleTracks>();
@@ -32,17 +35,24 @@ const PlaylistHero: React.FC<PlaylistHeroProps> = ({
   useEffect(() => {
     const fetchTracks = async () => {
       try {
-        const tracks = await getPlaylistTracks(playlist);
-        setPlaylistTracks(tracks);
-        console.log(tracks);
-        handleGetPlaylistArtists(tracks);
+        if (preloadedData?.tracks) {
+          console.log('Using preloaded tracks data');
+          setPlaylistTracks(preloadedData.tracks);
+          handleGetPlaylistArtists(preloadedData.tracks);
+        } else {
+          console.log('Fetching tracks data');
+          const tracks = await getPlaylistTracks(playlist);
+          setPlaylistTracks(tracks);
+          console.log(tracks);
+          handleGetPlaylistArtists(tracks);
+        }
       } catch (error) {
         console.error('Error fetching playlist tracks:', error);
       }
     }
     fetchTracks();
 
-  },[playlist]);
+  }, [playlist, preloadedData]);
 
 
   const handleGetPlaylistTracks = async () => {
@@ -88,58 +98,42 @@ const PlaylistHero: React.FC<PlaylistHeroProps> = ({
     await getRecommendations(playlist);
   };
 
-  return (
-    <div className="bg-white rounded-lg shadow overflow-hidden">
+  const Header = () => {
+    return (
       <div className="px-6 py-4 border-b">
         <div className="flex items-center">
           {playlist.images?.[0] && (
             <img
               src={playlist.images[0].url}
               alt={playlist.name}
-              className="w-16 h-16 rounded mr-4"
+              className="w-36 h-36 rounded mr-4"
             />
           )}
-          <div>
-            <h3 className="text-xl font-bold text-gray-900">
+          <div className='flex flex-col justify-between space-y-2'>
+            <h3 className="text-5xl font-bold text-gray-100">
               {playlist.name}
             </h3>
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-gray-300">
               {playlist.tracks.total} tracks • {playlist.public ? 'Public' : 'Private'} • Owner: {playlist.owner.display_name}
             </p>
             {playlist.description && (
-              <p className="text-sm text-gray-600 mt-1">
+              <p className="text-sm text-gray-400 mt-1">
                 {JSON.stringify(playlist.description)}
               </p>
             )}
           </div>
         </div>
       </div>
+    )
+  }
 
-      <div className="px-6 py-4 border-b bg-gray-50">
-      </div>
-
-      {/* <div className="px-6 py-4">
-        <div className="grid grid-cols-2 gap-4 text-sm">
-          <div>
-            <span className="font-medium text-gray-700">Playlist ID:</span>
-            <span className="ml-2 text-gray-600">{playlist.id}</span>
-          </div>
-          <div>
-            <span className="font-medium text-gray-700">Collaborative:</span>
-            <span className={`ml-2 inline-flex px-2 py-1 text-xs font-semibold rounded-full ${
-              playlist.collaborative
-                ? 'bg-blue-100 text-blue-800'
-                : 'bg-gray-100 text-gray-800'
-            }`}>
-              {playlist.collaborative ? 'Yes' : 'No'}
-            </span>
-          </div>
-        </div>
-      </div> */}
-
+  return (
+    <div className="bg-white rounded-lg shadow overflow-hidden">
       <div>
         {playlistTracks && (
-          <MultipleTracksTable tracks={playlistTracks} handleChangeTrack={handleChangeTrack} />
+          <MultipleTracksTableNoHeader tracks={playlistTracks} handleChangeTrack={handleChangeTrack}> 
+            <Header></Header>
+          </MultipleTracksTableNoHeader>
         )}
         {playlistTopArtists && (
           <PlaylistTopArtistsTable topArtists={playlistTopArtists} />

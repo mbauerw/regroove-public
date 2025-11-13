@@ -21,6 +21,10 @@ import PlaylistTable from '@/components/displays/PlaylistTable';
 import CreatePlaylistPopup from '@/components/CreatePlaylistPopup';
 import CurrentUserPlaylistSelector from '@/components/dropzone/PlaylistSelector';
 import DenseMenu from '@/components/nav/DenseMenu';
+import { Link as ScrollLink, Element, scroller } from 'react-scroll';
+import { duration } from '@mui/material';
+import RecentPlaylists from '@/components/front-page/RecentPlaylists';
+
 
 export default function HomePage() {
   const { data: session, status } = useSession();
@@ -44,6 +48,9 @@ export default function HomePage() {
   const [recommendations, setRecommendations] = useState<MultipleTracks | null>();
   const [recommendationsTitle, setRecommendationsTitle] = useState<string>();
   const [recommendationsImage, setRecommendationsImage] = useState<string>();
+
+  // vinyl
+  const [isSpinning, setIsSpinning] = useState<boolean>(false);
 
   const {
     loading: recommendationsLoading,
@@ -118,6 +125,14 @@ export default function HomePage() {
 
   }
 
+  const handleClearRecommends = () => {
+    console.log("Handled Clearance");
+    setDisplayPlaylist(null);
+    setRecommendations(null);
+    clearRecommendationsData();
+    setIsSpinning(prev => !prev);
+  }
+
   // click reset
   useEffect(() => {
     if (expandClickCount > 0) {
@@ -141,6 +156,7 @@ export default function HomePage() {
           setRecommendationsImage(displayPlaylist.images[0].url);
         }
         setRecommendations(recommends);
+
         console.log("Fetched recommends");
       } catch (err) {
         console.log("couldn't get recommends");
@@ -150,7 +166,21 @@ export default function HomePage() {
 
     getRecommends();
 
+
   }, [displayPlaylist])
+
+  useEffect(() => {
+    const scrollToSection = () => {
+      scroller.scrollTo('regrooving', {
+        duration: 1400,
+        delay: 200,
+        smooth: 'easeInOutQuart',
+        offset: -200
+      });
+    };
+    scrollToSection();
+
+  }, [recommendationsLoading])
 
   const bgTable = 'bg-gradient-to-b from-gray-800 via-slate-600 to-slate-500'
 
@@ -158,19 +188,23 @@ export default function HomePage() {
     <div className="min-h-screen bg-neutral-900">
       {/* nav */}
       <nav className={`bg-black/40 backdrop-blur-md border-b border-gray-800 fixed w-full z-50`}>
-        <div id="navwrap" className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-2">
+        <div id="navwrap" className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-20">
           <div className="flex justify-between items-center py-2">
             <div className="flex items-center">
               <Logo />
             </div>
             <div className="flex space-x-4">
               {session ? (
-                <Link
-                  href="/dashboard"
-                  className="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-md text-sm font-medium transition-colors"
+                <ScrollLink
+                  to='howitworks'
+                  smooth={true}
+                  duration={1800}
+                  delay={300}
+                  offset={200}
+                  className="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-md text-sm font-medium transition-colors cursor-pointer"
                 >
-                  Go to Dashboard
-                </Link>
+                  Get Started
+                </ScrollLink>
               ) : (
                 <>
                   <Link
@@ -179,12 +213,16 @@ export default function HomePage() {
                   >
                     Sign In
                   </Link>
-                  <Link
-                    href="/signup"
-                    className="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-md text-sm font-medium transition-colors"
+                  <ScrollLink
+                    to='howitworks'
+                    smooth={true}
+                    duration={1800}
+                    delay={300}
+                    offset={200}
+                    className="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-md text-sm font-medium transition-colors cursor-pointer"
                   >
                     Get Started
-                  </Link>
+                  </ScrollLink>
                 </>
               )}
               <DenseMenu></DenseMenu>
@@ -200,9 +238,11 @@ export default function HomePage() {
           {/* hero */}
           <Hero playerLink={playerLink} session={session} />
 
-          <div className='pt-20 mt-[200px] pb-10 bg-black '>
-            <HowItWorks ></HowItWorks>
-          </div>
+          <Element name='howitworks'>
+            <div className='pt-20 mt-[200px] pb-10 bg-black '>
+              <HowItWorks ></HowItWorks>
+            </div>
+          </Element>
 
           {/* spotify player */}
           <div
@@ -216,7 +256,7 @@ export default function HomePage() {
 
 
           {/* Drag and Drop Zone and playlist display */}
-          <div className='w-full h-full flex flex-col bg-black px-5 pb-20'>
+          <div className='w-full h-full flex flex-col bg-black px-5 pb-[200px]'>
 
 
             <div className='w-full h-full py-20 px-5 gap-x-5 grid grid-cols-[1fr_3fr_minmax(300px,1fr)] items-start relative bg-black backdrop-blur-xl'>
@@ -225,7 +265,7 @@ export default function HomePage() {
 
               </div>
               <div className='flex justify-center items-center'>
-                <SpotifyDropZone handleChangeTrack={handleChangeTrack} setDisplayPlaylist={setDisplayPlaylist} ></SpotifyDropZone>
+                <SpotifyDropZone handleChangeTrack={handleChangeTrack} setDisplayPlaylist={setDisplayPlaylist} isSpinning={isSpinning} setIsSpinning={setIsSpinning}></SpotifyDropZone>
 
 
               </div>
@@ -234,14 +274,17 @@ export default function HomePage() {
 
               </div>
             </div>
+
             {recommendationsLoading && (
-              <div className="flex items-center justify-center px-4 pb-10">
-                <div className=" rounded-lg flex flex-col items-center gap-3">
-                  <h1 className="text-6xl font-semibold text-white animate-pulse">
-                    ReGrooving...
-                  </h1>
+              <Element name='regrooving'>
+                <div className="flex items-center justify-center px-4 pb-10">
+                  <div className=" rounded-lg flex flex-col items-center gap-3">
+                    <h1 className="text-6xl font-semibold text-white animate-pulse">
+                      ReGrooving...
+                    </h1>
+                  </div>
                 </div>
-              </div>
+              </Element>
             )}
             {recommendationsError &&
               <div>
@@ -263,20 +306,21 @@ export default function HomePage() {
                   <MultipleTracksTable tracks={recommendations} handleChangeTrack={handleChangeTrack} title={recommendationsTitle ? `ReGrooved ${recommendationsTitle}` : 'ReGroove Recommendations'} displayImage={recommendationsImage}>
                     {!createPlaylist &&
                       <div className="flex items-center justify-center px-4" >
-                        <CreatePlaylistPopup handlePlaylistSubmit={handlePlaylistSubmit} />
+                        <CreatePlaylistPopup handlePlaylistSubmit={handlePlaylistSubmit} handleClearRecommends={handleClearRecommends} />
                       </div>
                     }
                   </MultipleTracksTable>
                 </div>
-    
-              </div>
-            }
-            {displayPlaylist &&
-              <div>
-                {/* <PlaylistHero playlist={displayPlaylist} handleChangeTrack={handleChangeTrack} /> */}
+
               </div>
             }
 
+
+          </div>
+
+          {/* Recent Playlists */}
+          <div>
+            <RecentPlaylists handleChangeTrack={handleChangeTrack}></RecentPlaylists>
 
           </div>
 

@@ -60,6 +60,7 @@ export const useCreatePlaylist = (): useCreatePlaylistReturn => {
         throw new Error('No response from trying to add songs to playlist');
       }
 
+
       setPlaylist(newPlaylist);
       return newPlaylist;
 

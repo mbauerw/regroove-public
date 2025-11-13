@@ -8,10 +8,11 @@ import { MdOutlineLibraryMusic } from "react-icons/md";
 
 interface CreatePlaylistPopupProps {
   handlePlaylistSubmit: (data: CreatePlaylistData) => void;
+  handleClearRecommends: () => void;
 
 }
 
-const CreatePlaylistPopup: React.FC<CreatePlaylistPopupProps> = ({ handlePlaylistSubmit }) => {
+const CreatePlaylistPopup: React.FC<CreatePlaylistPopupProps> = ({ handlePlaylistSubmit, handleClearRecommends }) => {
   const [open, setOpen] = useState(false);
   const modalRef = useRef<HTMLDivElement | null>(null);
 
@@ -54,11 +55,11 @@ const CreatePlaylistPopup: React.FC<CreatePlaylistPopupProps> = ({ handlePlaylis
       <div className="flex h-full relative group items-center justify-center pb-1 overflow-visible">
         <div
             className=" absolute left-1/2 -translate-x-1/2 bottom-full mb-3 bg-gray-800 text-white text-sm px-2 py-1 rounded whitespace-nowrap
-                opacity-0 group-hover:opacity-100 transition-opacity duration-100 delay-0 group-hover:delay-[1000ms] pointer-events-none z-100"
+                opacity-0 group-hover:opacity-100 transition-opacity duration-100 delay-0 group-hover:delay-[1000ms] z-100"
           >
             Clear Playlist
           </div>
-        <X className="w-6 text-gray-200 hover:-translate-y-1 cursor-pointer transition-all duration-600" strokeWidth={3}></X>
+        <X onClick={handleClearRecommends} className="w-6 text-gray-200 hover:-translate-y-1 cursor-pointer transition-all duration-600" strokeWidth={3}></X>
       </div>
 
       {open && (
