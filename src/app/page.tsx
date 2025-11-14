@@ -259,7 +259,7 @@ export default function HomePage() {
           <div className='w-full h-full flex flex-col bg-black px-5 pb-[200px]'>
 
 
-            <div className='w-full h-full py-20 px-5 gap-x-5 grid grid-cols-[1fr_3fr_minmax(300px,1fr)] items-start relative bg-black backdrop-blur-xl'>
+          <div className='w-full h-full py-20 px-5 gap-x-5 gap-y-5 grid grid-cols-1 md:grid-cols-[1fr_minmax(350px,3fr)_minmax(300px,1fr)] items-start relative bg-black backdrop-blur-xl'>
 
               <div className='w-full'>
 
@@ -277,7 +277,7 @@ export default function HomePage() {
 
             {recommendationsLoading && (
               <Element name='regrooving'>
-                <div className="flex items-center justify-center px-4 pb-10">
+                <div className="flex items-center justify-center px-4 pb-[300px]">
                   <div className=" rounded-lg flex flex-col items-center gap-3">
                     <h1 className="text-6xl font-semibold text-white animate-pulse">
                       ReGrooving...
@@ -292,25 +292,29 @@ export default function HomePage() {
               </div>}
 
             {recommendations &&
-              <div>
+              <div className=''>
 
                 {/* Created playlist table  */}
-                {createPlaylist &&
-                  <div>
-                    <PlaylistTable playlist={createPlaylist} handleChangeTrack={handleChangeTrack} />
+                {createPlaylist  &&
+                  <div className='xl:p-20'>
+                    <PlaylistHero playlist={createPlaylist} handleChangeTrack={handleChangeTrack} playlistImage={recommendationsImage} playlistTrackNumber={recommendations.tracks.length} />
                   </div>
                 }
 
                 {/* Recommendations table  */}
-                <div>
-                  <MultipleTracksTable tracks={recommendations} handleChangeTrack={handleChangeTrack} title={recommendationsTitle ? `ReGrooved ${recommendationsTitle}` : 'ReGroove Recommendations'} displayImage={recommendationsImage}>
-                    {!createPlaylist &&
-                      <div className="flex items-center justify-center px-4" >
-                        <CreatePlaylistPopup handlePlaylistSubmit={handlePlaylistSubmit} handleClearRecommends={handleClearRecommends} />
-                      </div>
-                    }
-                  </MultipleTracksTable>
-                </div>
+                {!createPlaylist &&
+                 <div className='xl:p-20'>
+                 <MultipleTracksTable tracks={recommendations} handleChangeTrack={handleChangeTrack} title={recommendationsTitle ? `ReGrooved ${recommendationsTitle}` : 'ReGroove Recommendations'} displayImage={recommendationsImage}>
+                   {!createPlaylist &&
+                     <div className="flex items-center justify-center px-4" >
+                       <CreatePlaylistPopup handlePlaylistSubmit={handlePlaylistSubmit} handleClearRecommends={handleClearRecommends} />
+                     </div>
+                   }
+                 </MultipleTracksTable>
+               </div>
+
+                }
+               
 
               </div>
             }

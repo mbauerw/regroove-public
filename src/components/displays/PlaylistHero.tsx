@@ -10,6 +10,8 @@ import { getPlaylistArtists, getPlaylistTopArtists, getPlaylistTracks, rankPlayl
 interface PlaylistHeroProps {
   playlist: SpotifyPlaylist;
   handleChangeTrack: (trackId: string) => void;
+  playlistImage?: string;
+  playlistTrackNumber?: number;
   preloadedData?: any;
   handleFetchArtistTopTracks?: (artistId: string, market?: string) => Promise<MultipleTracks | null>;
 }
@@ -17,12 +19,17 @@ interface PlaylistHeroProps {
 const PlaylistHero: React.FC<PlaylistHeroProps> = ({ 
   playlist, 
   handleChangeTrack,
-  preloadedData
+  preloadedData,
+  playlistImage,
+  playlistTrackNumber
 }) => {
 
   const [playlistTracks, setPlaylistTracks] = useState<MultipleTracks>();
   const [playlistArtists, setPlaylistArtists] = useState<PlaylistArtists>();
   const [playlistTopArtists, setPlaylistTopArtists] = useState<PlaylistTopArtists>();
+  const [displayImage, setDisplayImage] = useState<string>();
+  const [displayTrackNumber, setDisplayTrackNumber] = useState<number>();
+
 
   const {
     sourceAlbumTracks,
@@ -54,6 +61,34 @@ const PlaylistHero: React.FC<PlaylistHeroProps> = ({
 
   }, [playlist, preloadedData]);
 
+  useEffect(() => {
+    const setImages = () => {
+      if (playlist?.images[0]?.url){
+        setDisplayImage(playlist.images[0].url)
+        console.log("Local image for banner");
+        return;
+      }
+      if (playlistImage) {
+        setDisplayImage(playlistImage)
+        console.log("Provided Image")
+      }
+    }
+    setImages();
+
+    const setTrackNumber = () => {
+      if (playlist.tracks.total > 0){
+        setDisplayTrackNumber(playlist.tracks.total)
+        console.log("Local track # for banner");
+        return;
+      }
+      if (playlistTrackNumber) {
+        setDisplayTrackNumber(playlistTrackNumber)
+        console.log("Provided Track Number")
+      }
+    }
+    setTrackNumber();
+
+  }, [playlistImage, playlistTrackNumber]);
 
   const handleGetPlaylistTracks = async () => {
     if (getPlaylistTracks) {
@@ -102,9 +137,9 @@ const PlaylistHero: React.FC<PlaylistHeroProps> = ({
     return (
       <div className="px-6 py-4 border-b">
         <div className="flex items-center">
-          {playlist.images?.[0] && (
+          {displayImage && (
             <img
-              src={playlist.images[0].url}
+              src={displayImage}
               alt={playlist.name}
               className="w-36 h-36 rounded mr-4"
             />
@@ -114,7 +149,7 @@ const PlaylistHero: React.FC<PlaylistHeroProps> = ({
               {playlist.name}
             </h3>
             <p className="text-sm text-gray-300">
-              {playlist.tracks.total} tracks • {playlist.public ? 'Public' : 'Private'} • Owner: {playlist.owner.display_name}
+              {displayTrackNumber} tracks • {playlist.public ? 'Public' : 'Private'} • Owner: {playlist.owner.display_name}
             </p>
             {playlist.description && (
               <p className="text-sm text-gray-400 mt-1">

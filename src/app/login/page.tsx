@@ -242,23 +242,6 @@ export default function LoginPage() {
                       onSubmit={isRegistering ? handleRegister : handleCredentialsSignIn}
                       className="flex flex-col gap-4"
                     >
-                      {isRegistering && (
-                        <div className="flex flex-col gap-2">
-                          <label htmlFor="name" className="text-sm text-white">
-                            Full Name
-                          </label>
-                          <input
-                            type="text"
-                            id="name"
-                            placeholder="John Doe"
-                            value={name}
-                            onChange={(e) => setName(e.target.value)}
-                            required={isRegistering}
-                            className="w-full rounded-md border border-gray-700 bg-gray-900/50 px-3 py-2 h-[34px] text-sm text-white placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
-                          />
-                        </div>
-                      )}
-
                       <h2 className="text-sm text-gray-400">
                         {isRegistering ? 'Sign up for Regroove ' : 'Sign in to ReGroove'}
                       </h2>
@@ -291,6 +274,25 @@ export default function LoginPage() {
                           {isRegistering ? 'Sign up' : 'Continue'} with Google
                         </span>
                       </button>
+
+                      {isRegistering && (
+                        <div className="flex flex-col gap-2">
+                          <label htmlFor="name" className="text-sm text-white">
+                            Full Name
+                          </label>
+                          <input
+                            type="text"
+                            id="name"
+                            placeholder="John Doe"
+                            value={name}
+                            onChange={(e) => setName(e.target.value)}
+                            required={isRegistering}
+                            className="w-full rounded-md border border-gray-700 bg-gray-900/50 px-3 py-2 h-[34px] text-sm text-white placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                          />
+                        </div>
+                      )}
+
+                      
 
                       <div className="flex flex-col gap-2">
                         <label htmlFor="email" className="text-sm text-white">

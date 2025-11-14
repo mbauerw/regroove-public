@@ -14,7 +14,7 @@ export async function GET(
 
   let accessToken: string;
 
-  if (session?.user.id) {
+  if (session?.user.spotifyId) {
     try {
       const { accessToken: token } = await refreshSpotifyToken(session.user.id);
       console.log("token refreshed");

@@ -34,17 +34,26 @@ const DenseMenu: React.FC<DenseMenuProps> = ({ title = 'ACCOUNT' }) => {
 
   const faqs = [
     {
-      question: "How do I disconnect my Spotify account?",
-      answer: "To disconnect your Spotify account, click on the 'Spotify' link in the menu or visit Spotify's website, log in with your credentials, and navigate to Account. Scroll down to Security and Privacy and select Manage apps. Remove Access for ReGroove and ReGroove will no longer have access to your personal information or Spotify credentials."
-    },
-    {
       question: "My playlist isn't loading",
       answer: 'This usually occurs because the user is trying to ReGroove a "Spotify Recommended" playlist. Unfortunately Spotify does not give external applications access to their Recommended playlists. But fear not! If you want to ReGroove a Spotify Recommended playlist, make a copy by navigating to the playlist you want to ReGroove, select the options icon (three dots), and choose "Add to another playlist". You can then add it to an existing playlist or make a new playlist and ReGroove that!'
     },
     {
       question: "How do I know my personal information is Secure?",
-      answer: "ReGroove has been built with industry standard OAuth authentication practices, which companies like Google and Spotify employ to allow users to safely sign up for trusted applications without exposing their personal information. All information asscoiated with your Google or Spotify account remains safely stored on their servers, with applications like ReGroove only gaining access to basic information like name and email, while only being granted privleges you give the OK for."
-    }
+      answer: "ReGroove has been built with industry standard OAuth authentication practices, which companies like Google and Spotify employ to allow users to safely sign up for trusted applications without exposing their personal information. All information associated with your Google or Spotify account remains safely stored on their servers, with applications like ReGroove only gaining access to basic information like name and email, while only being granted privileges you give the OK for."
+    },
+    {
+      question: "I would rather not connect my Spotify. How can I access my new playlists?",
+      answer: "Just visit the ReGroove user profile in the Spotify App ",
+      link: {
+        text: "here",
+        url: "https://open.spotify.com/user/31f6f6d7iovpo5mj4y4fxd4lyqjq"
+      },
+      afterLink: ". All playlists not associated with a personal Spotify account are anonymized and hosted on the ReGroove profile."
+    },
+    {
+      question: "How do I disconnect my Spotify account?",
+      answer: "To disconnect your Spotify account, click on the 'Spotify' link in the menu or visit Spotify's website, log in with your credentials, and navigate to Account. Scroll down to Security and Privacy and select Manage apps. Remove Access for ReGroove and ReGroove will no longer have access to your personal information or Spotify credentials."
+    },
   ];
 
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {

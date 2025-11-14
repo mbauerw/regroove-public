@@ -6,20 +6,20 @@ interface PlaylistTopArtistsTableProps {
 
 const PlaylistTopArtistsTable = ({ topArtists }: PlaylistTopArtistsTableProps) => {
   return (
-    <div className="bg-white rounded-lg shadow overflow-hidden">
+    <div className="bg-gradient-to-b from-indigo-800 via-black to-black rounded-lg shadow overflow-hidden">
       {topArtists && topArtists.artists.length > 0 && (
-        <div className="bg-white rounded-lg shadow overflow-hidden mt-6">
-          <div className="px-6 py-4 border-b">
-            <h3 className="text-xl font-bold text-gray-900">
-              Top Artists ({topArtists.artists.length} total)
+        <div className="rounded-lg shadow overflow-hidden mt-6">
+          <div className="px-6 py-4 border-b border-neutral-500">
+            <h3 className="text-xl font-bold text-gray-300">
+              Playlist Top Artists 
             </h3>
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-gray-400">
               Most featured artists in this playlist
             </p>
           </div>
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-gray-200">
-              <thead className="bg-gray-50">
+            <table className="min-w-full divide-y divide-transparent">
+              <thead className="bg-transparent border-b border-neutral-500">
                 <tr>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                     Rank
@@ -32,19 +32,19 @@ const PlaylistTopArtistsTable = ({ topArtists }: PlaylistTopArtistsTableProps) =
                   </th>
                 </tr>
               </thead>
-              <tbody className="bg-white divide-y divide-gray-200">
+              <tbody className="bg-transparent divide-y divide-transparent">
                 {topArtists.artists.map((artist, index) => {
                   const count = topArtists.counts.get(artist.id) || 0;
                   return (
-                    <tr key={artist.id} className="hover:bg-gray-50">
-                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                    <tr key={artist.id} className="hover:bg-indigo-950">
+                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-200">
                         #{index + 1}
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-200">
                         {artist.name}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                        <span className="inline-flex px-3 py-1 text-sm font-semibold rounded-full bg-green-100 text-green-800">
+                        <span className="inline-flex px-3 py-1 text-sm font-semibold rounded-full bg-blue-100 text-blue-800">
                           {count} {count === 1 ? 'track' : 'tracks'}
                         </span>
                       </td>
