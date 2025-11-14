@@ -24,6 +24,7 @@ import DenseMenu from '@/components/nav/DenseMenu';
 import { Link as ScrollLink, Element, scroller } from 'react-scroll';
 import { duration } from '@mui/material';
 import RecentPlaylists from '@/components/front-page/RecentPlaylists';
+import Footer from '@/components/Footer';
 
 
 export default function HomePage() {
@@ -259,7 +260,7 @@ export default function HomePage() {
           <div className='w-full h-full flex flex-col bg-black px-5 pb-[200px]'>
 
 
-          <div className='w-full h-full py-20 px-5 gap-x-5 gap-y-5 grid grid-cols-1 md:grid-cols-[1fr_minmax(350px,3fr)_minmax(300px,1fr)] items-start relative bg-black backdrop-blur-xl'>
+            <div className='w-full h-full py-20 px-5 gap-x-5 gap-y-5 grid grid-cols-1 md:grid-cols-[1fr_minmax(350px,3fr)_minmax(300px,1fr)] items-start relative bg-black backdrop-blur-xl'>
 
               <div className='w-full'>
 
@@ -295,7 +296,7 @@ export default function HomePage() {
               <div className=''>
 
                 {/* Created playlist table  */}
-                {createPlaylist  &&
+                {createPlaylist &&
                   <div className='xl:p-20'>
                     <PlaylistHero playlist={createPlaylist} handleChangeTrack={handleChangeTrack} playlistImage={recommendationsImage} playlistTrackNumber={recommendations.tracks.length} />
                   </div>
@@ -303,18 +304,18 @@ export default function HomePage() {
 
                 {/* Recommendations table  */}
                 {!createPlaylist &&
-                 <div className='xl:p-20'>
-                 <MultipleTracksTable tracks={recommendations} handleChangeTrack={handleChangeTrack} title={recommendationsTitle ? `ReGrooved ${recommendationsTitle}` : 'ReGroove Recommendations'} displayImage={recommendationsImage}>
-                   {!createPlaylist &&
-                     <div className="flex items-center justify-center px-4" >
-                       <CreatePlaylistPopup handlePlaylistSubmit={handlePlaylistSubmit} handleClearRecommends={handleClearRecommends} />
-                     </div>
-                   }
-                 </MultipleTracksTable>
-               </div>
+                  <div className='xl:p-20'>
+                    <MultipleTracksTable tracks={recommendations} handleChangeTrack={handleChangeTrack} title={recommendationsTitle ? `ReGrooved ${recommendationsTitle}` : 'ReGroove Recommendations'} displayImage={recommendationsImage}>
+                      {!createPlaylist &&
+                        <div className="flex items-center justify-center px-4" >
+                          <CreatePlaylistPopup handlePlaylistSubmit={handlePlaylistSubmit} handleClearRecommends={handleClearRecommends} />
+                        </div>
+                      }
+                    </MultipleTracksTable>
+                  </div>
 
                 }
-               
+
 
               </div>
             }
@@ -330,44 +331,45 @@ export default function HomePage() {
 
 
           {/* features */}
-          <div className="mt-20 grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-gray-900/60 backdrop-blur-md rounded-lg p-6 border border-gray-800">
-              <div className="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center mb-4">
-                <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
-                </svg>
-              </div>
-              <h3 className="text-xl font-semibold text-white mb-2">Smart Playlist Creation</h3>
-              <p className="text-gray-300">
-                Use advanced algorithms to create playlists based on your listening history,
-                mood, and music preferences.
-              </p>
-            </div>
+          <div className='bg-gray-900/60 p-40'>
+            <div className='h-[100px] w-full '>
+              <h2 className='underline decoration-gray-400 text-gray-200 font-regroove text-5xl'>Upcoming Features</h2>
 
-            <div className="bg-gray-900/60 backdrop-blur-md rounded-lg p-6 border border-gray-800">
-              <div className="w-12 h-12 bg-cyan-600 rounded-lg flex items-center justify-center mb-4">
-                <svg className="w-6 eh-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                </svg>
-              </div>
-              <h3 className="text-xl font-semibold text-white mb-2">Music Analytics</h3>
-              <p className="text-gray-300">
-                Get detailed insights into your music taste, discover patterns,
-                and explore new genres you might love.
-              </p>
             </div>
-
-            <div className="bg-gray-900/60 backdrop-blur-md rounded-lg p-6 border border-gray-800">
-              <div className="w-12 h-12 bg-indigo-600 rounded-lg flex items-center justify-center mb-4">
-                <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                </svg>
+            <div className=" grid grid-cols-1 md:grid-cols-3 gap-8 font-regroove">
+              <div className="bg-gray-900/60 backdrop-blur-md rounded-lg p-6 border border-gray-800">
+                <div className="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center mb-4">
+                  <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                  </svg>
+                </div>
+                <h3 className="text-xl font-semibold text-white mb-2">Smart Playlist Creation by Genre</h3>
+                <p className="text-gray-300">
+                  Use advanced algorithms to create playlists based on your Genre of choice. ReGroove will incorporate listening history to always provide the freshest tunes.
+                </p>
               </div>
-              <h3 className="text-xl font-semibold text-white mb-2">Spotify Integration</h3>
-              <p className="text-gray-300">
-                Seamlessly connect with your Spotify account to access your music library
-                and sync your created playlists.
-              </p>
+              <div className="bg-gray-900/60 backdrop-blur-md rounded-lg p-6 border border-gray-800">
+                <div className="w-12 h-12 bg-cyan-600 rounded-lg flex items-center justify-center mb-4">
+                  <svg className="w-6 eh-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                  </svg>
+                </div>
+                <h3 className="text-xl font-semibold text-white mb-2">AI Artist Recommendations</h3>
+                <p className="text-gray-300">
+                  It's impossible to keep track of all the latest and greatest artists. By offloading some of that time spent searching to modern LLMs, ReGroove hopes to connect you with artists you'll love.
+                </p>
+              </div>
+              <div className="bg-gray-900/60 backdrop-blur-md rounded-lg p-6 border border-gray-800">
+                <div className="w-12 h-12 bg-indigo-600 rounded-lg flex items-center justify-center mb-4">
+                  <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                </div>
+                <h3 className="text-xl font-semibold text-white mb-2">Automatic ReGrooving</h3>
+                <p className="text-gray-300">
+                  For users who want to sign up, ReGroove will automatically upload a ReGrooved playlist to your account so you can check out new music while maintaining the joy of surprise.
+                </p>
+              </div>
             </div>
           </div>
 
@@ -375,40 +377,39 @@ export default function HomePage() {
 
           {/* Call to Action */}
           <div className="mt-20 text-center">
-            <h2 className="text-3xl font-bold text-white mb-4">Ready to Get Started?</h2>
-            <p className="text-xl text-gray-300 mb-8">
+            <h2 className="text-3xl font-bold text-white mb-4 font-regroove">Ready to Get Started?</h2>
+            <p className="text-xl text-gray-300 mb-8 font-regroove">
               Join thousands of music lovers creating unique playlists with ReGroove
             </p>
             {session ? (
-              <Link
-                href="/dashboard"
-                className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg text-lg transition-colors shadow-lg"
+              <ScrollLink
+                to='howitworks'
+                smooth={true}
+                duration={1800}
+                delay={300}
+                offset={200}
+                className="bg-blue-600 font-regroove hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg text-lg transition-colors cursor-pointer shadow-lg"
               >
                 Create Your First Playlist
-              </Link>
+              </ScrollLink>
             ) : (
-              <Link
-                href="/signup"
-                className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg text-lg transition-colors shadow-lg"
+              <ScrollLink
+                to='howitworks'
+                smooth={true}
+                duration={1800}
+                delay={300}
+                offset={200}
+                className="bg-blue-600 font-regroove hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg text-lg transition-colors cursor-pointer shadow-lg"
               >
                 Create Your First Playlist
-              </Link>
+              </ScrollLink>
             )}
           </div>
         </div>
       </main >
 
       {/* footer */}
-      < footer className="bg-gray-900/50 backdrop-blur-sm border-t border-gray-800 mt-20" >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="text-center text-gray-400">
-            <p>&copy; 2025 ReGroove. All rights reserved.</p>
-            <p className="mt-2 text-sm">
-              This application uses the Spotify Web API but is not endorsed, certified or otherwise approved by Spotify.
-            </p>
-          </div>
-        </div>
-      </footer >
+      <Footer></Footer>
     </div >
   );
 }
