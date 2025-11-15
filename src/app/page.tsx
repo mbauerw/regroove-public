@@ -25,6 +25,7 @@ import { Link as ScrollLink, Element, scroller } from 'react-scroll';
 import { duration } from '@mui/material';
 import RecentPlaylists from '@/components/front-page/RecentPlaylists';
 import Footer from '@/components/Footer';
+import Image from 'next/image';
 
 
 export default function HomePage() {
@@ -73,7 +74,7 @@ export default function HomePage() {
     const cleanTrack = track.split('?')[0].trim();
     if (cleanTrack == playerLink) {
       setShouldPause(prev => !prev)
-      console.log("changed pause from page.tsx");
+      
     } else {
       setShouldPause(false)
     }
@@ -83,7 +84,7 @@ export default function HomePage() {
   const handlePlayerClick = (e: React.MouseEvent) => {
     const target = e.target as HTMLElement;
     if (target.tagName === 'IFRAME' || target.closest('iframe')) {
-      console.log("Sup clicksy")
+      
       return;
     }
 
@@ -101,16 +102,12 @@ export default function HomePage() {
   const handleCreatePlaylistButton = () => {
     setShowPlaylistForm(prev => !prev)
     setOpen(true)
-    console.log("Show playlist clicked")
+    
 
   }
 
   const handlePlaylistSubmit = async (data: CreatePlaylistData) => {
-    // Access the form data here!
-    console.log(data.name);
-    console.log(data.description);
-    console.log(data.public);
-
+    
     if (!recommendations) {
       console.log("No recommendations set for playlist add items");
       return;
@@ -158,7 +155,6 @@ export default function HomePage() {
         }
         setRecommendations(recommends);
 
-        console.log("Fetched recommends");
       } catch (err) {
         console.log("couldn't get recommends");
         return null;
@@ -337,25 +333,41 @@ export default function HomePage() {
 
             </div>
             <div className=" grid grid-cols-1 md:grid-cols-3 gap-8 font-regroove">
-              <div className="bg-gray-900/60 backdrop-blur-md rounded-lg p-6 border border-gray-800">
-                <div className="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center mb-4">
-                  <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
-                  </svg>
+              <div className="relative bg-gray-900/60 backdrop-blur-md rounded-lg p-6 border border-gray-800">
+                <Image src="/computer-playlist.png" alt='comp' fill className='absolute top-0 left-0 opacity-10 object-cover' />
+                <div className='flex flex-row gap-5 w-full'>
+                  <div className="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center mb-4 shrink-0">
+                    <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-semibold text-white mb-2">Increased Control over Playlist Generation</h3>
+
+
+                  </div>
+
                 </div>
-                <h3 className="text-xl font-semibold text-white mb-2">Smart Playlist Creation by Genre</h3>
+
                 <p className="text-gray-300">
-                  Use advanced algorithms to create playlists based on your Genre of choice. ReGroove will incorporate listening history to always provide the freshest tunes.
+                  The next wave of features will include improved options for how your playlists are built. Top priorities will be controls for playlist length, "randomness" (i.e. how wide of a range of songs ReGroove sources from), and in app track/artist removal.
                 </p>
               </div>
-              <div className="bg-gray-900/60 backdrop-blur-md rounded-lg p-6 border border-gray-800">
-                <div className="w-12 h-12 bg-cyan-600 rounded-lg flex items-center justify-center mb-4">
-                  <svg className="w-6 eh-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="relative bg-gray-900/60 backdrop-blur-md rounded-lg p-6 border border-gray-800 font-regroove">
+                <Image src="/robot-guitar.png" alt='comp' fill className='absolute top-0 left-0 opacity-10 object-cover' />
+                <div className='flex flex-row gap-5 w-full'>
+                <div className="w-12 h-12 bg-cyan-600 rounded-lg flex items-center justify-center mb-4 shrink-0">
+                  <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
                   </svg>
                 </div>
-                <h3 className="text-xl font-semibold text-white mb-2">AI Artist Recommendations</h3>
-                <p className="text-gray-300">
+                <div>
+                <h3 className="text-xl font-semibold text-white mb-2 z-50">AI Artist Recommendations</h3>
+
+
+                </div>
+                </div>
+                <p className="text-gray-300 z-50">
                   It's impossible to keep track of all the latest and greatest artists. By offloading some of that time spent searching to modern LLMs, ReGroove hopes to connect you with artists you'll love.
                 </p>
               </div>

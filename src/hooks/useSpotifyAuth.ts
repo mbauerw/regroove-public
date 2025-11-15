@@ -19,7 +19,6 @@ export const useSpotifyAuth = () => {
       const now = Date.now() / 1000;
       const expiresAt = session.spotifyTokenExpires;
       
-      console.log(" Ain't no need to hit the DB. You can just get the token from MEEEE");
       if (expiresAt > now + 300) {
         return session.spotifyAccessToken;
       }

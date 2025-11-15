@@ -110,8 +110,6 @@ export async function POST(
     }
     const { accessToken: token, expiresAt } = await refreshSpotifyToken(user.id);
 
-    console.log(" api/playlists/create : Admin token retrieved")
-
     accessToken = token;
 
   }

@@ -37,7 +37,6 @@ export async function POST(request: Request) {
       }
       const { accessToken: token, expiresAt } = await refreshSpotifyToken(user.id);
 
-      console.log("api/playlists/create: Admin token retrieved");
 
       accessToken = token;
       userSpotifyId = user.spotifyId;
@@ -73,7 +72,6 @@ export async function POST(request: Request) {
         },
       });
 
-      console.log("playlist created in DB successfully");
 
       return NextResponse.json(playlist);
     } catch (error) {

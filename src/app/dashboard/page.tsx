@@ -56,7 +56,6 @@ export default function DashboardPage() {
 
   const handleGetProfile = useCallback(async () => {
     if (!token) {
-      console.log('No token available for profile');
       return;
     }
 

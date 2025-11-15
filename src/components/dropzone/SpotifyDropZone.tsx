@@ -12,9 +12,11 @@ import { withSpotifyScopes } from '@/hooks/useSpotifyScopes';
 interface SpotifyDropZoneProps {
   handleChangeTrack: (trackId: string) => void;
   setDisplayPlaylist: (displayPlaylist: SpotifyPlaylist) => void;
+  isSpinning: boolean;
+  setIsSpinning: (state: boolean) => void;
 }
 
-const SpotifyDropZone: React.FC<SpotifyDropZoneProps> = ({ handleChangeTrack, setDisplayPlaylist }) => {
+const SpotifyDropZone: React.FC<SpotifyDropZoneProps> = ({ handleChangeTrack, setDisplayPlaylist, isSpinning, setIsSpinning }) => {
   // tracks hooks
   const {
     savedTracks,
@@ -45,7 +47,7 @@ const SpotifyDropZone: React.FC<SpotifyDropZoneProps> = ({ handleChangeTrack, se
 
   const [isDragHovered, setIsDragHovered] = useState(false);
 
-  const [isSpinning, setIsSpinning] = useState(false);
+  // const [isSpinning, setIsSpinning] = useState(false);
   const [playlistImage, setPlaylistImage] = useState<SpotifyImage>();
 
   const handleDrop = async (e: React.DragEvent<HTMLDivElement>) => {
@@ -63,7 +65,6 @@ const SpotifyDropZone: React.FC<SpotifyDropZoneProps> = ({ handleChangeTrack, se
         return;
       }
       const displayPlaylist = await fetchPlaylist(spotifyId);
-      console.log('Spotify ID:', spotifyId);
       if (displayPlaylist) {
         setDisplayPlaylist(displayPlaylist);
         setPlaylistImage(displayPlaylist.images[0]);

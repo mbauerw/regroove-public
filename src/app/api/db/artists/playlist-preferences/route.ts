@@ -42,8 +42,6 @@ export async function POST(request: Request) {
       skipDuplicates: true,
     });
 
-    console.log("Artists were added successfully");
-
     return NextResponse.json({ 
       success: true, 
       count: result.count 

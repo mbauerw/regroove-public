@@ -104,12 +104,10 @@ export const useGetRecommendations = () => {
       if (artistCount == undefined) continue;
 
       if(artistCount > minSet){
-        console.log("THERE ONCE |WAS ONE BUT NOW THERE IS THREEEE" + JSON.stringify(track));
         topTracks.tracks.push(track);
 
       }
       else {
-        console.log("I'm sorry. You simply haven't reached the popularity threshhold. Another cycle then...")
         botArtists.artists.push(track.artists[0]);
       }
     }
@@ -159,8 +157,6 @@ export const useGetRecommendations = () => {
         
         for (let i = 0; i < numberOfTracksToSelect && availableTracks.length > 0; i++) {
           const selectedTrack = weightedRandom(availableTracks, availableWeights) as SpotifyTrack;
-
-          console.log(`selected track ${i + 1}: ${selectedTrack.name}\n  artist: ${selectedTrack.artists[0].name}\n  pop: ${selectedTrack.popularity}`);
 
           combinedTopTracks.tracks.push(selectedTrack);
 
@@ -225,7 +221,6 @@ export const useGetRecommendations = () => {
       return;
     }
 
-    console.log("\nThe Source artist from 'RECOMMENDATIONS' is:" + JSON.stringify(recommendations.tracks[0].artists[0]));
 
 
     // add recommendations to database without delaying execution of "return recommendations;"

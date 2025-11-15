@@ -382,17 +382,12 @@ export default function LoginPage() {
                     </button>
                   </div>
 
-                  {!isRegistering && (
-                    <div className="text-center text-xs text-gray-500 mb-4">
-                      Test credentials: test@example.com / password123
-                    </div>
-                  )}
+            
                 </div>
 
                 <div className="sm:text-center">
                   <p className="text-xs text-gray-500 sm:mx-auto sm:max-w-sm">
-                    By continuing, you agree to ReGroove's Terms of Service and Privacy Policy,
-                    and to receive periodic emails with updates.
+                    By continuing, you agree to ReGroove's Terms of Service and Privacy Policy.
                   </p>
                 </div>
               </main>

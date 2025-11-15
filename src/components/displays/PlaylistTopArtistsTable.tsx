@@ -8,9 +8,9 @@ const PlaylistTopArtistsTable = ({ topArtists }: PlaylistTopArtistsTableProps) =
   return (
     <div className="bg-gradient-to-b from-indigo-800 via-black to-black rounded-lg shadow overflow-hidden">
       {topArtists && topArtists.artists.length > 0 && (
-        <div className="rounded-lg shadow overflow-hidden mt-6">
-          <div className="px-6 py-4 border-b border-neutral-500">
-            <h3 className="text-xl font-bold text-gray-300">
+        <div className="rounded-lg shadow overflow-hidden">
+          <div className="px-6 pt-8 pb-4 border-b border-neutral-500">
+            <h3 className="text-4xl font-bold text-gray-300">
               Playlist Top Artists 
             </h3>
             <p className="text-sm text-gray-400">

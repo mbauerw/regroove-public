@@ -8,8 +8,6 @@ export async function GET() {
   try {
     const session = await getServerSession(authOptions);
     
-    console.log("Token route - session exists:", !!session);
-    console.log("Token route - user ID:", session?.user?.id);
     
     if (!session?.user?.id) {
       console.log("Token route - No session or user ID");
@@ -24,7 +22,6 @@ export async function GET() {
     if (session.spotifyAccessToken && 
         session.spotifyTokenExpires && 
         session.spotifyTokenExpires > bufferTimestamp) {
-      console.log("Token route - returning token from session (no DB hit)");
       return NextResponse.json({
         access_token: session.spotifyAccessToken,
         expires_at: new Date(session.spotifyTokenExpires * 1000) // Convert Unix timestamp to Date
@@ -32,7 +29,6 @@ export async function GET() {
     }
 
     // If not in session or expired, fetch from database
-    console.log("Token route - fetching from database");
     const user = await prisma.user.findUnique({
       where: { id: session.user.id },
       select: {
@@ -42,12 +38,7 @@ export async function GET() {
       }
     });
 
-    console.log("Token route - user found:", !!user);
-    console.log("Token route - has refresh token:", !!user?.spotifyRefreshToken);
-    console.log("Token route - current token expiry:", user?.spotifyTokenExpiry);
-
     if (!user?.spotifyRefreshToken) {
-      console.log("Token route - No refresh token found");
       return NextResponse.json(
         { error: 'No Spotify account linked - missing refresh token' }, 
         { status: 400 }
@@ -57,7 +48,6 @@ export async function GET() {
     if (user.spotifyAccessToken && 
         user.spotifyTokenExpiry && 
         user.spotifyTokenExpiry > bufferTime) {
-      console.log("Token route - returning existing valid token from DB");
       return NextResponse.json({
         access_token: user.spotifyAccessToken,
         expires_at: user.spotifyTokenExpiry
@@ -65,11 +55,8 @@ export async function GET() {
     }
 
     // Refresh the token
-    console.log("Token route - refreshing token");
     const { accessToken, expiresAt } = await refreshSpotifyToken(session.user.id);
     
-    console.log("Token route - token refreshed successfully");
-
     return NextResponse.json({
       access_token: accessToken,
       expires_at: expiresAt

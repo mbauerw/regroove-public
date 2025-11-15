@@ -32,7 +32,6 @@ export async function GET(
   }
   const { accessToken: token, expiresAt } = await refreshSpotifyToken(user.id);
 
-  console.log("api/playlists/create: Admin token retrieved");
 
   accessToken = token;
   userSpotifyId = user.spotifyId;
@@ -47,8 +46,6 @@ export async function GET(
         offset: offset ? Number(offset) : undefined,
       }
     );
-
-    console.log(JSON.stringify(playlists));
 
     return NextResponse.json({playlists});
   } catch (error) {
