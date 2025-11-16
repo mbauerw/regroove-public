@@ -28,6 +28,7 @@ import Footer from '@/components/Footer';
 import Image from 'next/image';
 import { PayPalScriptProvider } from "@paypal/react-paypal-js";
 import DonateButton from '@/components/DonationButton';
+import RandomnessDropdown from '@/components/dropzone/RandomnessDropdown';
 
 
 export default function HomePage() {
@@ -52,6 +53,7 @@ export default function HomePage() {
   const [recommendations, setRecommendations] = useState<MultipleTracks | null>();
   const [recommendationsTitle, setRecommendationsTitle] = useState<string>();
   const [recommendationsImage, setRecommendationsImage] = useState<string>();
+  const [randomness, setRandomness] = useState<string>('1');
 
   // playlist selector params
   const [selectedPlaylist, setSelectedPlaylist] = useState<SpotifyPlaylist | null>();
@@ -271,7 +273,10 @@ export default function HomePage() {
               <div className='w-full'>
 
               </div>
-              <div className='flex justify-center items-center'>
+              <div className='relative flex justify-center items-center'>
+                <div className='absolute top-0 left-0 h-10 w-20 bg-white z-50'>
+                  <RandomnessDropdown randomness={randomness} setRandomness={setRandomness} />
+                </div>
                 <SpotifyDropZone handleChangeTrack={handleChangeTrack} setDisplayPlaylist={setDisplayPlaylist} isSpinning={isSpinning} setIsSpinning={setIsSpinning}></SpotifyDropZone>
 
 

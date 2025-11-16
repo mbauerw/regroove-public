@@ -35,7 +35,6 @@ const CurrentUserPlaylistsTable: React.FC<CurrentUserPlaylistsTableProps> = ({ c
         const options = {market: 'US'}
         const tracks = await getPlaylistTracks(playlist, options );
         setPlaylistTracks(tracks);
-        console.log(tracks);
         handleGetPlaylistArtists(tracks);
       } catch (error) {
         console.error('Error fetching playlist tracks:', error);
@@ -48,7 +47,6 @@ const CurrentUserPlaylistsTable: React.FC<CurrentUserPlaylistsTableProps> = ({ c
       try {
         const artists = getPlaylistArtists(playlistTracks);
         setPlaylistArtists(artists);
-        console.log("Artists: ", artists);
         handleGetPlaylistTopArtists(artists);
       } catch (error) {
         console.error('Error getting playlist artists: ', error);
@@ -62,7 +60,6 @@ const CurrentUserPlaylistsTable: React.FC<CurrentUserPlaylistsTableProps> = ({ c
       try {
         const artists = getPlaylistTopArtists(playlistArtists, limit);
         setPlaylistTopArtists(artists);
-        console.log("Top Artists: ", artists);
       } catch (error) {
         console.error('Error getting playlist top artists: ', error);
       }

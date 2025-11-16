@@ -221,8 +221,6 @@ export const useGetRecommendations = () => {
       return;
     }
 
-
-
     // add recommendations to database without delaying execution of "return recommendations;"
     saveArtistsFromTracks(recommendations).catch(error => {
       console.error('Failed to save artists:', error);

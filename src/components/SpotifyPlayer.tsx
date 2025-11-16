@@ -88,7 +88,6 @@ const SpotifyPlayer: React.FC<SpotifyPlayerProps> = ({
 
   useEffect(() => {
     if (trackId == prevTrackId && shouldPause){
-      console.log(' Previous track, pause');
       setTimeout(() => {
         controllerRef.current?.pause();
       }, 200);
@@ -96,7 +95,6 @@ const SpotifyPlayer: React.FC<SpotifyPlayerProps> = ({
       return;
     }
     if (trackId == prevTrackId && !shouldPause){
-      console.log(' unpause');
       
       controllerRef.current?.resume();
       
@@ -104,7 +102,6 @@ const SpotifyPlayer: React.FC<SpotifyPlayerProps> = ({
       return;
     }
     if (controllerRef.current && trackId) {
-      console.log("Why must I suffer");
       const cleanTrackId = trackId.split('?')[0].trim();
       controllerRef.current.loadUri(`spotify:track:${cleanTrackId}`);
       setPrevTrackId(trackId);
