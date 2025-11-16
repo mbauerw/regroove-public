@@ -35,7 +35,7 @@ export async function GET(
 
   accessToken = token;
   userSpotifyId = user.spotifyId;
-  userId = user.id; // Use admin user's id
+  userId = user.id;
 
   try {
     const playlists = await spotifyPlaylists.getUserPlaylists(

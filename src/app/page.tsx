@@ -26,6 +26,8 @@ import { duration } from '@mui/material';
 import RecentPlaylists from '@/components/front-page/RecentPlaylists';
 import Footer from '@/components/Footer';
 import Image from 'next/image';
+import { PayPalScriptProvider } from "@paypal/react-paypal-js";
+import DonateButton from '@/components/DonationButton';
 
 
 export default function HomePage() {
@@ -51,6 +53,9 @@ export default function HomePage() {
   const [recommendationsTitle, setRecommendationsTitle] = useState<string>();
   const [recommendationsImage, setRecommendationsImage] = useState<string>();
 
+  // playlist selector params
+  const [selectedPlaylist, setSelectedPlaylist] = useState<SpotifyPlaylist | null>();
+
   // vinyl
   const [isSpinning, setIsSpinning] = useState<boolean>(false);
 
@@ -74,7 +79,7 @@ export default function HomePage() {
     const cleanTrack = track.split('?')[0].trim();
     if (cleanTrack == playerLink) {
       setShouldPause(prev => !prev)
-      
+
     } else {
       setShouldPause(false)
     }
@@ -84,7 +89,7 @@ export default function HomePage() {
   const handlePlayerClick = (e: React.MouseEvent) => {
     const target = e.target as HTMLElement;
     if (target.tagName === 'IFRAME' || target.closest('iframe')) {
-      
+
       return;
     }
 
@@ -102,12 +107,12 @@ export default function HomePage() {
   const handleCreatePlaylistButton = () => {
     setShowPlaylistForm(prev => !prev)
     setOpen(true)
-    
+
 
   }
 
   const handlePlaylistSubmit = async (data: CreatePlaylistData) => {
-    
+
     if (!recommendations) {
       console.log("No recommendations set for playlist add items");
       return;
@@ -180,6 +185,11 @@ export default function HomePage() {
   }, [recommendationsLoading])
 
   const bgTable = 'bg-gradient-to-b from-gray-800 via-slate-600 to-slate-500'
+  const initialOptions = {
+    clientId: process.env.PAYPAL_CLIENT_ID as string,
+    currency: "USD",
+    intent: "capture",
+  }
 
   return (
     <div className="min-h-screen bg-neutral-900">
@@ -267,7 +277,7 @@ export default function HomePage() {
 
               </div>
               <div className=''>
-                <CurrentUserPlaylistSelector></CurrentUserPlaylistSelector>
+                <CurrentUserPlaylistSelector setSelectedPlaylist={setSelectedPlaylist}></CurrentUserPlaylistSelector>
 
               </div>
             </div>
@@ -288,8 +298,12 @@ export default function HomePage() {
                 <h1>Problem Loading Recommendations</h1>
               </div>}
 
+
+
             {recommendations &&
               <div className=''>
+
+
 
                 {/* Created playlist table  */}
                 {createPlaylist &&
@@ -315,7 +329,12 @@ export default function HomePage() {
 
               </div>
             }
-
+            {/* current user playlist selector table */}
+            {selectedPlaylist &&
+              <div className='xl:p-20'>
+                <PlaylistHero playlist={selectedPlaylist} handleChangeTrack={handleChangeTrack} preventPreload={true} />
+              </div>
+            }
 
           </div>
 
@@ -353,35 +372,43 @@ export default function HomePage() {
                   The next wave of features will include improved options for how your playlists are built. Top priorities will be controls for playlist length, "randomness" (i.e. how wide of a range of songs ReGroove sources from), and in app track/artist removal.
                 </p>
               </div>
-              <div className="relative bg-gray-900/60 backdrop-blur-md rounded-lg p-6 border border-gray-800 font-regroove">
+              <div className="relative bg-gray-900/60 backdrop-blur-md rounded-lg p-6 border border-gray-800">
                 <Image src="/robot-guitar.png" alt='comp' fill className='absolute top-0 left-0 opacity-10 object-cover' />
                 <div className='flex flex-row gap-5 w-full'>
-                <div className="w-12 h-12 bg-cyan-600 rounded-lg flex items-center justify-center mb-4 shrink-0">
-                  <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                  </svg>
-                </div>
-                <div>
-                <h3 className="text-xl font-semibold text-white mb-2 z-50">AI Artist Recommendations</h3>
+                  <div className="w-12 h-12 bg-cyan-600 rounded-lg flex items-center justify-center mb-4 shrink-0">
+                    <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-semibold text-white mb-2 z-50">AI Artist Recommendations</h3>
 
 
-                </div>
+                  </div>
                 </div>
                 <p className="text-gray-300 z-50">
                   It's impossible to keep track of all the latest and greatest artists. By offloading some of that time spent searching to modern LLMs, ReGroove hopes to connect you with artists you'll love.
                 </p>
               </div>
-              <div className="bg-gray-900/60 backdrop-blur-md rounded-lg p-6 border border-gray-800">
-                <div className="w-12 h-12 bg-indigo-600 rounded-lg flex items-center justify-center mb-4">
-                  <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                  </svg>
+              <div className="relative bg-gray-900/60 backdrop-blur-md rounded-lg p-6 border border-gray-800">
+                <Image src="/white-logo-album.png" alt='comp' fill className='absolute -top-10 -left-10 opacity-10 object-cover'
+                />
+                <div className='flex flex-row gap-5 w-full'>
+                  <div className="w-12 h-12 bg-cyan-600 rounded-lg flex items-center justify-center mb-4 shrink-0">
+                    <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                  </div>
+                  <div className='flex items-center justify-center'>
+                    <h3 className="text-xl font-semibold text-white mb-2 z-50">Automatic ReGrooving</h3>
+
+                  </div>
                 </div>
-                <h3 className="text-xl font-semibold text-white mb-2">Automatic ReGrooving</h3>
-                <p className="text-gray-300">
+                <p className="text-gray-300 z-50">
                   For users who want to sign up, ReGroove will automatically upload a ReGrooved playlist to your account so you can check out new music while maintaining the joy of surprise.
                 </p>
               </div>
+
             </div>
           </div>
 
@@ -389,39 +416,40 @@ export default function HomePage() {
 
           {/* Call to Action */}
           <div className="mt-20 text-center">
-            <h2 className="text-3xl font-bold text-white mb-4 font-regroove">Ready to Get Started?</h2>
+            <h2 className="text-3xl font-bold text-white mb-4 font-regroove">Support the Project</h2>
             <p className="text-xl text-gray-300 mb-8 font-regroove">
-              Join thousands of music lovers creating unique playlists with ReGroove
+              Contributing is never required but always appreciated!
+
             </p>
-            {session ? (
-              <ScrollLink
-                to='howitworks'
-                smooth={true}
-                duration={1800}
-                delay={300}
-                offset={200}
-                className="bg-blue-600 font-regroove hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg text-lg transition-colors cursor-pointer shadow-lg"
-              >
-                Create Your First Playlist
-              </ScrollLink>
-            ) : (
-              <ScrollLink
-                to='howitworks'
-                smooth={true}
-                duration={1800}
-                delay={300}
-                offset={200}
-                className="bg-blue-600 font-regroove hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg text-lg transition-colors cursor-pointer shadow-lg"
-              >
-                Create Your First Playlist
-              </ScrollLink>
-            )}
+            <div className=''>
+              <form action="https://www.paypal.com/donate" method="post" target="_top">
+                <input type="hidden" name="hosted_button_id" value="MTGFZ8VR75T2L" />
+                <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif" name="submit" title="PayPal - The safer, easier way to pay online!" alt="Donate with PayPal button" />
+                <img alt="" src="https://www.paypal.com/en_US/i/scr/pixel.gif" width="1" height="1" />
+              </form>
+
+              <div className='pt-20'>
+                {/* <ScrollLink
+                    to='howitworks'
+                    smooth={true}
+                    duration={1800}
+                    delay={300}
+                    offset={200}
+                    className="bg-blue-600 font-regroove hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg text-lg transition-colors cursor-pointer shadow-lg mt-10"
+                  >
+                    Create Your First Playlist
+                  </ScrollLink> */}
+              </div>
+            </div>
+
           </div>
         </div>
+
+
       </main >
 
       {/* footer */}
       <Footer></Footer>
     </div >
   );
-}
+}; 

@@ -422,8 +422,6 @@ const ApiPanel = ({
   const handleGetArtistTopTracks = async () => {
     try {
       
-      console.log("Aritst Top Track ID: " + artistTopTracksId);
-      console.log("Hurmph")
       await fetchArtistTopTracks(
         artistTopTracksId,
         artistTopTracksMarket || undefined

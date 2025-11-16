@@ -78,7 +78,7 @@ const RecentPlaylists: React.FC<RecentPlaylistsProps> = ({ handleChangeTrack }) 
     const getRegroovePlaylists = async (options?: { limit?: number; offset?: number }) => {
       try {
         setLoading(true);
-        const { limit = 5, offset = 0 } = options || {};
+        const { limit = 8, offset = 0 } = options || {};
 
         const res = await fetch(`/api/spotify/playlists/regroove?limit=${limit}&offset=${offset}`, {
           method: 'GET',

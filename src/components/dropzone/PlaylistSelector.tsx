@@ -12,10 +12,11 @@ import { withSpotifyScopes } from '@/hooks/useSpotifyScopes';
 
 interface CurrentUserPlaylistSelectorProps {
   children?: React.ReactNode
+  setSelectedPlaylist: (playlist: SpotifyPlaylist) => void;
 
 }
 
-const CurrentUserPlaylistSelector: React.FC<CurrentUserPlaylistSelectorProps> = ({children}) => {
+const CurrentUserPlaylistSelector: React.FC<CurrentUserPlaylistSelectorProps> = ({children, setSelectedPlaylist}) => {
 
   const { data: session, status } = useSession();
 
@@ -135,6 +136,13 @@ const CurrentUserPlaylistSelector: React.FC<CurrentUserPlaylistSelectorProps> = 
     e.dataTransfer.effectAllowed = 'copy';
   }
 
+  const handleDoubleClick =  (playlist: SpotifyPlaylist) => {
+    console.log("double click row")
+    
+      setSelectedPlaylist(playlist)
+    
+
+  }
   const bgTable = 'bg-gradient-to-b from-cyan-700 via-black to-black'
   const outlineTable = 'outline-cyan-900'
   const textColor = 'text-white'
@@ -197,6 +205,7 @@ const CurrentUserPlaylistSelector: React.FC<CurrentUserPlaylistSelectorProps> = 
                   className={`hover:bg-slate-900 cursor-grab active:cursor-grabbing`}
                   draggable={true}
                   onDragStart={(e) => handleDragStart(e, playlist)}
+                  onDoubleClick={() => handleDoubleClick(playlist)}
                 >
                   <td className={`px-6 py-4 whitespace-nowrap`}>
                     <div className={`flex items-center`}>

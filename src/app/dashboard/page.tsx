@@ -63,7 +63,6 @@ export default function DashboardPage() {
     try {
       const result = await spotifyUsers.getCurrentUser(token);
       setProfile(result);
-      console.log('Profile retrieved:', result);
     } catch (error) {
       console.error('Failed to get profile:', error);
     } finally {

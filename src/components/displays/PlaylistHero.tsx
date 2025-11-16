@@ -14,6 +14,7 @@ interface PlaylistHeroProps {
   playlistTrackNumber?: number;
   preloadedData?: any;
   handleFetchArtistTopTracks?: (artistId: string, market?: string) => Promise<MultipleTracks | null>;
+  preventPreload?: boolean;
 }
 
 const PlaylistHero: React.FC<PlaylistHeroProps> = ({ 
@@ -21,7 +22,9 @@ const PlaylistHero: React.FC<PlaylistHeroProps> = ({
   handleChangeTrack,
   preloadedData,
   playlistImage,
-  playlistTrackNumber
+  playlistTrackNumber,
+  preventPreload = false
+
 }) => {
 
   const [playlistTracks, setPlaylistTracks] = useState<MultipleTracks>();
@@ -40,9 +43,10 @@ const PlaylistHero: React.FC<PlaylistHeroProps> = ({
   } = useGetRecommendations();
  
   useEffect(() => {
+    
     const fetchTracks = async () => {
       try {
-        if (preloadedData?.tracks) {
+        if (preloadedData?.tracks && !preventPreload) {
           console.log('Using preloaded tracks data');
           setPlaylistTracks(preloadedData.tracks);
           handleGetPlaylistArtists(preloadedData.tracks);
@@ -50,7 +54,6 @@ const PlaylistHero: React.FC<PlaylistHeroProps> = ({
           console.log('Fetching tracks data');
           const tracks = await getPlaylistTracks(playlist);
           setPlaylistTracks(tracks);
-          console.log(tracks);
           handleGetPlaylistArtists(tracks);
         }
       } catch (error) {
@@ -78,17 +81,15 @@ const PlaylistHero: React.FC<PlaylistHeroProps> = ({
     const setTrackNumber = () => {
       if (playlist.tracks.total > 0){
         setDisplayTrackNumber(playlist.tracks.total)
-        console.log("Local track # for banner");
         return;
       }
       if (playlistTrackNumber) {
         setDisplayTrackNumber(playlistTrackNumber)
-        console.log("Provided Track Number")
       }
     }
     setTrackNumber();
 
-  }, [playlistImage, playlistTrackNumber]);
+  }, [playlist, playlistImage, playlistTrackNumber]);
 
   const handleGetPlaylistTracks = async () => {
     if (getPlaylistTracks) {
@@ -96,7 +97,6 @@ const PlaylistHero: React.FC<PlaylistHeroProps> = ({
         const options = { market: 'US' };
         const tracks = await getPlaylistTracks(playlist, options);
         setPlaylistTracks(tracks);
-        console.log(tracks);
         handleGetPlaylistArtists(tracks);
       } catch (error) {
         console.error('Error fetching playlist tracks:', error);
