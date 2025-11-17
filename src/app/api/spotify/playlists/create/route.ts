@@ -4,7 +4,10 @@ import { authOptions } from '@/lib/auth';
 import { spotifyPlaylists } from '@/services/spotify-api/playlists';
 import { refreshSpotifyToken } from '@/lib/spotify';
 import { getSpotifyIdByUserId } from '@/lib/db/users';
-import { prisma } from '@/lib/prisma'; // Import your Prisma client
+import { prisma } from '@/lib/prisma';
+import { playlistNameSchema } from '@/lib/validation';
+import { sanitizeInput } from '@/lib/sanitize'; // Import sanitizer
+import { z } from 'zod';
 
 export async function POST(request: Request) {
   try {
@@ -22,12 +25,12 @@ export async function POST(request: Request) {
       }
       accessToken = session.spotifyAccessToken;
     } else {
-      const adminId = process.env.ADMIN_ID;
-      if (!adminId) {
+      const rgId = process.env.RG_ID;
+      if (!rgId) {
         throw new Error('Admin email not configured');
       }
       
-      const user = await getSpotifyIdByUserId(adminId);
+      const user = await getSpotifyIdByUserId(rgId);
 
       if (!user.spotifyId){
         return NextResponse.json(
@@ -37,22 +40,42 @@ export async function POST(request: Request) {
       }
       const { accessToken: token, expiresAt } = await refreshSpotifyToken(user.id);
 
-
       accessToken = token;
       userSpotifyId = user.spotifyId;
-      userId = user.id; // Use admin user's id
+      userId = user.id;
     }
     
     const body = await request.json();
 
-    if (!body.name) {
+    // Sanitize user input BEFORE validation
+    const sanitizedName = sanitizeInput(body.name || '');
+    const sanitizedDescription = body.description ? sanitizeInput(body.description) : undefined;
+
+    // Validate the sanitized playlist name
+    try {
+      playlistNameSchema.parse(sanitizedName);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return NextResponse.json(
+          { error: 'Invalid playlist name', details: error.errors },
+          { status: 400 }
+        );
+      }
+    }
+
+    if (!sanitizedName) {
       return NextResponse.json(
         { error: 'name required' },
         { status: 400 }
       );
     }
 
-    const { ...playlistData } = body;
+    // Use sanitized data
+    const playlistData = {
+      ...body,
+      name: sanitizedName,
+      description: sanitizedDescription,
+    };
 
     try {
       const playlist = await spotifyPlaylists.createPlaylist(
@@ -71,7 +94,6 @@ export async function POST(request: Request) {
           spotifyPlaylistId: playlist.id,
         },
       });
-
 
       return NextResponse.json(playlist);
     } catch (error) {

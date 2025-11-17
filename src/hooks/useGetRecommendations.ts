@@ -72,7 +72,8 @@ export const useGetRecommendations = () => {
   }, []);
 
   const fetchSourceTracks = useCallback(async (
-    tracks: MultipleTracks
+    tracks: MultipleTracks,
+    randomness: string | undefined
   ): Promise<MultipleTracks | undefined> => {
     if (!tracks) {
       console.log("No source tracks available");
@@ -136,13 +137,27 @@ export const useGetRecommendations = () => {
 
         const sortedTracks = rankSongPopularity(fetchedTracks);
 
-        // random track selection
         let weights = [3, 3, 3, 3, 2, 2, 2, 2, 1, 1];
 
-        if (sortedTracks.tracks.length > weights.length) {
-          weights = [...weights, ...Array(sortedTracks.tracks.length - weights.length).fill(1)];
-        } else {
-          weights = weights.slice(0, sortedTracks.tracks.length);
+        if (randomness === '1'){ 
+          console.log("RANDOMNESS 1");
+          weights = [20, 20, 20, 20, 4, 4, 4, 4, 0, 0];
+
+          if (sortedTracks.tracks.length > weights.length) {
+            weights = [...weights, ...Array(sortedTracks.tracks.length - weights.length).fill(0)];
+          } else {
+            weights = weights.slice(0, sortedTracks.tracks.length);
+          }
+        } 
+        if (randomness === '3') {
+          console.log("RANDOMNESS 3");
+          weights = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1 ];
+
+          if (sortedTracks.tracks.length > weights.length) {
+            weights = [...weights, ...Array(sortedTracks.tracks.length - weights.length).fill(1)];
+          } else {
+            weights = weights.slice(0, sortedTracks.tracks.length);
+          }
         }
 
         let availableTracks = [...sortedTracks.tracks];
@@ -198,7 +213,7 @@ export const useGetRecommendations = () => {
     return shuffled;
   }
   
-  const getRecommendations = useCallback(async (playlist?: SpotifyPlaylist, inputTracks?: MultipleTracks ) => {
+  const getRecommendations = useCallback(async (playlist?: SpotifyPlaylist, inputTracks?: MultipleTracks, randomness?: string ) => {
     
     let tracks: MultipleTracks | null = null; 
 
@@ -214,7 +229,7 @@ export const useGetRecommendations = () => {
       return;
     } 
 
-    const recommendations = await fetchSourceTracks(tracks);
+    const recommendations = await fetchSourceTracks(tracks, randomness);
 
     if (!recommendations) {
       setLoading(false);

@@ -94,7 +94,7 @@ export async function POST(
       );
     }
   } else {
-    const adminId = process.env.ADMIN_ID;
+    const adminId = process.env.RG_ID;
     const params = new URLSearchParams();
     if (!adminId) {
       throw new Error('Admin email not configured');

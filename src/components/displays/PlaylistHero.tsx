@@ -66,15 +66,17 @@ const PlaylistHero: React.FC<PlaylistHeroProps> = ({
 
   useEffect(() => {
     const setImages = () => {
-      if (playlist?.images[0]?.url){
-        setDisplayImage(playlist.images[0].url)
+      if (playlistImage) {
+        setDisplayImage(playlistImage);
+        console.log("Provided Image");
+        return;
+      }
+      if (playlist?.images && playlist.images.length > 0 && playlist.images[0]?.url) {
+        setDisplayImage(playlist.images[0].url);
         console.log("Local image for banner");
         return;
       }
-      if (playlistImage) {
-        setDisplayImage(playlistImage)
-        console.log("Provided Image")
-      }
+      
     }
     setImages();
 

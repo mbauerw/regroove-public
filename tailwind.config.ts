@@ -10,7 +10,9 @@ const config: Config = {
       fontFamily: {
         body: ['Roboto', 'sans-serif'],
         heading: ['Montserrat', 'sans-serif'],
-        regroove: ['Raleway', 'sans-serif']
+        regroove: ['Raleway', 'sans-serif'],
+        inter: ['Inter', 'sans-serif'],
+        garamond: ['Garamond', 'serif'],
       },
       colors: {
         background: 'var(--background)',

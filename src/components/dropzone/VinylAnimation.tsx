@@ -3,15 +3,18 @@
 import React, { useRef, useEffect, useState } from 'react';
 import Image from 'next/image';
 import { SpotifyImage } from '@/types';
+import RandomnessDropdown from './RandomnessDropdown';
 
 interface VinylAnimationProps {
   isSpinning: boolean;
   setIsSpinning: (val: boolean) => void;
   playlistImage: SpotifyImage | undefined;
   className?: string;
+  randomness: string;
+  setRandomness: (val: string) => void;
 }
 
-const VinylAnimation: React.FC<VinylAnimationProps> = ({ isSpinning, setIsSpinning, playlistImage, className }) => {
+const VinylAnimation: React.FC<VinylAnimationProps> = ({ isSpinning, setIsSpinning, playlistImage, className, randomness, setRandomness }) => {
   const vinylRef = useRef<HTMLDivElement>(null);
   const tonearmRef = useRef<HTMLDivElement>(null);
   const requestRef = useRef<number>(0);
@@ -42,17 +45,20 @@ const VinylAnimation: React.FC<VinylAnimationProps> = ({ isSpinning, setIsSpinni
   const handleClick = () => setIsSpinning(!isSpinning);
 
   return (
-    <div onClick={handleClick} className={`aspect-square w-full cursor-pointer max-w-full max-h-full flex items-center justify-center bg-yellow-950 p-10 rounded-lg border border-neutral-300 outline-white outline-4 shadow shadow-black shadow-xl z-10`}>
+    <div onClick={handleClick} className={`aspect-square relative w-full cursor-pointer max-w-full max-h-full flex items-center justify-center bg-yellow-950 p-10 rounded-lg border border-neutral-300 outline-white outline-4 shadow shadow-black shadow-xl z-10`}>
+    <div className='absolute top-0 left-0 h-10 w-20 bg-none z-10'>
+            <RandomnessDropdown randomness={randomness} setRandomness={setRandomness} />
+       </div>
+      <div className="relative cursor-pointer" >
       
-      <div  className="relative cursor-pointer" >
         {/* Glow effect behind the vinyl */}
         {isSpinning && (
           <div className="absolute inset-0 blur-2xl opacity-50 bg-pink-500 rounded-full animate-pulse"></div>
         )}
 
         {/* Vinyl record */}
-        <div  className='relative '>
-
+        <div className='relative '>
+          
           <div
             ref={vinylRef}
             className="w-full h-full "
@@ -65,15 +71,15 @@ const VinylAnimation: React.FC<VinylAnimationProps> = ({ isSpinning, setIsSpinni
               height={800}
               className="object-contain"
             />
-            {playlistImage && 
-              <Image  
+            {playlistImage &&
+              <Image
                 src={playlistImage.url}
                 alt="Playlist Image"
                 width={150}
                 height={150}
                 className='absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2'
-                ></Image>
-                }
+              ></Image>
+            }
 
           </div>
 

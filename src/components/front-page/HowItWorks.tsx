@@ -62,7 +62,7 @@ const HowItWorks = () => {
           </div>
           <h3 className="text-xl font-semibold text-white mb-2">Choose Your Playlists</h3>
           <p className="text-gray-300">
-            Decide which playlists you want ReGrooved. Up to three playlists at a time. 
+            Decide which playlists you want ReGrooved. Up to five playlists per day for users who haven't signed up. 
           </p>
         </motion.div>
 

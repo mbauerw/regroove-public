@@ -29,6 +29,7 @@ import Image from 'next/image';
 import { PayPalScriptProvider } from "@paypal/react-paypal-js";
 import DonateButton from '@/components/DonationButton';
 import RandomnessDropdown from '@/components/dropzone/RandomnessDropdown';
+import FeedbackModal from '@/components/FeedbackModal';
 
 
 export default function HomePage() {
@@ -53,7 +54,7 @@ export default function HomePage() {
   const [recommendations, setRecommendations] = useState<MultipleTracks | null>();
   const [recommendationsTitle, setRecommendationsTitle] = useState<string>();
   const [recommendationsImage, setRecommendationsImage] = useState<string>();
-  const [randomness, setRandomness] = useState<string>('1');
+  const [randomness, setRandomness] = useState<string>('2');
 
   // playlist selector params
   const [selectedPlaylist, setSelectedPlaylist] = useState<SpotifyPlaylist | null>();
@@ -153,7 +154,7 @@ export default function HomePage() {
 
     const getRecommends = async () => {
       try {
-        const recommends: MultipleTracks | undefined = await getRecommendations(displayPlaylist);
+        const recommends: MultipleTracks | undefined = await getRecommendations(displayPlaylist, undefined, randomness);
         if (displayPlaylist.name) {
           setRecommendationsTitle(displayPlaylist.name);
         }
@@ -241,7 +242,7 @@ export default function HomePage() {
       </nav>
 
 
-      <main className="mx-auto h-full  pb-16">
+      <main className="mx-auto h-full ">
 
         <div className='h-full flex flex-col pt-40'>
           {/* hero */}
@@ -274,10 +275,10 @@ export default function HomePage() {
 
               </div>
               <div className='relative flex justify-center items-center'>
-                <div className='absolute top-0 left-0 h-10 w-20 bg-white z-50'>
+                {/* <div className='absolute top-0 left-0 h-10 w-20 bg-none z-50'>
                   <RandomnessDropdown randomness={randomness} setRandomness={setRandomness} />
-                </div>
-                <SpotifyDropZone handleChangeTrack={handleChangeTrack} setDisplayPlaylist={setDisplayPlaylist} isSpinning={isSpinning} setIsSpinning={setIsSpinning}></SpotifyDropZone>
+                </div> */}
+                <SpotifyDropZone handleChangeTrack={handleChangeTrack} setDisplayPlaylist={setDisplayPlaylist} isSpinning={isSpinning} setIsSpinning={setIsSpinning} randomness={randomness} setRandomness={setRandomness} ></SpotifyDropZone>
 
 
               </div>
@@ -356,9 +357,9 @@ export default function HomePage() {
               <h2 className='underline decoration-gray-400 text-gray-200 font-regroove text-5xl'>Upcoming Features</h2>
 
             </div>
-            <div className=" grid grid-cols-1 md:grid-cols-3 gap-8 font-regroove">
+            <div className=" grid grid-cols-1 lg:grid-cols-3 gap-8 font-regroove">
               <div className="relative bg-gray-900/60 backdrop-blur-md rounded-lg p-6 border border-gray-800">
-                <Image src="/computer-playlist.png" alt='comp' fill className='absolute top-0 left-0 opacity-10 object-cover' />
+                <Image src="/computer-playlist.png" alt='comp' fill sizes='100vw' className='absolute top-0 left-0 opacity-10 object-cover' />
                 <div className='flex flex-row gap-5 w-full'>
                   <div className="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center mb-4 shrink-0">
                     <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -378,7 +379,7 @@ export default function HomePage() {
                 </p>
               </div>
               <div className="relative bg-gray-900/60 backdrop-blur-md rounded-lg p-6 border border-gray-800">
-                <Image src="/robot-guitar.png" alt='comp' fill className='absolute top-0 left-0 opacity-10 object-cover' />
+                <Image src="/robot-guitar.png" alt='comp' fill sizes='100vw' className='absolute top-0 left-0 opacity-10 object-cover' />
                 <div className='flex flex-row gap-5 w-full'>
                   <div className="w-12 h-12 bg-cyan-600 rounded-lg flex items-center justify-center mb-4 shrink-0">
                     <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -396,7 +397,7 @@ export default function HomePage() {
                 </p>
               </div>
               <div className="relative bg-gray-900/60 backdrop-blur-md rounded-lg p-6 border border-gray-800">
-                <Image src="/white-logo-album.png" alt='comp' fill className='absolute -top-10 -left-10 opacity-10 object-cover'
+                <Image src="/white-logo-album.png" alt='comp' fill sizes='100vw' className='absolute -top-10 -left-10 opacity-10 object-cover'
                 />
                 <div className='flex flex-row gap-5 w-full'>
                   <div className="w-12 h-12 bg-cyan-600 rounded-lg flex items-center justify-center mb-4 shrink-0">
@@ -420,31 +421,30 @@ export default function HomePage() {
 
 
           {/* Call to Action */}
-          <div className="mt-20 text-center">
-            <h2 className="text-3xl font-bold text-white mb-4 font-regroove">Support the Project</h2>
-            <p className="text-xl text-gray-300 mb-8 font-regroove">
-              Contributing is never required but always appreciated!
-
-            </p>
+          <div className="pb-20 pt-10 bg-gray-900/60 text-center w-full flex lg:flex-row flex-col gap-20 justify-between lg:px-[250px]">
+        
             <div className=''>
-              <form action="https://www.paypal.com/donate" method="post" target="_top">
-                <input type="hidden" name="hosted_button_id" value="MTGFZ8VR75T2L" />
-                <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif" name="submit" title="PayPal - The safer, easier way to pay online!" alt="Donate with PayPal button" />
-                <img alt="" src="https://www.paypal.com/en_US/i/scr/pixel.gif" width="1" height="1" />
-              </form>
-
-              <div className='pt-20'>
-                {/* <ScrollLink
-                    to='howitworks'
-                    smooth={true}
-                    duration={1800}
-                    delay={300}
-                    offset={200}
-                    className="bg-blue-600 font-regroove hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg text-lg transition-colors cursor-pointer shadow-lg mt-10"
-                  >
-                    Create Your First Playlist
-                  </ScrollLink> */}
+              <h2 className="text-3xl text-white mb-4 font-regroove underline">How to Support the Project</h2>
+              <p className="text-md text-gray-300 mb-4 font-regroove">
+                Contributions are never required but always appreciated!
+              </p>
+              <div className=''>
+                <form action="https://www.paypal.com/donate" method="post" target="_top">
+                  <input type="hidden" name="hosted_button_id" value="MTGFZ8VR75T2L" />
+                  <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif" name="submit" title="PayPal - The safer, easier way to pay online!" alt="Donate with PayPal button" />
+                  <img alt="" src="https://www.paypal.com/en_US/i/scr/pixel.gif" width="1" height="1" />
+                </form>
               </div>
+            </div>
+
+            <div className='flex flex-col gap-4 '>
+              <h2 className="text-3xl text-white mb-6 font-regroove underline">Leave Feedback</h2>
+              <div className='max-w-1/2'>
+              <FeedbackModal></FeedbackModal>
+
+              </div>
+              
+
             </div>
 
           </div>

@@ -9,19 +9,24 @@
     "lint": "next lint",
     "lint:fix": "next lint --fix",
     "test": "jest",
-    "test:watch": "jest --watch"
+    "test:watch": "jest --watch",
+    "test:security": "tsx src/scripts/test-security.ts"
   },
   "dependencies": {
+    "@emailjs/browser": "^4.4.1",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
     "@mui/icons-material": "^7.3.2",
     "@mui/material": "^7.3.2",
     "@paypal/react-paypal-js": "^8.9.2",
     "@prisma/client": "^6.15.0",
+    "@upstash/ratelimit": "^2.0.7",
+    "@upstash/redis": "^1.35.6",
     "axios": "^1.11.0",
     "bcrypt": "^6.0.0",
     "bcryptjs": "^3.0.2",
     "dotenv": "^17.2.3",
+    "isomorphic-dompurify": "^2.32.0",
     "lucide-react": "^0.546.0",
     "motion": "^12.23.24",
     "next": "15.5.2",
@@ -34,7 +39,7 @@
     "react-icons": "^5.5.0",
     "react-scroll": "^1.9.3",
     "react-spotify-embed": "^2.0.4",
-    "zod": "^3.22.4",
+    "zod": "^3.25.76",
     "zustand": "^5.0.8"
   },
   "devDependencies": {
@@ -56,6 +61,7 @@
     "tailwind-scrollbar-hide": "^4.0.0",
     "tailwindcss": "^3.4.17",
     "ts-jest": "^29.4.4",
+    "tsx": "^4.20.6",
     "typescript": "^5"
   }
 }

@@ -8,15 +8,18 @@ import { SpotifyImage, SpotifyPlaylist } from '@/types';
 import Image from "next/image"
 import VinylAnimation from './VinylAnimation';
 import { withSpotifyScopes } from '@/hooks/useSpotifyScopes';
+import RandomnessDropdown from './RandomnessDropdown';
 
 interface SpotifyDropZoneProps {
   handleChangeTrack: (trackId: string) => void;
   setDisplayPlaylist: (displayPlaylist: SpotifyPlaylist) => void;
   isSpinning: boolean;
   setIsSpinning: (state: boolean) => void;
+  randomness: string;
+  setRandomness: (val: string) => void;
 }
 
-const SpotifyDropZone: React.FC<SpotifyDropZoneProps> = ({ handleChangeTrack, setDisplayPlaylist, isSpinning, setIsSpinning }) => {
+const SpotifyDropZone: React.FC<SpotifyDropZoneProps> = ({ handleChangeTrack, setDisplayPlaylist, isSpinning, setIsSpinning, randomness, setRandomness }) => {
   // tracks hooks
   const {
     savedTracks,
@@ -100,8 +103,12 @@ const SpotifyDropZone: React.FC<SpotifyDropZoneProps> = ({ handleChangeTrack, se
           <h1 className="text-white text-center tracking-wide text-wrap  text-3xl">Drag & Drop Playlist Here</h1>
         </div>
       </div>
+      
       <div className='p-2 xs:p-5 sm:p-10 lg:p-15 xl:p-20 col-span-1 row-span-1 max-w-[800px] w-full h-full flex items-center content-center justify-center'>
-        <VinylAnimation isSpinning={isSpinning} setIsSpinning={setIsSpinning} playlistImage={playlistImage} className=''></VinylAnimation>
+        {/* <div className='absolute top-0 left-0 h-10 w-20 bg-none z-50'>
+          <RandomnessDropdown randomness={randomness} setRandomness={setRandomness} />
+        </div> */}
+        <VinylAnimation isSpinning={isSpinning} setIsSpinning={setIsSpinning} playlistImage={playlistImage} randomness={randomness} setRandomness={setRandomness} className=''></VinylAnimation>
       </div>
 
 
@@ -118,4 +125,4 @@ const SpotifyDropZone: React.FC<SpotifyDropZoneProps> = ({ handleChangeTrack, se
   );
 }
 
-export default SpotifyDropZone ;
+export default SpotifyDropZone;

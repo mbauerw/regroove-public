@@ -17,7 +17,7 @@ export async function GET(
   const limit = searchParams.get('limit');
   const offset = searchParams.get('offset');
 
-  const adminId = process.env.ADMIN_ID;
+  const adminId = process.env.RG_ID;
   if (!adminId) {
     throw new Error('Admin email not configured');
   }
