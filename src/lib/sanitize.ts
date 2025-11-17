@@ -1,13 +1,21 @@
-import DOMPurify from 'isomorphic-dompurify'
-
+/**
+ * Sanitizes user input for playlist names and descriptions
+ * Removes potentially dangerous characters and normalizes whitespace
+ */
 export function sanitizeInput(input: string): string {
-  return DOMPurify.sanitize(input, { 
-    ALLOWED_TAGS: [],      // No HTML tags allowed
-    ALLOWED_ATTR: []       // No HTML attributes allowed
-  })
+  if (!input) return '';
+  
+  return input
+    .replace(/\0/g, '') // Remove null bytes
+    .replace(/[\u0000-\u001F\u007F-\u009F]/g, '') // Remove control characters
+    .replace(/<[^>]*>/g, '') // Remove any HTML-like tags
+    .trim() // Remove leading/trailing whitespace
+    .replace(/\s+/g, ' '); // Normalize multiple spaces to single space
 }
 
-// Optional: sanitize multiple fields at once
+/**
+ * Sanitize multiple fields at once
+ */
 export function sanitizePlaylistData<T extends { name?: string; description?: string }>(
   data: T
 ): T {
@@ -15,5 +23,5 @@ export function sanitizePlaylistData<T extends { name?: string; description?: st
     ...data,
     name: data.name ? sanitizeInput(data.name) as T['name'] : data.name,
     description: data.description ? sanitizeInput(data.description) as T['description'] : data.description,
-  }
+  };
 }
