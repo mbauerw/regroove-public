@@ -41,7 +41,7 @@ const RandomnessDropdown: React.FC<RandomnessDropdownProp> = ({ randomness, setR
     onMouseLeave={handleMouseLeave}
     onMouseEnter={handleMouseEnter}
     className="relative flex flex-row items-center justify-center w-[160px] h-[30px] mt-2 ml-2 
-      bg-gradient-to-br from-yellow-950 via-amber-950 to-yellow-950 
+      bg-gradient-to-br from-slate-700 via-gray-700 to-gray-600 
       shadow-[0_2px_6px_rgba(0,0,0,0.4)] outline outline-[2px] outline-gray-900/60 rounded-sm
       backdrop-blur-md text-gray-400 shadow shadow-md shadow-black  text-sm tracking-wide z-250 transition-all duration-200">
       

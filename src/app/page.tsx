@@ -30,6 +30,7 @@ import { PayPalScriptProvider } from "@paypal/react-paypal-js";
 import DonateButton from '@/components/DonationButton';
 import RandomnessDropdown from '@/components/dropzone/RandomnessDropdown';
 import FeedbackModal from '@/components/FeedbackModal';
+import ReGroovePopup from '@/components/ReGroovePopup';
 
 
 export default function HomePage() {
@@ -269,7 +270,7 @@ export default function HomePage() {
           <div className='w-full h-full flex flex-col bg-black px-5 pb-[200px]'>
 
 
-            <div className='w-full h-full py-20 px-5 gap-x-5 gap-y-5 grid grid-cols-1 md:grid-cols-[1fr_minmax(350px,3fr)_minmax(300px,1fr)] items-start relative bg-black backdrop-blur-xl'>
+            <div className='w-full h-full py-20 px-5 gap-x-5 gap-y-20 md:gap-y-5 grid grid-cols-1 md:grid-cols-[1fr_minmax(350px,3fr)_minmax(300px,1fr)] items-start relative bg-black backdrop-blur-xl'>
 
               <div className='w-full'>
 
@@ -335,10 +336,17 @@ export default function HomePage() {
 
               </div>
             }
-            {/* current user playlist selector table */}
+            {/* playlist preview */}
             {selectedPlaylist &&
-              <div className='xl:p-20'>
-                <PlaylistHero playlist={selectedPlaylist} handleChangeTrack={handleChangeTrack} preventPreload={true} />
+              <div className='p-10 xl:p-10 w-full max-w-screen  flex flex-col justify-between gap-10 items-center'>
+                <h2 className='text-6xl text-white font-regroove underline'>Playlist Preview</h2>
+                <div className='rounded-md max-w-screen w-full outline outline-cyan-600 overflow-x-auto'>
+
+                <PlaylistHero playlist={selectedPlaylist} handleChangeTrack={handleChangeTrack} preventPreload={true} >
+                  <ReGroovePopup playlist={selectedPlaylist} setDisplayPlaylist={setDisplayPlaylist} handleClearRecommends={handleClearRecommends} />
+
+                  </PlaylistHero>
+                </div>
               </div>
             }
 
@@ -352,7 +360,7 @@ export default function HomePage() {
 
 
           {/* features */}
-          <div className='bg-gray-900/60 p-40'>
+          <div className='bg-gray-900/60 p-5 md:p-40'>
             <div className='h-[100px] w-full '>
               <h2 className='underline decoration-gray-400 text-gray-200 font-regroove text-5xl'>Upcoming Features</h2>
 
@@ -424,7 +432,7 @@ export default function HomePage() {
           <div className="pb-20 pt-10 bg-gray-900/60 text-center w-full flex lg:flex-row flex-col gap-20 justify-between lg:px-[250px]">
         
             <div className=''>
-              <h2 className="text-3xl text-white mb-4 font-regroove underline">How to Support the Project</h2>
+              <h2 className="text-3xl text-white mb-4 font-regroove underline">Support the Project</h2>
               <p className="text-md text-gray-300 mb-4 font-regroove">
                 Contributions are never required but always appreciated!
               </p>

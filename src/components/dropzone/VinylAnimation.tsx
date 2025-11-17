@@ -46,7 +46,7 @@ const VinylAnimation: React.FC<VinylAnimationProps> = ({ isSpinning, setIsSpinni
 
   return (
     <div onClick={handleClick} className={`aspect-square relative w-full cursor-pointer max-w-full max-h-full flex items-center justify-center bg-yellow-950 p-10 rounded-lg border border-neutral-300 outline-white outline-4 shadow shadow-black shadow-xl z-10`}>
-    <div className='absolute top-0 left-0 h-10 w-20 bg-none z-10'>
+    <div className='absolute bottom-2 left-0 h-10 w-20 bg-none z-10'>
             <RandomnessDropdown randomness={randomness} setRandomness={setRandomness} />
        </div>
       <div className="relative cursor-pointer" >
