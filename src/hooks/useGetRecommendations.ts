@@ -121,8 +121,17 @@ export const useGetRecommendations = () => {
     let numberOfTracksToSelect = 1;
     const combinedTopTracks: MultipleTracks = { tracks: [] };
     
+    let weights = [3, 3, 3, 3, 2, 2, 2, 2, 1, 1];
 
-    
+    if (randomness === '1'){ 
+      console.log("RANDOMNESS 1");
+      weights = [20, 20, 20, 20, 4, 4, 4, 4, 0, 0];  
+    } 
+    if (randomness === '3') {
+      
+      weights = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1 ];
+    }
+
 
     for (const album of albums.albums) {
       if (!album) continue;
@@ -137,11 +146,7 @@ export const useGetRecommendations = () => {
 
         const sortedTracks = rankSongPopularity(fetchedTracks);
 
-        let weights = [3, 3, 3, 3, 2, 2, 2, 2, 1, 1];
-
         if (randomness === '1'){ 
-          console.log("RANDOMNESS 1");
-          weights = [20, 20, 20, 20, 4, 4, 4, 4, 0, 0];
 
           if (sortedTracks.tracks.length > weights.length) {
             weights = [...weights, ...Array(sortedTracks.tracks.length - weights.length).fill(0)];
@@ -150,9 +155,7 @@ export const useGetRecommendations = () => {
           }
         } 
         if (randomness === '3') {
-          console.log("RANDOMNESS 3");
-          weights = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1 ];
-
+          
           if (sortedTracks.tracks.length > weights.length) {
             weights = [...weights, ...Array(sortedTracks.tracks.length - weights.length).fill(1)];
           } else {

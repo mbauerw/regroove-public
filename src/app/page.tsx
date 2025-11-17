@@ -338,7 +338,7 @@ export default function HomePage() {
             }
             {/* playlist preview */}
             {selectedPlaylist &&
-              <div className='p-10 xl:p-10 w-full max-w-screen  flex flex-col justify-between gap-10 items-center'>
+              <div className='p-2 xl:p-10 w-full max-w-screen  flex flex-col justify-between gap-10 items-center'>
                 <h2 className='text-6xl text-white font-regroove underline'>Playlist Preview</h2>
                 <div className='rounded-md max-w-screen w-full outline outline-cyan-600 overflow-x-auto'>
 

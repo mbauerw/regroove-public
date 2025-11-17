@@ -139,7 +139,7 @@ const PlaylistHero: React.FC<PlaylistHeroProps> = ({
 
   const Header = () => {
     return (
-      <div className="px-6 py-4 flex flex-row justify-start gap-5 border-b">
+      <div className="px-4 py-4 flex flex-row justify-between gap-5 border-b">
         <div className="flex items-center">
           {displayImage && (
             <img
@@ -152,19 +152,19 @@ const PlaylistHero: React.FC<PlaylistHeroProps> = ({
             <h3 className="text-3xl md:text-5xl font-bold text-gray-100">
               {playlist.name}
             </h3>
-            <p className="text-sm text-gray-300">
+            <p className="text-[10px] md:text-sm text-gray-300">
               {displayTrackNumber} tracks • {playlist.public ? 'Public' : 'Private'} • Owner: {playlist.owner.display_name}
             </p>
             {playlist.description && (
-              <p className="text-sm text-gray-400 mt-1">
+              <p className="text-[10px] md:text-sm text-gray-400 mt-1">
                 {JSON.stringify(playlist.description)}
               </p>
             )}
           </div>
           
         </div>
-        <div className='w-1/2 h-auto flex flex-shrink justify-end items-end bg-none'>
-          <div className='w-full h-full bg-none flex justify-end items-center px-10'>
+        <div className='w-auto h-auto flex flex-shrink justify-end items-end bg-none'>
+          <div className='w-full h-full bg-none flex justify-end items-center px-1 md:px-10'>
               {children}
           </div>
         </div>
