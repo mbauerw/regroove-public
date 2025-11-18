@@ -388,7 +388,7 @@ export default function LoginPage() {
 
                 <div className="sm:text-center">
                   <p className="text-xs text-gray-500 sm:mx-auto sm:max-w-sm">
-                    By continuing, you agree to ReGroove's Terms of Service and Privacy Policy.
+                    {`By continuing, you agree to ReGroove's Terms of Service and Privacy Policy.`}
                   </p>
                 </div>
               </main>
