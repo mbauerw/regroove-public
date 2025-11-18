@@ -1,5 +1,7 @@
 'use client';
 
+export const dynamic = 'force-dynamic';
+
 import { useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 
@@ -15,7 +17,6 @@ export default function CallbackPage() {
       console.error('Spotify auth error:', error);
       router.push(`/dashboard?error=${encodeURIComponent(error)}`);
     } else if (code) {
-      // Redirect to dashboard with the code instead of home page
       router.push(`/dashboard?code=${encodeURIComponent(code)}`);
     } else {
       router.push('/dashboard');
