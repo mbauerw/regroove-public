@@ -9,8 +9,7 @@ import { getMultipleTrackAlbums, rankSongPopularity } from '@/lib/parsers/parseS
 import { getAlbumTrackIds } from '@/lib/parsers/parseAlbumTracks';
 import { saveArtistsFromTracks } from '@/lib/db/artists';
 import { getMultipleArtistsTopTracks, getMultipleArtistsRandomTopTrack } from '@/lib/parsers/parseArtists';
-
-
+import { useSpotifyArtists } from './useSpotifyArtists';
 
 export const useGetRecommendations = () => {
   
@@ -28,6 +27,10 @@ export const useGetRecommendations = () => {
     checkSavedStatus,
     clearData: clearTracksData
   } = useSpotifyTracks();
+
+  const {
+    fetchArtist
+  } = useSpotifyArtists();
 
   // album hooks
   const {
@@ -54,7 +57,6 @@ export const useGetRecommendations = () => {
       setError(null);
       const playTracks = await getPlaylistTracks(playlist);
       setSourceTracks(playTracks);
-      console.log("sourced playlist");
       return playTracks;
     } catch (err) {
       console.log(err);
@@ -67,16 +69,15 @@ export const useGetRecommendations = () => {
 
   const loadInputTracks = useCallback((tracks: MultipleTracks): MultipleTracks => {
     setSourceTracks(tracks);
-    console.log("sourced tracks");
     return tracks;
   }, []);
 
   const fetchSourceTracks = useCallback(async (
     tracks: MultipleTracks,
-    randomness: string | undefined
+    randomness: string | undefined,
+    onBatchReady?: (batch: MultipleTracks) => void
   ): Promise<MultipleTracks | undefined> => {
     if (!tracks) {
-      console.log("No source tracks available");
       setLoading(false);
       return;
     }
@@ -112,10 +113,18 @@ export const useGetRecommendations = () => {
         botArtists.artists.push(track.artists[0]);
       }
     }
-    /* Now, if the tracks.track.artist.id is in topArtists, source from albums. If not, source from top tracks" */
+    /* if the tracks.track.artist.id is in topArtists, source from albums. If not, source from top tracks" */
 
-    // Next get random top tracks from botTracks
-    const albums = getMultipleTrackAlbums(topTracks);
+    const { albums, badSpread} = getMultipleTrackAlbums(topTracks);
+
+    for (const artistId of badSpread) {
+      const artist: SpotifyArtist | null = await fetchArtist(artistId);
+      if (artist){
+        botArtists.artists.push(artist);
+      }
+      
+    }
+
     const botArtistTopTracks: MultipleTracks = await getMultipleArtistsRandomTopTrack(botArtists);
     
     let numberOfTracksToSelect = 1;
@@ -128,12 +137,14 @@ export const useGetRecommendations = () => {
       weights = [20, 20, 20, 20, 4, 4, 4, 4, 0, 0];  
     } 
     if (randomness === '3') {
-      
       weights = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1 ];
     }
 
+    const BATCH_SIZE = 5; // Process 5 albums at a time
+    let batchTracks: SpotifyTrack[] = [];
 
-    for (const album of albums.albums) {
+    for (let albumIndex = 0; albumIndex < albums.albums.length; albumIndex++) {
+      const album = albums.albums[albumIndex];
       if (!album) continue;
 
       try {
@@ -147,7 +158,6 @@ export const useGetRecommendations = () => {
         const sortedTracks = rankSongPopularity(fetchedTracks);
 
         if (randomness === '1'){ 
-
           if (sortedTracks.tracks.length > weights.length) {
             weights = [...weights, ...Array(sortedTracks.tracks.length - weights.length).fill(0)];
           } else {
@@ -155,7 +165,6 @@ export const useGetRecommendations = () => {
           }
         } 
         if (randomness === '3') {
-          
           if (sortedTracks.tracks.length > weights.length) {
             weights = [...weights, ...Array(sortedTracks.tracks.length - weights.length).fill(1)];
           } else {
@@ -166,21 +175,25 @@ export const useGetRecommendations = () => {
         let availableTracks = [...sortedTracks.tracks];
         let availableWeights = [...weights];
 
-        
-
         if (numberOfTracksToSelect > availableTracks.length){
           numberOfTracksToSelect = availableTracks.length;
         }
 
-        
         for (let i = 0; i < numberOfTracksToSelect && availableTracks.length > 0; i++) {
           const selectedTrack = weightedRandom(availableTracks, availableWeights) as SpotifyTrack;
-
-          combinedTopTracks.tracks.push(selectedTrack);
+          batchTracks.push(selectedTrack);
 
           const selectedIndex = availableTracks.indexOf(selectedTrack);
           availableTracks.splice(selectedIndex, 1);
           availableWeights.splice(selectedIndex, 1);
+        }
+
+        // Send batch when we've processed BATCH_SIZE albums
+        if ((albumIndex + 1) % BATCH_SIZE === 0 && onBatchReady) {
+          const batch: MultipleTracks = { tracks: [...batchTracks] };
+          onBatchReady(batch);
+          combinedTopTracks.tracks.push(...batchTracks);
+          batchTracks = [];
         }
 
       } catch (err) {
@@ -188,7 +201,23 @@ export const useGetRecommendations = () => {
         setError(err as Error);
       }
     }
-    const combinedTracks: MultipleTracks = { tracks: shuffleArray([...combinedTopTracks.tracks, ...botArtistTopTracks.tracks])};
+
+    if (batchTracks.length > 0) {
+      if (onBatchReady) {
+        const batch: MultipleTracks = { tracks: [...batchTracks] };
+        onBatchReady(batch);
+      }
+      combinedTopTracks.tracks.push(...batchTracks);
+    }
+
+    // Add botArtistTopTracks at the end
+    if (onBatchReady && botArtistTopTracks.tracks.length > 0) {
+      onBatchReady(botArtistTopTracks);
+    }
+
+    const combinedTracks: MultipleTracks = { 
+      tracks: shuffleArray([...combinedTopTracks.tracks, ...botArtistTopTracks.tracks])
+    };
 
     setError(null);
     setSourceAlbumTracks(combinedTracks);
@@ -207,6 +236,7 @@ export const useGetRecommendations = () => {
       random -= weights[i];
     }
   }
+
   const shuffleArray = (array: any) => {
     const shuffled = [...array]; // Create a copy to avoid mutating original
     for (let i = shuffled.length - 1; i > 0; i--) {
@@ -216,7 +246,12 @@ export const useGetRecommendations = () => {
     return shuffled;
   }
   
-  const getRecommendations = useCallback(async (playlist?: SpotifyPlaylist, inputTracks?: MultipleTracks, randomness?: string ) => {
+  const getRecommendations = useCallback(async (
+    playlist?: SpotifyPlaylist, 
+    inputTracks?: MultipleTracks, 
+    randomness?: string,
+    onBatchReady?: (batch: MultipleTracks) => void
+  ) => {
     
     let tracks: MultipleTracks | null = null; 
 
@@ -232,7 +267,7 @@ export const useGetRecommendations = () => {
       return;
     } 
 
-    const recommendations = await fetchSourceTracks(tracks, randomness);
+    const recommendations = await fetchSourceTracks(tracks, randomness, onBatchReady);
 
     if (!recommendations) {
       setLoading(false);

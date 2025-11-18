@@ -47,11 +47,13 @@ export default function Footer() {
           <div className="sm:col-span-2 text-center sm:text-right">
             
             <Image 
-              src="/regroove-logo-transparent.png" 
+              src="/regroove-logo-transparent.png"
+              priority
+              height={40}
               width={100} 
-              height={40} 
               alt="ReGroove logo" 
               className="inline-block" 
+              style={{ width: '100px', height: 'auto' }}
             />
             
           </div>

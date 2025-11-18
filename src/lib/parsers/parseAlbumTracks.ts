@@ -19,6 +19,7 @@ export const rankSongPopularity = (multipleTracks: MultipleTracks): MultipleTrac
   };
 }
 
+
 const parseAlbumTracks = (albumTracks : AlbumTracks) => {
 
   return {getAlbumTrackIds: () => getAlbumTrackIds(albumTracks)};

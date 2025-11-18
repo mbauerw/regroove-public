@@ -10,7 +10,12 @@
     "lint:fix": "next lint --fix",
     "test": "jest",
     "test:watch": "jest --watch",
-    "test:security": "tsx src/scripts/test-security.ts"
+    "test:security": "tsx src/scripts/test-security.ts",
+    "production-check": "NODE_ENV=production tsx src/scripts/production-check.ts",
+    "build:prod": "npm run production-check && next build",
+    "migrate:prod": "prisma migrate deploy",
+    "db:push": "prisma db push",
+    "db:studio": "prisma studio"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",

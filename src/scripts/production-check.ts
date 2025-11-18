@@ -1,3 +1,8 @@
+import * as dotenv from 'dotenv'
+import path from 'path'
+
+dotenv.config({ path: path.resolve(process.cwd(), '.env.local') })
+
 import { prisma } from '../lib/prisma'
 
 async function productionCheck() {
@@ -15,7 +20,7 @@ async function productionCheck() {
     },
     'Security Features': {
       'Rate limiting configured': !!process.env.UPSTASH_REDIS_REST_URL && !!process.env.UPSTASH_REDIS_REST_TOKEN,
-      'Admin ID configured': !!process.env.ADMIN_ID,
+      'Admin ID configured': !!process.env.RG_ID,
     },
     'Database': {
       'Connection': false,

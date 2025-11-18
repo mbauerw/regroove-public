@@ -80,7 +80,7 @@ const HowItWorks = () => {
           }}
           className="text-center">
           <div className="w-16 h-16 bg-emerald-700 rounded-full flex items-center justify-center mx-auto mb-4 text-white font-bold text-xl">
-            <Image src="/black-logo-album.png" alt="white album" width={50} height={50} />
+            <Image src="/black-logo-album.png" alt="white album" width={50} height={50} style={{width: '50px', height: 'auto' }} />
           </div>
           <h3 className="text-xl font-semibold text-white mb-2">ReGroove Them</h3>
           <p className="text-gray-300">

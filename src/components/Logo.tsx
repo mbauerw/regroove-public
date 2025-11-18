@@ -10,10 +10,12 @@ const Logo = () => {
       >
         <Image
           src="/regroove-logo-transparent.png"
+          priority
           alt="ReGroove Logo"
-          width={120}
           height={40}
-          className="object-contain" />
+          width={120}
+          className="object-contain"
+          style={{ width: '100px', height: 'auto' }} />
       </Link>
       
 

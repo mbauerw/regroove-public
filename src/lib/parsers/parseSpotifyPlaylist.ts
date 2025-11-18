@@ -15,8 +15,6 @@ export const getPlaylistTracks = async (
   const playlistId = typeof playlist === 'string' ? playlist : playlist.id;
   const items = await playlistsAPI.getPlaylistItems(playlistId, options);
 
-  // console.log("Items from getPlaylistTracks:" + JSON.stringify(items));
-
   const tracks = items.items
     .map(playlistTrack => playlistTrack.track)
     .filter(track => track !== null && track !== undefined); // Filter out nulls
@@ -90,7 +88,6 @@ export const getPlaylistAlbums = async (
 
 export const rankPlaylistTracks = async (playlist: SpotifyPlaylist, options?: { limit?: number, offset?: number }): Promise<MultipleTracks> => {
   const tracks = await getPlaylistTracks(playlist, options);
-  console.log("Here are the tracks: ", JSON.stringify(tracks));
   const rankedTracks = rankSongPopularity(tracks);
   return rankedTracks;
 

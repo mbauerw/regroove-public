@@ -14,7 +14,7 @@ interface UseSpotifyArtistsReturn {
   error: string | null;
 
   // Actions
-  fetchArtist: (artistId: string) => Promise<void>;
+  fetchArtist: (artistId: string) => Promise<SpotifyArtist | null>;
   fetchSeveralArtists: (artistIds: string[]) => Promise<void>;
   fetchArtistAlbums: (
     artistId: string,
@@ -47,8 +47,10 @@ export const useSpotifyArtists = (): UseSpotifyArtistsReturn => {
     try {
       const data = await artistsAPI.getArtist(artistId);
       setArtist(data);
+      return data;
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to fetch artist');
+      return null;
     } finally {
       setLoading(false);
     }

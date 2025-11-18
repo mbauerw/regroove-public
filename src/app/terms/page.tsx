@@ -197,7 +197,7 @@ export default function TermsOfUsePage() {
                 If you have questions about these Terms, please contact us at:
               </p>
               <ul className="list-none text-gray-300 space-y-2 ml-4">
-                <li>Email: <a href="mailto:your-email@regroove.com" className="text-blue-400 hover:text-blue-300">your-email@regroove.com</a></li>
+                <li>Email: <a href="max.bauer.wd@gmail.com" className="text-blue-400 hover:text-blue-300">max.bauer.wd@gmail.com</a></li>
                 <li>Website: <Link href="/contact" className="text-blue-400 hover:text-blue-300">Contact Page</Link></li>
               </ul>
             </section>

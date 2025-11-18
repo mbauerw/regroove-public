@@ -97,7 +97,6 @@ export default function HomePage() {
       return;
     }
 
-    console.log("Player Click");
     const newCount = expandClickCount + 1;
 
     if (newCount >= 1) {
@@ -118,7 +117,7 @@ export default function HomePage() {
   const handlePlaylistSubmit = async (data: CreatePlaylistData) => {
 
     if (!recommendations) {
-      console.log("No recommendations set for playlist add items");
+
       return;
     }
     await createNewPlaylist(data, recommendations);
@@ -133,11 +132,15 @@ export default function HomePage() {
   }
 
   const handleClearRecommends = () => {
-    console.log("Handled Clearance");
+  
     setDisplayPlaylist(null);
     setRecommendations(null);
     clearRecommendationsData();
-    setIsSpinning(prev => !prev);
+    setIsSpinning(false);
+  }
+
+  const handleClearSelected = () => {
+    setSelectedPlaylist(null);
   }
 
   // click reset
@@ -155,25 +158,35 @@ export default function HomePage() {
 
     const getRecommends = async () => {
       try {
-        const recommends: MultipleTracks | undefined = await getRecommendations(displayPlaylist, undefined, randomness);
+        setRecommendations({ tracks: [] });
+
         if (displayPlaylist.name) {
           setRecommendationsTitle(displayPlaylist.name);
         }
         if (displayPlaylist.images[0].url) {
           setRecommendationsImage(displayPlaylist.images[0].url);
         }
-        setRecommendations(recommends);
+        
+        const recommends: MultipleTracks | undefined = await getRecommendations(
+          displayPlaylist, 
+          undefined, 
+          randomness,
+          (batch: MultipleTracks) => {
+            setRecommendations(prev => ({
+              tracks: [...(prev?.tracks || []), ...batch.tracks]
+            }));
+          }
+        );
+        
 
       } catch (err) {
-        console.log("couldn't get recommends");
+      
         return null;
       }
     }
 
     getRecommends();
-
-
-  }, [displayPlaylist])
+}, [displayPlaylist, randomness]);
 
   useEffect(() => {
     const scrollToSection = () => {
@@ -291,7 +304,7 @@ export default function HomePage() {
 
             {recommendationsLoading && (
               <Element name='regrooving'>
-                <div className="flex items-center justify-center px-4 pb-[300px]">
+                <div className="flex items-center justify-center px-4 pb-[100px]">
                   <div className=" rounded-lg flex flex-col items-center gap-3">
                     <h1 className="text-6xl font-semibold text-white animate-pulse">
                       ReGrooving...
@@ -343,7 +356,7 @@ export default function HomePage() {
                 <div className='rounded-md max-w-screen w-full outline outline-cyan-600 overflow-x-auto'>
 
                 <PlaylistHero playlist={selectedPlaylist} handleChangeTrack={handleChangeTrack} preventPreload={true} >
-                  <ReGroovePopup playlist={selectedPlaylist} setDisplayPlaylist={setDisplayPlaylist} handleClearRecommends={handleClearRecommends} />
+                  <ReGroovePopup playlist={selectedPlaylist} setDisplayPlaylist={setDisplayPlaylist} handleClearRecommends={handleClearSelected} />
 
                   </PlaylistHero>
                 </div>
@@ -367,7 +380,7 @@ export default function HomePage() {
             </div>
             <div className=" grid grid-cols-1 lg:grid-cols-3 gap-8 font-regroove">
               <div className="relative bg-gray-900/60 backdrop-blur-md rounded-lg p-6 border border-gray-800">
-                <Image src="/computer-playlist.png" alt='comp' fill sizes='100vw' className='absolute top-0 left-0 opacity-10 object-cover' />
+                <Image src="/computer-playlist.png" alt='comp' fill sizes="(max-width: 768px) 100vw, 50vw" className='absolute top-0 left-0 opacity-10 object-cover' />
                 <div className='flex flex-row gap-5 w-full'>
                   <div className="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center mb-4 shrink-0">
                     <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -387,7 +400,7 @@ export default function HomePage() {
                 </p>
               </div>
               <div className="relative bg-gray-900/60 backdrop-blur-md rounded-lg p-6 border border-gray-800">
-                <Image src="/robot-guitar.png" alt='comp' fill sizes='100vw' className='absolute top-0 left-0 opacity-10 object-cover' />
+                <Image src="/robot-guitar.png" alt='comp' fill sizes="(max-width: 768px) 100vw, 50vw" className='absolute top-0 left-0 opacity-10 object-cover' />
                 <div className='flex flex-row gap-5 w-full'>
                   <div className="w-12 h-12 bg-cyan-600 rounded-lg flex items-center justify-center mb-4 shrink-0">
                     <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -405,7 +418,7 @@ export default function HomePage() {
                 </p>
               </div>
               <div className="relative bg-gray-900/60 backdrop-blur-md rounded-lg p-6 border border-gray-800">
-                <Image src="/white-logo-album.png" alt='comp' fill sizes='100vw' className='absolute -top-10 -left-10 opacity-10 object-cover'
+                <Image src="/white-logo-album.png" alt='comp' fill sizes="(max-width: 768px) 100vw, 50vw" className='absolute -top-10 -left-10 opacity-10 object-cover'
                 />
                 <div className='flex flex-row gap-5 w-full'>
                   <div className="w-12 h-12 bg-cyan-600 rounded-lg flex items-center justify-center mb-4 shrink-0">

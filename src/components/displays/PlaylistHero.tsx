@@ -49,11 +49,9 @@ const PlaylistHero: React.FC<PlaylistHeroProps> = ({
     const fetchTracks = async () => {
       try {
         if (preloadedData?.tracks && !preventPreload) {
-          console.log('Using preloaded tracks data');
           setPlaylistTracks(preloadedData.tracks);
           handleGetPlaylistArtists(preloadedData.tracks);
         } else {
-          console.log('Fetching tracks data');
           const tracks = await getPlaylistTracks(playlist);
           setPlaylistTracks(tracks);
           handleGetPlaylistArtists(tracks);
@@ -70,12 +68,10 @@ const PlaylistHero: React.FC<PlaylistHeroProps> = ({
     const setImages = () => {
       if (playlistImage) {
         setDisplayImage(playlistImage);
-        console.log("Provided Image");
         return;
       }
       if (playlist?.images && playlist.images.length > 0 && playlist.images[0]?.url) {
         setDisplayImage(playlist.images[0].url);
-        console.log("Local image for banner");
         return;
       }
       
@@ -113,7 +109,6 @@ const PlaylistHero: React.FC<PlaylistHeroProps> = ({
       try {
         const artists = getPlaylistArtists(playlistTracks);
         setPlaylistArtists(artists);
-        console.log("Artists: ", artists);
         handleGetPlaylistTopArtists(artists);
       } catch (error) {
         console.error('Error getting playlist artists: ', error);
@@ -126,7 +121,6 @@ const PlaylistHero: React.FC<PlaylistHeroProps> = ({
       try {
         const artists = getPlaylistTopArtists(playlistArtists, limit);
         setPlaylistTopArtists(artists);
-        console.log("Top Artists: ", artists);
       } catch (error) {
         console.error('Error getting playlist top artists: ', error);
       }

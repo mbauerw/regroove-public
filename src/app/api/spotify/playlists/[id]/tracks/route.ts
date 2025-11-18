@@ -16,7 +16,7 @@ export async function GET(
   if (session?.user.spotifyId) {
     try {
       const { accessToken: token } = await refreshSpotifyToken(session.user.id);
-      console.log("token refreshed");
+
       accessToken = token;
 
     } catch (error) {
@@ -83,7 +83,7 @@ export async function POST(
   if (session?.user.id) {
     try {
       const { accessToken: token } = await refreshSpotifyToken(session.user.id);
-      console.log("token refreshed");
+
       accessToken = token;
 
 

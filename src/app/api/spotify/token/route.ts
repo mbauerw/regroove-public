@@ -10,7 +10,7 @@ export async function GET() {
     
     
     if (!session?.user?.id) {
-      console.log("Token route - No session or user ID");
+
       return NextResponse.json({ error: 'Unauthorized - No session' }, { status: 401 });
     }
 
