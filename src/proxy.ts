@@ -19,7 +19,7 @@ const addTracksRateLimiter = new Ratelimit({
   prefix: 'ratelimit:add-tracks',
 })
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const ip = request.headers.get('x-forwarded-for') ?? request.headers.get('x-real-ip') ?? '127.0.0.1'
   const path = request.nextUrl.pathname
   const method = request.method
