@@ -5,19 +5,20 @@ import { IoIosMusicalNotes} from "react-icons/io";
 import { FaSpotify, FaHeadphonesAlt } from "react-icons/fa";
 import { ImHeadphones } from "react-icons/im";
 import Image from "next/image"
+import Link from "next/link";
 
 const HowItWorks = () => {
   // State to control modal visibility
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   return (
-    <div className="flex flex-col gap-y-4 justify-center items-center overflow-hidden py-10">
+    <div className="flex flex-col gap-y-4 justify-center items-center overflow-hidden py-20">
       <motion.h2
         initial={{ y: 50, opacity: 0 }}
         whileInView={{ y: 0, opacity: 1 }}
         viewport={{
           once: false,
-          amount: 1
+          amount: .2
         }}
         transition={{
           duration: 1.5,
@@ -113,7 +114,8 @@ const HowItWorks = () => {
           </div>
           <h3 className="text-xl font-semibold text-white mb-2">Connect Spotify</h3>
           <p className="text-gray-300">
-            {`Connect your Spotify Account to have the playlist uploaded directly to your profile. If you'd rather not connect your account, upload the playlist to the public ReGroove account and access it from there!`}
+            {`Connect your Spotify Account to have the playlist uploaded directly to your profile. If you'd rather not connect your account, upload the playlist to the public `} <br/>
+            <span><Link href="https://open.spotify.com/user/31f6f6d7iovpo5mj4y4fxd4lyqjq" target="_blank" className="text-cyan-600">ReGroove account </Link></span>{`and access it from there!`}
           </p>
         </motion.div>
       </div>

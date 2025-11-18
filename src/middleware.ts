@@ -6,7 +6,7 @@ import { Redis } from '@upstash/redis'
 // Strict rate limiter for unauthenticated playlist creation (5 per day)
 const playlistCreateRateLimiter = new Ratelimit({
   redis: Redis.fromEnv(),
-  limiter: Ratelimit.slidingWindow(5, '24 h'),
+  limiter: Ratelimit.slidingWindow(3, '24 h'),
   analytics: true,
   prefix: 'ratelimit:playlist-create',
 })

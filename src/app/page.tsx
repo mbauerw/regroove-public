@@ -263,25 +263,26 @@ function HomeContent() {
 
       <main className="mx-auto h-full ">
 
-        <div className='h-full flex flex-col pt-40'>
+        <div className='h-full flex flex-col pt-20'>
           {/* hero */}
-          <Hero playerLink={playerLink} session={session} />
-
-          <Element name='howitworks'>
-            <div className='pt-20 mt-[200px] pb-10 bg-black '>
-              <HowItWorks ></HowItWorks>
+          
+          
+            <Hero playerLink={playerLink} session={session} />
+            <Element name='howitworks'>
+              <div className='pt-20 mt-[200px] pb-10 bg-black '>
+                <HowItWorks ></HowItWorks>
+              </div>
+            </Element>
+            {/* spotify player */}
+            <div
+              className={`fixed h-auto top-20 z-50 hover:cursor-pointer transition-all duration-1000 ease-in-out
+                  ${playerExpand ? 'left-0' : '-left-[350px]'} ${expandClickCount === 1 ? 'ring-2 ring-green-400' : ''}`}
+              style={{ width: '400px' }}
+            >
+              <div onClick={handlePlayerClick} className='absolute right-0 z-100 hover:cursor-pointer h-[100px] w-[74%] '></div>
+              <SpotifyPlayer trackId={playerLink} shouldPause={shouldPause} handleChangeTrack={handleChangeTrack} width={400} height={160} className='z-40' />
             </div>
-          </Element>
-
-          {/* spotify player */}
-          <div
-            className={`fixed h-auto top-20 z-50 hover:cursor-pointer transition-all duration-1000 ease-in-out 
-                ${playerExpand ? 'left-0' : '-left-[350px]'} ${expandClickCount === 1 ? 'ring-2 ring-green-400' : ''}`}
-            style={{ width: '400px' }}
-          >
-            <div onClick={handlePlayerClick} className='absolute right-0 z-100 hover:cursor-pointer h-[100px] w-[74%] '></div>
-            <SpotifyPlayer trackId={playerLink} shouldPause={shouldPause} handleChangeTrack={handleChangeTrack} width={400} height={160} className='z-40' />
-          </div>
+          
 
 
           {/* Drag and Drop Zone and playlist display */}
@@ -413,7 +414,7 @@ function HomeContent() {
                     </svg>
                   </div>
                   <div>
-                    <h3 className="text-xl font-semibold text-white mb-2 z-50">AI Artist Recommendations</h3>
+                    <h3 className="text-xl font-semibold text-white mb-2 z-50">Artist Recommendations</h3>
 
 
                   </div>
@@ -452,7 +453,6 @@ function HomeContent() {
             <div className=''>
               <h2 className="text-3xl text-white mb-4 font-regroove underline">Support the Project</h2>
               <p className="text-md text-gray-300 mb-4 font-regroove">
-                Contributions are never required but always appreciated!
               </p>
               <div className=''>
                 <form action="https://www.paypal.com/donate" method="post" target="_top">

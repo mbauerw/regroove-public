@@ -13,8 +13,10 @@ interface HeroProps {
 }
 
 const Hero: React.FC<HeroProps> = ({ playerLink, session }) => {
+  
+
   return (
-    <div className="text-center grid gap-20 grid-rows-[5fr_2fr]">
+    <div className="text-center grid grid-rows-1 min-h-[80vh]">
       <div className="flex flex-col gap-y-2 text-6xl md:text-7xl font-extrabold mb-6 items-center justify-center">
         {/* Always Fresh - slides up */}
         <motion.span
@@ -72,7 +74,9 @@ const Hero: React.FC<HeroProps> = ({ playerLink, session }) => {
           </motion.span>
         </span>
       </div>
-      <MissionBlurb></MissionBlurb>
+      
+        {/* <MissionBlurb></MissionBlurb> */}
+      
 
 
       {/* <div className="flex flex-col sm:flex-row gap-4 justify-center">
