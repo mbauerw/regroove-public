@@ -8,9 +8,3 @@ export { useSpotifySearch } from './useSpotifySearch';
 export { useSpotifyPlayer } from './useSpotifyPlayer';
 export { useSpotifyAlbums } from './useSpotifyAlbums';
 
-// Re-export legacy hooks for backward compatibility
-export { 
-  useSpotifyProfile, 
-  useSpotifyPlaylists as useSpotifyPlaylistsLegacy, 
-  useSpotifyArtist 
-} from './useSpotifyData';
