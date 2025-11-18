@@ -323,8 +323,6 @@ export const authOptions: NextAuthOptions = {
         session.error = token.error as string
       }
 
-      console.log('📋 Session scopes:', session.user.spotifyScopes);
-
       return session
     }
   },
