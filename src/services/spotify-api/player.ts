@@ -2,6 +2,29 @@
 import { makeAuthenticatedRequest } from './index';
 import type { PlaybackState, RecentlyPlayedTracks } from '@/types';
 
+// Type for the resume playback request body
+interface ResumePlaybackBody {
+  context_uri?: string;
+  uris?: string[];
+  offset?: { position?: number; uri?: string };
+  position_ms?: number;
+}
+
+// Type guard for errors with status property
+interface SpotifyApiError {
+  status: number;
+  message?: string;
+}
+
+function isSpotifyApiError(error: unknown): error is SpotifyApiError {
+  return (
+    typeof error === 'object' &&
+    error !== null &&
+    'status' in error &&
+    typeof (error as SpotifyApiError).status === 'number'
+  );
+}
+
 export const spotifyPlayer = {
   async getCurrentPlayback(
     accessToken: string, 
@@ -13,9 +36,9 @@ export const spotifyPlayer = {
         `/me/player${params}`, 
         accessToken
       );
-    } catch (error: any) {
+    } catch (error: unknown) {
       // Spotify returns 204 when no active device
-      if (error.status === 204) {
+      if (isSpotifyApiError(error) && error.status === 204) {
         return null;
       }
       throw error;
@@ -45,7 +68,7 @@ export const spotifyPlayer = {
     }
   ): Promise<void> {
     const params = options?.deviceId ? `?device_id=${options.deviceId}` : '';
-    const body: any = {};
+    const body: ResumePlaybackBody = {};
     
     if (options?.contextUri) body.context_uri = options.contextUri;
     if (options?.uris) body.uris = options.uris;

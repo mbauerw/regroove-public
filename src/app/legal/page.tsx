@@ -21,7 +21,7 @@ export default function LegalPage() {
         <div className="mb-12">
           <h1 className="text-4xl font-bold text-white mb-4">Legal Policies</h1>
           <p className="text-gray-400">
-            Learn about ReGroove's legal policies and your rights as a user
+            {"Learn about ReGroove's legal policies and your rights as a user"}
           </p>
         </div>
 
@@ -69,7 +69,7 @@ export default function LegalPage() {
                 rel="noopener noreferrer"
                 className="text-green-400 hover:text-green-300"
               >
-                Spotify's Terms of Service
+                {"Spotify's Terms of Service"}
               </a>
               {' '}and{' '}
               <a 
@@ -93,8 +93,7 @@ export default function LegalPage() {
           <div className="bg-gradient-to-r from-purple-900/20 to-blue-900/20 backdrop-blur-sm rounded-lg p-8 border border-gray-700">
             <h2 className="text-2xl font-semibold text-white mb-3">Questions?</h2>
             <p className="text-gray-300 mb-4">
-              If you have any questions about our legal policies or need assistance, please don't 
-              hesitate to contact us.
+              {"If you have any questions about our legal policies or need assistance, please don't hesitate to contact us."}
             </p>
             <Link 
               href="/contact"

@@ -18,8 +18,8 @@ const MissionBlurb = () => {
         className="inline-block"
       >
         <p className="text-2xl md:text-3xl text-gray-300 mb-8 max-w-[900px] mx-auto p-5">
-          ReGroove automatically finds songs based on your track history to ensure you only get the freshest tunes.
-          Drop a playlist to get new songs from your favorite artists or browse the playlists made by fellow music lovers. Let ReGroove find the songs you didn't know you wanted to hear.
+         {`  ReGroove automatically finds songs based on your track history to ensure you only get the freshest tunes.
+          Drop a playlist to get new songs from your favorite artists or browse the playlists made by fellow music lovers. Let ReGroove find the songs you didn't know you wanted to hear. `}
         </p>
       </motion.span>
 

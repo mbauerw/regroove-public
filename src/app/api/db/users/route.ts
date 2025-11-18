@@ -3,6 +3,7 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
 import { SpotifyUser } from '@/types';
 import { prisma } from '@/lib/prisma';
+import { Prisma } from '@prisma/client';
 
 export async function GET(request: Request) {
   try {
@@ -17,7 +18,7 @@ export async function GET(request: Request) {
   const name = searchParams.get('name');
   const email = searchParams.get('email');
 
-  const where: any = {};
+  const where: Prisma.UserWhereInput = {};
 
   if (id) {
     where.id = id;

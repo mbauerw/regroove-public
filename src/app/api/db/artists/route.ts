@@ -3,6 +3,7 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
 import { SpotifyArtist } from '@/types';
 import { prisma } from '@/lib/prisma';
+import { Prisma } from '@prisma/client';
 
 export async function POST(request: Request) {
   try {
@@ -84,7 +85,7 @@ export async function GET(request: Request) {
     const genre = searchParams.get('genre');
     const limit = parseInt(searchParams.get('limit') || '50');
 
-    const where: any = {};
+    const where: Prisma.ArtistWhereInput = {};
 
     if (id) {
       where.id = id;

@@ -37,7 +37,6 @@ const ReGroovePopup: React.FC<ReGroovePopupProps> = ({ setDisplayPlaylist, handl
     if (playlist) {
       setDisplayPlaylist(playlist)
     }
-    console.log("goovy");
 
   }  
   const blackB = "relative px-4 py-2 group h-20 min-w-[120px] bg-black backdrop-blur-xl text-neutral-200 text-xl outline outline-[2px] outline-gray-800 truncate font-semibold rounded-md transition-all duration-600 shadow-md shadow-white hover:shadow-lg hover:shadow-white hover:-translate-y-1 "

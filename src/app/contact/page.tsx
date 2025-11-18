@@ -32,8 +32,7 @@ function ContactPage() {
       formData,
       process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!
     )
-    .then((response) => {
-
+    .then(() => {
       setStatus('success');
       setFormData({ from_name: '', user_email: '', message: '' });
       
@@ -66,7 +65,7 @@ function ContactPage() {
             Get In Touch
           </h1>
           <p className='text-base text-gray-600 dark:text-gray-400'>
-            Have questions? We'd love to hear from you. Send us a message and we'll respond as soon as possible.
+            {"Have questions? We'd love to hear from you. Send us a message and we'll respond as soon as possible."}
           </p>
         </div>
 
@@ -115,7 +114,7 @@ function ContactPage() {
               Send a Message
             </h2>
             <p className='text-gray-600 dark:text-gray-400 text-sm mb-6'>
-              Fill out the form below and we'll get back to you as soon as possible.
+              {"Fill out the form below and we'll get back to you as soon as possible."}
             </p>
 
             <form onSubmit={handleSubmit}>

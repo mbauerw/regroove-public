@@ -28,7 +28,7 @@ const CurrentUserPlaylistSelector: React.FC<CurrentUserPlaylistSelectorProps> = 
   const [userSelectedPlaylist, setUserSelectedPlaylist] = useState<SpotifyPlaylist>();
   const [currentPlaylists, setCurrentPlaylists] = useState<CurrentUserPlaylists>();
 
-  const [selectorExpand, setSelectorExpand] = useState<Boolean>(true);
+  const [selectorExpand, setSelectorExpand] = useState<boolean>(true);
 
 
   const {

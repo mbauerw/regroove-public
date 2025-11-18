@@ -136,7 +136,7 @@ function FeedbackModal() {
               Send Feedback
             </h2>
             <p style={{ margin: '0 0 24px 0', color: '#6b7280', fontSize: '14px' }}>
-              We'd love to hear from you! Share your thoughts or suggestions.
+              {`We'd love to hear from you! Share your thoughts or suggestions.`}
             </p>
 
             <form onSubmit={handleSubmit}>

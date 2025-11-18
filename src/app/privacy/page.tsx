@@ -30,7 +30,7 @@ export default function PrivacyPolicyPage() {
             <section>
               <h2 className="text-2xl font-semibold text-white mb-4">1. Introduction</h2>
               <p className="text-gray-300">
-                ReGroove ("we," "our," or "us") is committed to protecting your privacy. This Privacy 
+                ReGroove (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) is committed to protecting your privacy. This Privacy 
                 Policy explains how we collect, use, disclose, and safeguard your information when you 
                 use our Service.
               </p>
@@ -82,7 +82,7 @@ export default function PrivacyPolicyPage() {
 
               <h3 className="text-xl font-semibold text-gray-200 mb-3">2.3 Third-Party Data</h3>
               <ul className="list-disc list-inside text-gray-300 space-y-2 ml-4">
-                <li>Data received from Spotify API in accordance with Spotify's Privacy Policy</li>
+                <li>Data received from Spotify API in accordance with Spotify&apos;s Privacy Policy</li>
                 <li>Authentication tokens for Spotify integration</li>
               </ul>
             </section>
@@ -183,7 +183,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section>
-              <h2 className="text-2xl font-semibold text-white mb-4">8. Children's Privacy</h2>
+              <h2 className="text-2xl font-semibold text-white mb-4">8. Children&apos;s Privacy</h2>
               <p className="text-gray-300">
                 ReGroove is not intended for users under 13 years of age. We do not knowingly collect 
                 personal information from children under 13. If you believe we have collected information 
@@ -258,7 +258,7 @@ export default function PrivacyPolicyPage() {
               </p>
               <ul className="list-disc list-inside text-gray-300 space-y-2 ml-4 mb-4">
                 <li>Posting the updated policy on this page</li>
-                <li>Updating the "Last Updated" date</li>
+                <li>Updating the &quot;Last Updated&quot; date</li>
                 <li>Sending an email notification (if applicable)</li>
               </ul>
               <p className="text-gray-300">

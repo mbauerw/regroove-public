@@ -11,31 +11,48 @@ interface SpotifyPlayerProps {
   height?: string | number;
   theme?: 'dark' | 'light';
   className?: string;
-  mirrored?: boolean; // New prop
+  mirrored?: boolean;
+}
+
+// Define types for Spotify IFrame API
+interface SpotifyEmbedController {
+  loadUri: (uri: string) => void;
+  play: () => void;
+  pause: () => void;
+  resume: () => void;
+  destroy: () => void;
+  addListener: (event: string, callback: () => void) => void;
+}
+
+interface SpotifyIFrameAPI {
+  createController: (
+    element: HTMLElement,
+    options: { uri: string; width: string | number; height: string | number },
+    callback: (controller: SpotifyEmbedController) => void
+  ) => void;
 }
 
 declare global {
   interface Window {
-    onSpotifyIframeApiReady?: (IFrameAPI: any) => void;
-    SpotifyIFrameAPI?: any;
+    onSpotifyIframeApiReady?: (IFrameAPI: SpotifyIFrameAPI) => void;
+    SpotifyIFrameAPI?: SpotifyIFrameAPI;
   }
 }
 
 const SpotifyPlayer: React.FC<SpotifyPlayerProps> = ({ 
   trackId,
   shouldPause,
-  handleChangeTrack,
+  handleChangeTrack: _handleChangeTrack,
   width = '50%', 
   height = '160',
-  theme = 'dark',
+  theme: _theme = 'dark',
   className = '',
-  mirrored = true // Default to false
+  mirrored: _mirrored = true
 }) => {
   const embedRef = useRef<HTMLDivElement>(null);
-  const controllerRef = useRef<any>(null);
+  const controllerRef = useRef<SpotifyEmbedController | null>(null);
   const [isReady, setIsReady] = useState(false);
   const [prevTrackId, setPrevTrackId] = useState<string>('');
-  const [isPaused, setIsPaused] = useState<Boolean>(false);
 
   useEffect(() => {
     let script = document.querySelector('script[src="https://open.spotify.com/embed/iframe-api/v1"]') as HTMLScriptElement;
@@ -48,7 +65,7 @@ const SpotifyPlayer: React.FC<SpotifyPlayerProps> = ({
     }
 
     if (!window.onSpotifyIframeApiReady) {
-      window.onSpotifyIframeApiReady = (IFrameAPI: any) => {
+      window.onSpotifyIframeApiReady = (IFrameAPI: SpotifyIFrameAPI) => {
         window.SpotifyIFrameAPI = IFrameAPI;
         setIsReady(true);
       };
@@ -74,11 +91,11 @@ const SpotifyPlayer: React.FC<SpotifyPlayerProps> = ({
         height: height,
       };
 
-      const callback = (EmbedController: any) => {
+      const callback = (EmbedController: SpotifyEmbedController) => {
         controllerRef.current = EmbedController;
 
         EmbedController.addListener('ready', () => {
-          console.log('Embed ready');
+          // Player is ready
         });
       };
 
@@ -87,30 +104,25 @@ const SpotifyPlayer: React.FC<SpotifyPlayerProps> = ({
   }, [isReady, trackId, width, height]);
 
   useEffect(() => {
-    if (trackId == prevTrackId && shouldPause){
+    if (trackId === prevTrackId && shouldPause) {
       setTimeout(() => {
         controllerRef.current?.pause();
       }, 200);
-      setIsPaused(true);
       return;
     }
-    if (trackId == prevTrackId && !shouldPause){
-      
+    if (trackId === prevTrackId && !shouldPause) {
       controllerRef.current?.resume();
-      
-      setIsPaused(false);
       return;
     }
     if (controllerRef.current && trackId) {
       const cleanTrackId = trackId.split('?')[0].trim();
       controllerRef.current.loadUri(`spotify:track:${cleanTrackId}`);
       setPrevTrackId(trackId);
-      setIsPaused(false);
       setTimeout(() => {
         controllerRef.current?.play();
       }, 300);
     }
-  }, [trackId, shouldPause]);
+  }, [trackId, shouldPause, prevTrackId]);
 
   return (
     <div

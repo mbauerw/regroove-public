@@ -4,15 +4,18 @@ import MultipleTracksTable from './MultipleTracksTable';
 import MultipleTracksTableNoHeader from './MultipleTracksTableNoHeader';
 import PlaylistTopArtistsTable from './PlaylistTopArtistsTable';
 import { useGetRecommendations } from '@/hooks/useGetRecommendations';
-import { getPlaylistArtists, getPlaylistTopArtists, getPlaylistTracks, rankPlaylistTracks } from '@/lib/parsers/parseSpotifyPlaylist';
+import { getPlaylistArtists, getPlaylistTopArtists, getPlaylistTracks } from '@/lib/parsers/parseSpotifyPlaylist';
 
+interface PreloadedPlaylistData {
+  tracks?: MultipleTracks;
+}
 
 interface PlaylistHeroProps {
   playlist: SpotifyPlaylist;
   handleChangeTrack: (trackId: string) => void;
   playlistImage?: string;
   playlistTrackNumber?: number;
-  preloadedData?: any;
+  preloadedData?: PreloadedPlaylistData;
   handleFetchArtistTopTracks?: (artistId: string, market?: string) => Promise<MultipleTracks | null>;
   preventPreload?: boolean;
   children?: React.ReactNode;

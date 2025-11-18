@@ -30,7 +30,7 @@ export default function TermsOfUsePage() {
             <section>
               <h2 className="text-2xl font-semibold text-white mb-4">1. Acceptance of Terms</h2>
               <p className="text-gray-300">
-                By accessing or using ReGroove ("the Service"), you agree to be bound by these Terms of Use. 
+                By accessing or using ReGroove (&quot;the Service&quot;), you agree to be bound by these Terms of Use. 
                 If you do not agree to these terms, please do not use the Service.
               </p>
             </section>
@@ -53,7 +53,7 @@ export default function TermsOfUsePage() {
                 integration features, you agree to:
               </p>
               <ul className="list-disc list-inside text-gray-300 space-y-2 ml-4">
-                <li>Spotify's Terms of Service and Privacy Policy</li>
+                <li>Spotify&apos;s Terms of Service and Privacy Policy</li>
                 <li>Grant ReGroove limited access to your Spotify account data as requested</li>
                 <li>Understand that ReGroove is not endorsed, certified, or approved by Spotify</li>
               </ul>
@@ -105,7 +105,7 @@ export default function TermsOfUsePage() {
                 <li>Attempt to gain unauthorized access to our systems</li>
                 <li>Interfere with or disrupt the Service</li>
                 <li>Use automated systems to access the Service without permission</li>
-                <li>Violate Spotify's terms of service</li>
+                <li>Violate Spotify&apos;s terms of service</li>
                 <li>Sell, transfer, or sublicense your access to the Service</li>
               </ul>
             </section>
@@ -131,7 +131,7 @@ export default function TermsOfUsePage() {
               
               <h3 className="text-xl font-semibold text-gray-200 mb-3">8.1 Service Availability</h3>
               <ul className="list-disc list-inside text-gray-300 space-y-2 ml-4 mb-4">
-                <li>The Service is provided "as is" without warranties of any kind</li>
+                <li>The Service is provided &quot;as is&quot; without warranties of any kind</li>
                 <li>We do not guarantee uninterrupted or error-free service</li>
                 <li>We may modify or discontinue features at any time</li>
               </ul>
@@ -140,7 +140,7 @@ export default function TermsOfUsePage() {
               <ul className="list-disc list-inside text-gray-300 space-y-2 ml-4">
                 <li>We are not responsible for Spotify service interruptions</li>
                 <li>Spotify API changes may affect Service functionality</li>
-                <li>Your Spotify account is subject to Spotify's terms</li>
+                <li>Your Spotify account is subject to Spotify&apos;s terms</li>
               </ul>
             </section>
 
@@ -176,7 +176,7 @@ export default function TermsOfUsePage() {
               </p>
               <ul className="list-disc list-inside text-gray-300 space-y-2 ml-4 mb-4">
                 <li>Posting the updated terms on the Service</li>
-                <li>Updating the "Last Updated" date</li>
+                <li>Updating the &quot;Last Updated&quot; date</li>
               </ul>
               <p className="text-gray-300">
                 Continued use of the Service after changes constitutes acceptance of the new terms.
@@ -197,7 +197,7 @@ export default function TermsOfUsePage() {
                 If you have questions about these Terms, please contact us at:
               </p>
               <ul className="list-none text-gray-300 space-y-2 ml-4">
-                <li>Email: <a href="max.bauer.wd@gmail.com" className="text-blue-400 hover:text-blue-300">max.bauer.wd@gmail.com</a></li>
+                <li>Email: <a href="mailto:max.bauer.wd@gmail.com" className="text-blue-400 hover:text-blue-300">max.bauer.wd@gmail.com</a></li>
                 <li>Website: <Link href="/contact" className="text-blue-400 hover:text-blue-300">Contact Page</Link></li>
               </ul>
             </section>

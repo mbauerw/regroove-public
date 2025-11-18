@@ -55,12 +55,12 @@ export const spotifyTracks = {
     accessToken: string, 
     trackIds: string[],
     market?: string
-  ): Promise<Boolean[]> {
+  ): Promise<boolean[]> {
     const params = new URLSearchParams();
     params.append('ids', trackIds.join(','));
     if (market) params.append('market', market);
     
-    return makeAuthenticatedRequest<Boolean[]>(
+    return makeAuthenticatedRequest<boolean[]>(
       `/tracks/contains?${params}`, 
       accessToken
     );

@@ -1,12 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
+import { Session } from 'next-auth';
 import { authOptions } from '@/lib/auth';
 import { SpotifyScope, hasRequiredScopes, getMissingScopes } from './scopes';
 
 export async function requireScopes(
   request: NextRequest,
   requiredScopes: SpotifyScope[]
-): Promise<{ authorized: boolean; session: any; response?: NextResponse }> {
+): Promise<{ authorized: boolean; session: Session | null; response?: NextResponse }> {
   const session = await getServerSession(authOptions);
 
   if (!session?.user?.id) {

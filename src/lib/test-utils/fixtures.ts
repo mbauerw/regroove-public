@@ -1,14 +1,35 @@
-import { SpotifyTrack, MultipleTracks, AlbumTrack, AlbumTracks, SpotifyAlbum, SpotifyArtist, SpotifyExternalUrls, SpotifyImage, Followers } from '@/types';
+import { SpotifyTrack, AlbumTrack, AlbumTracks, SpotifyAlbum, SpotifyArtist, SpotifyExternalUrls, SpotifyImage, Followers } from '@/types';
+
+// Define ExternalIds type if not already in @/types
+interface SpotifyExternalIds {
+  isrc?: string;
+  ean?: string;
+  upc?: string;
+}
 
 export const createMockSpotifyTrack = (overrides?: Partial<SpotifyTrack>): SpotifyTrack => ({
-  album: {} as any,
+  album: {
+    album_type: 'album',
+    total_tracks: 10,
+    available_markets: ['US'],
+    external_urls: { spotify: 'https://open.spotify.com/album/test' },
+    href: 'https://api.spotify.com/v1/albums/test',
+    id: 'album-test-id',
+    images: [{ url: 'https://i.scdn.co/image/test', height: 640, width: 640 }],
+    name: 'Test Album',
+    release_date: '2024-01-01',
+    release_date_precision: 'day',
+    type: 'album',
+    uri: 'spotify:album:test',
+    artists: [],
+  } as SpotifyAlbum,
   artists: [],
   available_markets: [],
   disc_number: 1,
   duration_ms: 180000,
   explicit: false,
-  external_ids: {} as any,
-  external_urls: {} as any,
+  external_ids: { isrc: 'USTEST1234567' } as SpotifyExternalIds,
+  external_urls: { spotify: 'https://open.spotify.com/track/test' } as SpotifyExternalUrls,
   href: 'https://api.spotify.com/v1/tracks/test',
   id: 'test-id',
   is_playable: true,

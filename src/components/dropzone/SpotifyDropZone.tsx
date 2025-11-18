@@ -64,7 +64,6 @@ const SpotifyDropZone: React.FC<SpotifyDropZoneProps> = ({ handleChangeTrack, se
     if (url && url.includes('spotify.com')) {
       const spotifyId = url.split('/').pop()?.split('?')[0];
       if (!spotifyId) {
-        console.log("couldn't get id");
         return;
       }
       const displayPlaylist = await fetchPlaylist(spotifyId);

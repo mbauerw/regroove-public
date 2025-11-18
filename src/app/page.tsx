@@ -27,7 +27,6 @@ import RecentPlaylists from '@/components/front-page/RecentPlaylists';
 import Footer from '@/components/Footer';
 import Image from 'next/image';
 import { PayPalScriptProvider } from "@paypal/react-paypal-js";
-import DonateButton from '@/components/DonationButton';
 import RandomnessDropdown from '@/components/dropzone/RandomnessDropdown';
 import FeedbackModal from '@/components/FeedbackModal';
 import ReGroovePopup from '@/components/ReGroovePopup';
@@ -132,7 +131,7 @@ export default function HomePage() {
   }
 
   const handleClearRecommends = () => {
-  
+
     setDisplayPlaylist(null);
     setRecommendations(null);
     clearRecommendationsData();
@@ -166,10 +165,10 @@ export default function HomePage() {
         if (displayPlaylist.images[0].url) {
           setRecommendationsImage(displayPlaylist.images[0].url);
         }
-        
+
         const recommends: MultipleTracks | undefined = await getRecommendations(
-          displayPlaylist, 
-          undefined, 
+          displayPlaylist,
+          undefined,
           randomness,
           (batch: MultipleTracks) => {
             setRecommendations(prev => ({
@@ -177,16 +176,16 @@ export default function HomePage() {
             }));
           }
         );
-        
+
 
       } catch (err) {
-      
+
         return null;
       }
     }
 
     getRecommends();
-}, [displayPlaylist, randomness]);
+  }, [displayPlaylist, randomness]);
 
   useEffect(() => {
     const scrollToSection = () => {
@@ -351,12 +350,12 @@ export default function HomePage() {
             }
             {/* playlist preview */}
             {selectedPlaylist &&
-              <div className='p-2 xl:p-10 w-full max-w-screen  flex flex-col justify-between gap-10 items-center'>
+              <div className='p-2 xl:p-20 w-full max-w-screen  flex flex-col justify-between gap-10 items-center'>
                 <h2 className='text-6xl text-white font-regroove underline'>Playlist Preview</h2>
-                <div className='rounded-md max-w-screen w-full outline outline-cyan-600 overflow-x-auto'>
+                <div className='rounded-md max-w-screen w-full outline outline-1 outline-cyan-800 overflow-x-auto'>
 
-                <PlaylistHero playlist={selectedPlaylist} handleChangeTrack={handleChangeTrack} preventPreload={true} >
-                  <ReGroovePopup playlist={selectedPlaylist} setDisplayPlaylist={setDisplayPlaylist} handleClearRecommends={handleClearSelected} />
+                  <PlaylistHero playlist={selectedPlaylist} handleChangeTrack={handleChangeTrack} preventPreload={true} >
+                    <ReGroovePopup playlist={selectedPlaylist} setDisplayPlaylist={setDisplayPlaylist} handleClearRecommends={handleClearSelected} />
 
                   </PlaylistHero>
                 </div>
@@ -396,7 +395,7 @@ export default function HomePage() {
                 </div>
 
                 <p className="text-gray-300">
-                  The next wave of features will include improved options for how your playlists are built. Top priorities will be controls for playlist length, "randomness" (i.e. how wide of a range of songs ReGroove sources from), and in app track/artist removal.
+                  {"The next wave of features will include improved options for how your playlists are built. Top priorities will be controls for playlist length, \"randomness\" (i.e. how wide of a range of songs ReGroove sources from), and in app track/artist removal."}
                 </p>
               </div>
               <div className="relative bg-gray-900/60 backdrop-blur-md rounded-lg p-6 border border-gray-800">
@@ -414,7 +413,7 @@ export default function HomePage() {
                   </div>
                 </div>
                 <p className="text-gray-300 z-50">
-                  It's impossible to keep track of all the latest and greatest artists. By offloading some of that time spent searching to modern LLMs, ReGroove hopes to connect you with artists you'll love.
+                  {"It's impossible to keep track of all the latest and greatest artists. By offloading some of that time spent searching to modern LLMs, ReGroove hopes to connect you with artists you'll love."}
                 </p>
               </div>
               <div className="relative bg-gray-900/60 backdrop-blur-md rounded-lg p-6 border border-gray-800">
@@ -443,7 +442,7 @@ export default function HomePage() {
 
           {/* Call to Action */}
           <div className="pb-20 pt-10 bg-gray-900/60 text-center w-full flex lg:flex-row flex-col gap-20 justify-between lg:px-[250px]">
-        
+
             <div className=''>
               <h2 className="text-3xl text-white mb-4 font-regroove underline">Support the Project</h2>
               <p className="text-md text-gray-300 mb-4 font-regroove">
@@ -461,10 +460,10 @@ export default function HomePage() {
             <div className='flex flex-col gap-4 '>
               <h2 className="text-3xl text-white mb-6 font-regroove underline">Leave Feedback</h2>
               <div className='max-w-1/2'>
-              <FeedbackModal></FeedbackModal>
+                <FeedbackModal></FeedbackModal>
 
               </div>
-              
+
 
             </div>
 

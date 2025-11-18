@@ -4,6 +4,7 @@ import { signIn, useSession } from 'next-auth/react'
 import Image from 'next/image'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
+import Link from 'next/link'
 
 const testimonials = [
   {
@@ -125,7 +126,7 @@ export default function LoginPage() {
       } else {
         setError(data.error || 'Registration failed')
       }
-    } catch (error) {
+    } catch {
       setError('Registration failed. Please try again.')
     }
     setLoading(false)
@@ -157,9 +158,9 @@ export default function LoginPage() {
               <nav className="relative flex items-center justify-between sm:h-10">
                 <div className="flex items-center flex-grow flex-shrink-0 lg:flex-grow-0">
                   <div className="flex items-center justify-between w-full md:w-auto">
-                    <a href="/" className="text-2xl font-bold text-white">
+                    <Link href="/" className="text-2xl font-bold text-white">
                       ReGroove
-                    </a>
+                    </Link>
                   </div>
                 </div>
               </nav>
@@ -292,7 +293,7 @@ export default function LoginPage() {
                         </div>
                       )}
 
-                      
+
 
                       <div className="flex flex-col gap-2">
                         <label htmlFor="email" className="text-sm text-white">
@@ -369,8 +370,8 @@ export default function LoginPage() {
 
                   <div className="self-center my-8 text-sm">
                     <span className="text-gray-400">
-                      {isRegistering ? 'Already have an account?' : "Don't have an account?"}
-                    </span>{' '}
+                      {isRegistering ? 'Already have an account?' : 'Don\'t have an account?'}
+                    </span>
                     <button
                       onClick={() => {
                         setIsRegistering(!isRegistering)
@@ -382,7 +383,7 @@ export default function LoginPage() {
                     </button>
                   </div>
 
-            
+
                 </div>
 
                 <div className="sm:text-center">
@@ -396,7 +397,7 @@ export default function LoginPage() {
               <aside className="flex-col items-center justify-center flex-1 flex-shrink hidden basis-1/4 xl:flex bg-gray-950">
                 <div className="relative flex flex-col gap-6 max-w-lg">
                   <div className="absolute select-none -top-12 -left-11">
-                    <span className="text-[160px] leading-none text-gray-800">"</span>
+                    <span className="text-[160px] leading-none text-gray-800">{'"'}</span>
                   </div>
                   <blockquote className="z-10 text-3xl text-white">
                     {currentTestimonial.quote}

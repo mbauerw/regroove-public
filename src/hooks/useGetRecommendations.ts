@@ -93,8 +93,8 @@ export const useGetRecommendations = () => {
  
     const minSet = 2;
 
-    let topTracks: MultipleTracks = {tracks: [] };
-    let botArtists: MultipleTopArtists = {artists: [] };
+    const topTracks: MultipleTracks = {tracks: [] };
+    const botArtists: MultipleTopArtists = {artists: [] };
 
     for (const track of tracks.tracks){
       const artistId = track.artists[0].id;
@@ -133,7 +133,6 @@ export const useGetRecommendations = () => {
     let weights = [3, 3, 3, 3, 2, 2, 2, 2, 1, 1];
 
     if (randomness === '1'){ 
-      console.log("RANDOMNESS 1");
       weights = [20, 20, 20, 20, 4, 4, 4, 4, 0, 0];  
     } 
     if (randomness === '3') {
@@ -172,8 +171,8 @@ export const useGetRecommendations = () => {
           }
         }
 
-        let availableTracks = [...sortedTracks.tracks];
-        let availableWeights = [...weights];
+        const availableTracks = [...sortedTracks.tracks];
+        const availableWeights = [...weights];
 
         if (numberOfTracksToSelect > availableTracks.length){
           numberOfTracksToSelect = availableTracks.length;
@@ -224,8 +223,8 @@ export const useGetRecommendations = () => {
     return combinedTracks;
   }, [fetchAlbumTracks, fetchSeveralTracks]);
 
-  const weightedRandom = (items: any, weights: number[]) => {
-    let totalWeight = weights.reduce((sum, weight) => sum + weight, 0);
+  const weightedRandom = (items: SpotifyTrack[], weights: number[]) => {
+    const totalWeight = weights.reduce((sum, weight) => sum + weight, 0);
 
     let random = Math.random() * totalWeight;
 
@@ -237,7 +236,7 @@ export const useGetRecommendations = () => {
     }
   }
 
-  const shuffleArray = (array: any) => {
+  const shuffleArray = (array: SpotifyTrack[]) => {
     const shuffled = [...array]; // Create a copy to avoid mutating original
     for (let i = shuffled.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));

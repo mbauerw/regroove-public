@@ -19,8 +19,7 @@ export interface SpotifyRestrictions {
 }
 
 export interface SpotifyLinkedFrom {
-  // This can be expanded based on actual usage
-  // The API response shows an empty object
+  url: string;
 }
 
 export interface Followers {

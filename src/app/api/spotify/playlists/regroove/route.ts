@@ -9,9 +9,6 @@ export async function GET(
   request: Request,
 ) {
 
-  let userSpotifyId: string;
-  let accessToken: string;
-  let userId: string; 
 
   const { searchParams } = new URL(request.url);
   const limit = searchParams.get('limit');
@@ -33,9 +30,9 @@ export async function GET(
   const { accessToken: token, expiresAt } = await refreshSpotifyToken(user.id);
 
 
-  accessToken = token;
-  userSpotifyId = user.spotifyId;
-  userId = user.id;
+  const accessToken = token;
+  const userSpotifyId = user.spotifyId;
+  const userId = user.id;
 
   try {
     const playlists = await spotifyPlaylists.getUserPlaylists(

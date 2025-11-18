@@ -14,11 +14,16 @@ interface RecentPlaylistsProps {
   handleChangeTrack: (trackId: string) => void;
 }
 
+interface EnrichedPlaylistData {
+  playlist: SpotifyPlaylist;
+  tracks: MultipleTracks;
+}
+
 const RecentPlaylists: React.FC<RecentPlaylistsProps> = ({ handleChangeTrack }) => {
   const [currentPage, setCurrentPage] = useState(0);
   const [direction, setDirection] = useState(0);
   const [displayPlaylists, setDisplayPlaylists] = useState<SpotifyPlaylist[]>([]);
-  const [enrichedPlaylists, setEnrichedPlaylists] = useState<Map<string, any>>(new Map());
+  const [enrichedPlaylists, setEnrichedPlaylists] = useState<Map<string, EnrichedPlaylistData>>(new Map());
   const [loading, setLoading] = useState(true);
 
   const paginate = (newDirection: number) => {
@@ -54,17 +59,15 @@ const RecentPlaylists: React.FC<RecentPlaylistsProps> = ({ handleChangeTrack }) 
 
   useEffect(() => {
     const preloadPlaylistData = async (playlists: SpotifyPlaylist[]) => {
-      const enrichedMap = new Map();
+      const enrichedMap = new Map<string, EnrichedPlaylistData>();
 
-      // Load all playlists in parallel
       const promises = playlists.map(async (playlist) => {
         try {
-          // Use getPlaylistTracks instead of fetching directly
           const tracks = await getPlaylistTracks(playlist, { market: 'US' });
 
           enrichedMap.set(playlist.id, {
             playlist,
-            tracks, // This is now properly formatted as MultipleTracks
+            tracks,
           });
         } catch (error) {
           console.error(`Failed to preload playlist ${playlist.id}:`, error);

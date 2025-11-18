@@ -1,7 +1,7 @@
 import { getPlaylistTracks, getPlaylistArtists, rankPlaylistTracks } from '../parsers/parseSpotifyPlaylist'
 import { spotifyPlaylists } from '@/services/spotify-api';
 import { rankSongPopularity } from '../parsers/parseAlbumTracks';
-import { MultipleTracks, SpotifyPlaylist } from '@/types';
+import { MultipleTracks, SpotifyPlaylist, SpotifyTrack, SpotifyArtist } from '@/types';
 import { createMockSpotifyArtist } from '@/lib/test-utils/fixtures';
 
 // Mock the dependencies
@@ -10,10 +10,18 @@ jest.mock('@/services/spotify', () => ({
     getPlaylistItems: jest.fn()
   }
 }));
-
 jest.mock('../analysis/parsers/parseAlbumTracks', () => ({
   rankSongPopularity: jest.fn()
 }));
+
+// Define types for mock data
+interface MockPlaylistItem {
+  track: Partial<SpotifyTrack> | null | undefined;
+}
+
+interface MockPlaylistItemsResponse {
+  items: MockPlaylistItem[];
+}
 
 // Type the mocks
 const mockGetPlaylistItems = spotifyPlaylists.getPlaylistItems as jest.MockedFunction<typeof spotifyPlaylists.getPlaylistItems>;
@@ -39,20 +47,20 @@ describe('parseSpotifyPlaylist', () => {
     it('should extract tracks from playlist items', async () => {
       // Arrange
       const mockArtists = createMockArtists(2);
-      const mockPlaylistItems = {
+      const mockPlaylistItems: MockPlaylistItemsResponse = {
         items: [
           { track: { id: '1', name: 'Song 1', artists: [mockArtists[0]] } },
           { track: { id: '2', name: 'Song 2', artists: [mockArtists[1]] } },
         ]
       };
       
-      mockGetPlaylistItems.mockResolvedValue(mockPlaylistItems as any);
+      mockGetPlaylistItems.mockResolvedValue(mockPlaylistItems as unknown as Awaited<ReturnType<typeof spotifyPlaylists.getPlaylistItems>>);
       
       const playlist = { id: 'playlist-123' } as SpotifyPlaylist;
       const token = 'fake-token';
 
       // Act
-      const result = await getPlaylistTracks(playlist, token);
+      const result = await getPlaylistTracks(playlist);
 
       // Assert
       expect(result.tracks).toHaveLength(2);
@@ -64,7 +72,7 @@ describe('parseSpotifyPlaylist', () => {
 
     it('should filter out null tracks', async () => {
       const mockArtist = createMockSpotifyArtist();
-      const mockPlaylistItems = {
+      const mockPlaylistItems: MockPlaylistItemsResponse = {
         items: [
           { track: { id: '1', name: 'Song 1', artists: [mockArtist] } },
           { track: null },
@@ -73,9 +81,9 @@ describe('parseSpotifyPlaylist', () => {
         ]
       };
       
-      mockGetPlaylistItems.mockResolvedValue(mockPlaylistItems as any);
+      mockGetPlaylistItems.mockResolvedValue(mockPlaylistItems as unknown as Awaited<ReturnType<typeof spotifyPlaylists.getPlaylistItems>>);
 
-      const result = await getPlaylistTracks('playlist-123', 'token');
+      const result = await getPlaylistTracks('playlist-123');
 
       expect(result.tracks).toHaveLength(2);
       expect(result.tracks[0].id).toBe('1');
@@ -83,18 +91,20 @@ describe('parseSpotifyPlaylist', () => {
     });
 
     it('should handle string playlist ID', async () => {
-      mockGetPlaylistItems.mockResolvedValue({ items: [] } as any);
+      const emptyResponse: MockPlaylistItemsResponse = { items: [] };
+      mockGetPlaylistItems.mockResolvedValue(emptyResponse as unknown as Awaited<ReturnType<typeof spotifyPlaylists.getPlaylistItems>>);
       
-      await getPlaylistTracks('playlist-456', 'token');
+      await getPlaylistTracks('playlist-456');
       
       expect(mockGetPlaylistItems).toHaveBeenCalledWith('token', 'playlist-456', undefined);
     });
 
     it('should pass options to getPlaylistItems', async () => {
-      mockGetPlaylistItems.mockResolvedValue({ items: [] } as any);
+      const emptyResponse: MockPlaylistItemsResponse = { items: [] };
+      mockGetPlaylistItems.mockResolvedValue(emptyResponse as unknown as Awaited<ReturnType<typeof spotifyPlaylists.getPlaylistItems>>);
       const options = { limit: 10, offset: 5 };
       
-      await getPlaylistTracks('playlist-123', 'token', options);
+      await getPlaylistTracks('playlist-123',  options);
       
       expect(mockGetPlaylistItems).toHaveBeenCalledWith('token', 'playlist-123', options);
     });
@@ -136,13 +146,13 @@ describe('parseSpotifyPlaylist', () => {
 
     it('should filter out null tracks', () => {
       const mockArtist = createMockSpotifyArtist({ name: 'Solo Artist' });
-      const multipleTracks: MultipleTracks = {
+      const multipleTracks = {
         tracks: [
           { id: '1', artists: [mockArtist] },
           null,
           { id: '2', artists: [mockArtist] },
         ]
-      } as any;
+      } as unknown as MultipleTracks;
 
       const result = getPlaylistArtists(multipleTracks);
 
@@ -177,20 +187,20 @@ describe('parseSpotifyPlaylist', () => {
         ]
       } as MultipleTracks;
 
-      mockGetPlaylistItems.mockResolvedValue({
+      const mockPlaylistItems: MockPlaylistItemsResponse = {
         items: [
           { track: mockTracks.tracks[0] },
           { track: mockTracks.tracks[1] },
         ]
-      } as any);
-
+      };
+      mockGetPlaylistItems.mockResolvedValue(mockPlaylistItems as unknown as Awaited<ReturnType<typeof spotifyPlaylists.getPlaylistItems>>);
       mockRankSongPopularity.mockReturnValue(mockRankedTracks);
 
       const playlist = { id: 'playlist-123' } as SpotifyPlaylist;
       const token = 'token';
 
       // Act
-      const result = await rankPlaylistTracks(playlist, token);
+      const result = await rankPlaylistTracks(playlist);
 
       // Assert
       expect(mockGetPlaylistItems).toHaveBeenCalledWith(token, 'playlist-123', undefined);
@@ -200,11 +210,13 @@ describe('parseSpotifyPlaylist', () => {
     });
 
     it('should pass options through to getPlaylistTracks', async () => {
-      mockGetPlaylistItems.mockResolvedValue({ items: [] } as any);
+      const emptyResponse: MockPlaylistItemsResponse = { items: [] };
+      mockGetPlaylistItems.mockResolvedValue(emptyResponse as unknown as Awaited<ReturnType<typeof spotifyPlaylists.getPlaylistItems>>);
       mockRankSongPopularity.mockReturnValue({ tracks: [] });
 
       const options = { limit: 50, offset: 10 };
-      await rankPlaylistTracks({ id: 'playlist-123' } as SpotifyPlaylist, 'token', options);
+
+      await rankPlaylistTracks({ id: 'playlist-123' } as SpotifyPlaylist, options);
 
       expect(mockGetPlaylistItems).toHaveBeenCalledWith('token', 'playlist-123', options);
     });
