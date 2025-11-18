@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useState, useRef } from 'react';
 import { useGetRecommendations } from '@/hooks/useGetRecommendations';
 import { useCreatePlaylist } from '@/hooks/useCreatePlaylist';
+import { Suspense } from 'react';
 
 import SpotifyDropZone from '@/components/dropzone/SpotifyDropZone';
 import SpotifyPlayer from '@/components/SpotifyPlayer';
@@ -32,7 +33,7 @@ import FeedbackModal from '@/components/FeedbackModal';
 import ReGroovePopup from '@/components/ReGroovePopup';
 
 
-export default function HomePage() {
+function HomeContent() {
   const { data: session, status } = useSession();
   const router = useRouter();
   const [showContent, setShowContent] = useState(false);
@@ -478,3 +479,11 @@ export default function HomePage() {
     </div >
   );
 }; 
+
+export default function HomePage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <HomeContent />
+    </Suspense>
+  );
+}
