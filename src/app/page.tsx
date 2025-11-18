@@ -143,6 +143,11 @@ function HomeContent() {
     setSelectedPlaylist(null);
   }
 
+  const handleClearAll = () => {
+    handleClearRecommends();
+    handleClearSelected();
+  }
+
   // click reset
   useEffect(() => {
     if (expandClickCount > 0) {
@@ -292,7 +297,7 @@ function HomeContent() {
                 {/* <div className='absolute top-0 left-0 h-10 w-20 bg-none z-50'>
                   <RandomnessDropdown randomness={randomness} setRandomness={setRandomness} />
                 </div> */}
-                <SpotifyDropZone handleChangeTrack={handleChangeTrack} setDisplayPlaylist={setDisplayPlaylist} isSpinning={isSpinning} setIsSpinning={setIsSpinning} randomness={randomness} setRandomness={setRandomness} ></SpotifyDropZone>
+                <SpotifyDropZone handleChangeTrack={handleChangeTrack} handleClearRecommends={handleClearRecommends} setDisplayPlaylist={setDisplayPlaylist} isSpinning={isSpinning} setIsSpinning={setIsSpinning} randomness={randomness} setRandomness={setRandomness} ></SpotifyDropZone>
 
 
               </div>
