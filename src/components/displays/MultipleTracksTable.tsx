@@ -146,7 +146,7 @@ const MultipleTracksTable: React.FC<MultipleTracksTableProps> = ({children, trac
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div className='flex flex-row justify-start space-x-5 items-center' > 
-                      <Image src={track!.album.images[0].url} alt={track!.album.name} width={50} height={50}/>
+                      <Image src={track ? track!.album.images[0].url : ''} alt={track ? track!.album.name : ' '} width={50} height={50}/>
                       <div className="font-medium text-gray-100 truncate">{track!.name}</div>
                     </div>
                   </td>

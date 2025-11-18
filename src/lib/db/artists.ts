@@ -29,6 +29,8 @@ export async function saveArtistsFromTracks(tracks: MultipleTracks) {
     const uniqueArtistIds = new Set<string>();
     
     for (const track of tracks.tracks) {
+      if (!track) continue;
+      if (track.artists.length < 1) continue;
       track.artists?.forEach(artist => {
         uniqueArtistIds.add(artist.id);
       });

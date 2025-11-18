@@ -97,6 +97,8 @@ export const useGetRecommendations = () => {
     const botArtists: MultipleTopArtists = {artists: [] };
 
     for (const track of tracks.tracks){
+      if (!track || !track.album) continue;
+
       const artistId = track.artists[0].id;
 
       if (!artists || !artists.counts) continue;
@@ -180,11 +182,15 @@ export const useGetRecommendations = () => {
 
         for (let i = 0; i < numberOfTracksToSelect && availableTracks.length > 0; i++) {
           const selectedTrack = weightedRandom(availableTracks, availableWeights) as SpotifyTrack;
+         if (selectedTrack){
           batchTracks.push(selectedTrack);
 
           const selectedIndex = availableTracks.indexOf(selectedTrack);
           availableTracks.splice(selectedIndex, 1);
           availableWeights.splice(selectedIndex, 1);
+
+         }
+          
         }
 
         // Send batch when we've processed BATCH_SIZE albums
@@ -223,9 +229,12 @@ export const useGetRecommendations = () => {
     return combinedTracks;
   }, [fetchAlbumTracks, fetchSeveralTracks]);
 
-  const weightedRandom = (items: SpotifyTrack[], weights: number[]) => {
+  const weightedRandom = (items: SpotifyTrack[], weights: number[]): SpotifyTrack | undefined => {
+    if (items.length === 0) return undefined;
+    
     const totalWeight = weights.reduce((sum, weight) => sum + weight, 0);
-
+    if (totalWeight === 0) return items[0]; // Fallback if all weights are 0
+    
     let random = Math.random() * totalWeight;
 
     for (let i = 0; i < items.length; i++) {
@@ -234,6 +243,8 @@ export const useGetRecommendations = () => {
       }
       random -= weights[i];
     }
+    
+    return items[items.length - 1];
   }
 
   const shuffleArray = (array: SpotifyTrack[]) => {
