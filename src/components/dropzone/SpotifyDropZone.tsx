@@ -12,14 +12,16 @@ import RandomnessDropdown from './RandomnessDropdown';
 
 interface SpotifyDropZoneProps {
   handleChangeTrack: (trackId: string) => void;
+  handleClearRecommends: () => void;
   setDisplayPlaylist: (displayPlaylist: SpotifyPlaylist) => void;
   isSpinning: boolean;
   setIsSpinning: (state: boolean) => void;
   randomness: string;
   setRandomness: (val: string) => void;
+  
 }
 
-const SpotifyDropZone: React.FC<SpotifyDropZoneProps> = ({ handleChangeTrack, setDisplayPlaylist, isSpinning, setIsSpinning, randomness, setRandomness }) => {
+const SpotifyDropZone: React.FC<SpotifyDropZoneProps> = ({ handleChangeTrack, handleClearRecommends, setDisplayPlaylist, isSpinning, setIsSpinning, randomness, setRandomness }) => {
   // tracks hooks
   const {
     savedTracks,
@@ -56,6 +58,7 @@ const SpotifyDropZone: React.FC<SpotifyDropZoneProps> = ({ handleChangeTrack, se
   const handleDrop = async (e: React.DragEvent<HTMLDivElement>) => {
     e.preventDefault();
 
+    handleClearRecommends;
     setIsSpinning(true);
     setIsDragHovered(false);
     const url = e.dataTransfer.getData('text/uri-list') ||
