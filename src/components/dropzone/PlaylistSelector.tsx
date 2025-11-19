@@ -7,16 +7,17 @@ import { getPlaylistArtists, getPlaylistTopArtists, getPlaylistTracks, rankPlayl
 import { useSession } from 'next-auth/react';
 import { IoMdArrowDropupCircle } from "react-icons/io";
 import { withSpotifyScopes } from '@/hooks/useSpotifyScopes';
+import DarkThemeModal from '../ChoiceModal';
 
 
 
 interface CurrentUserPlaylistSelectorProps {
   children?: React.ReactNode
   setSelectedPlaylist: (playlist: SpotifyPlaylist) => void;
-
+  inputPlaylists?: CurrentUserPlaylists;
 }
 
-const CurrentUserPlaylistSelector: React.FC<CurrentUserPlaylistSelectorProps> = ({children, setSelectedPlaylist}) => {
+const CurrentUserPlaylistSelector: React.FC<CurrentUserPlaylistSelectorProps> = ({ children, setSelectedPlaylist, inputPlaylists }) => {
 
   const { data: session, status } = useSession();
 
@@ -29,7 +30,12 @@ const CurrentUserPlaylistSelector: React.FC<CurrentUserPlaylistSelectorProps> = 
   const [currentPlaylists, setCurrentPlaylists] = useState<CurrentUserPlaylists>();
 
   const [selectorExpand, setSelectorExpand] = useState<boolean>(true);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [isDragging, setIsDragging] = useState<boolean>(false);
 
+  // Modal props
+  const [left, setLeft] = useState<boolean>(false);
+  const [right, setRight] = useState<boolean>(false);
 
   const {
     sourceAlbumTracks,
@@ -77,6 +83,37 @@ const CurrentUserPlaylistSelector: React.FC<CurrentUserPlaylistSelectorProps> = 
 
   }, [session, status])
 
+  useEffect(() => {
+    if (!right || left) return;
+
+    const getRegroovePlaylists = async (options?: { limit?: number; offset?: number }) => {
+      try {
+        setLoading(true);
+        const { limit = 12, offset = 0 } = options || {};
+
+        const res = await fetch(`/api/spotify/playlists/regroove?limit=${limit}&offset=${offset}`, {
+          method: 'GET',
+        });
+
+        if (!res.ok) {
+          throw new Error('Failed to fetch playlists');
+        }
+
+        const { playlists } = await res.json();
+        if (playlists) {
+          setCurrentPlaylists(playlists);
+        }
+
+
+      } catch (error) {
+        console.error('Could not get regroove playlists:', error);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    getRegroovePlaylists();
+  }, [left, right]);
 
   const handleGetPlaylistTracks = async (playlist: SpotifyPlaylist) => {
     if (getPlaylistTracks) {
@@ -125,6 +162,8 @@ const CurrentUserPlaylistSelector: React.FC<CurrentUserPlaylistSelectorProps> = 
   }
 
   const handleDragStart = (e: React.DragEvent<HTMLTableRowElement>, playlist: SpotifyPlaylist) => {
+    setIsDragging(true);
+    
     // Construct a Spotify URL that the drop zone can parse
     const spotifyUrl = `https://open.spotify.com/playlist/${playlist.id}`;
 
@@ -136,11 +175,15 @@ const CurrentUserPlaylistSelector: React.FC<CurrentUserPlaylistSelectorProps> = 
     e.dataTransfer.effectAllowed = 'copy';
   }
 
-  const handleDoubleClick =  (playlist: SpotifyPlaylist) => {
+  const handleDragEnd = () => {
+    setIsDragging(false);
+  }
+
+  const handleDoubleClick = (playlist: SpotifyPlaylist) => {
     console.log("double click row")
-    
-      setSelectedPlaylist(playlist)
-    
+
+    setSelectedPlaylist(playlist)
+
 
   }
   const bgTable = 'bg-gradient-to-b from-cyan-700 via-black to-black'
@@ -155,13 +198,12 @@ const CurrentUserPlaylistSelector: React.FC<CurrentUserPlaylistSelectorProps> = 
             Your Spotify Playlists
           </h3>
         </div>
-        
-        <div className='h-[80px] w-full flex justify-center items-center '>
-          {children}
 
+        <div className='h-[80px] w-full flex justify-center items-center '>
+          <DarkThemeModal setLeft={setLeft} setRight={setRight}></DarkThemeModal>
         </div>
-          
-        
+
+
       </div>
 
 
@@ -197,17 +239,27 @@ const CurrentUserPlaylistSelector: React.FC<CurrentUserPlaylistSelectorProps> = 
                 </th>
               </tr>
             </thead>
-          
+
             <tbody className={`divide-y divide-transparent`}>
               {currentPlaylists.items.map((playlist, index) => (
                 <tr
-                  key={playlist.id || index}
-                  className={`hover:bg-slate-900 cursor-grab active:cursor-grabbing`}
-                  draggable={true}
-                  onDragStart={(e) => handleDragStart(e, playlist)}
-                  onDoubleClick={() => handleDoubleClick(playlist)}
-                >
-                  <td className={`px-6 py-4 whitespace-nowrap`}>
+                key={playlist.id || index}
+                className={`hover:bg-slate-900 cursor-grab active:cursor-grabbing group relative`}
+                draggable={true}
+                onDragStart={(e) => handleDragStart(e, playlist)}
+                onDragEnd={handleDragEnd}
+                onDoubleClick={() => handleDoubleClick(playlist)}
+              >
+                <td className={`px-6 py-4 whitespace-nowrap relative`}>
+                  {/* Tooltip - hidden during drag */}
+                  {!isDragging && (
+                    <div
+                      className="absolute left-1/2 -translate-x-1/2 bottom-full bg-gray-950 text-white text-sm px-2 py-1 rounded whitespace-nowrap
+                          opacity-0 group-hover:opacity-100 transition-opacity duration-100 delay-0 group-hover:delay-[1000ms] pointer-events-none z-50"
+                    >
+                      Double Click to Preview.<br/> Drag and Drop to ReGroove
+                    </div>
+                  )}
                     <div className={`flex items-center`}>
                       {playlist.images?.[0] && (
                         <img
@@ -218,6 +270,7 @@ const CurrentUserPlaylistSelector: React.FC<CurrentUserPlaylistSelectorProps> = 
                       )}
                       <div>
                         <div className={`font-medium ${textColor}`}>{playlist.name}</div>
+
                       </div>
                     </div>
                   </td>
@@ -261,7 +314,4 @@ const CurrentUserPlaylistSelector: React.FC<CurrentUserPlaylistSelectorProps> = 
   );
 };
 
-export default withSpotifyScopes(  
-  CurrentUserPlaylistSelector,
-  'managePlaylists'
- ) ;
+export default CurrentUserPlaylistSelector;

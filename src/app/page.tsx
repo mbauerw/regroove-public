@@ -264,7 +264,7 @@ function HomeContent() {
 
       <main className="mx-auto h-full ">
 
-        <div className='h-full flex flex-col pt-20'>
+        <div className='h-full flex flex-col pt-20 overflow-hidden'>
           {/* hero */}
           
           

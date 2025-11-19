@@ -145,7 +145,7 @@ const PlaylistHero: React.FC<PlaylistHeroProps> = ({
           />
         )}
         <div className='flex flex-col justify-between space-y-2'>
-          <h3 className="text-3xl md:text-5xl font-bold text-gray-100">
+          <h3 className="text-3xl sm:text-4xl xl:text-5xl font-bold text-gray-100">
             {playlist.name}
           </h3>
           <p className="text-[10px] md:text-sm text-gray-300">

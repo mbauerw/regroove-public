@@ -17,12 +17,12 @@ const testimonials = [
     name: "Music Lover",
     title: "ReGroove User"
   },
-  // {
-  //   quote: "",
-  //   author: "S",
-  //   name: "Sarah Chen",
-  //   title: "Indie Music Enthusiast"
-  // },
+  {
+    quote: "Got some new music, what more can you ask for",
+    author: "S",
+    name: "Sarah",
+    title: "ReGroove User"
+  },
   // {
   //   quote: "Finally, a music platform that actually understands my taste. The smart playlists are game-changing!",
   //   author: "J",

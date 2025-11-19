@@ -39,11 +39,11 @@ const DenseMenu: React.FC<DenseMenuProps> = ({ title = 'ACCOUNT' }) => {
     },
     {
       question: "How do I know my personal information is Secure?",
-      answer: "ReGroove has been built with industry standard OAuth authentication practices, which companies like Google and Spotify employ to allow users to safely sign up for trusted applications without exposing their personal information. All information associated with your Google or Spotify account remains safely stored on their servers, with applications like ReGroove only gaining access to basic information like name and email, while only being granted privileges you give the OK for."
+      answer: "ReGroove has been built with industry standard OAuth authentication practices, which companies like Google and Spotify employ to allow users to safely sign up for trusted applications without exposing their personal information. All information associated with your Google or Spotify account remains safely stored on their servers, with applications like ReGroove only gaining access to basic information like name and email, and whatever scope of privilege you allow it to have."
     },
     {
       question: "I would rather not connect my Spotify. How can I access my new playlists?",
-      answer: "Just visit the ReGroove user profile in the Spotify App ",
+      answer: "Just visit the ReGroove user profile in the Spotify App.  ",
       link: {
         text: "here",
         url: "https://open.spotify.com/user/31f6f6d7iovpo5mj4y4fxd4lyqjq"
