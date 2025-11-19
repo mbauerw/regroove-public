@@ -6,7 +6,14 @@ import { Redis } from '@upstash/redis'
 // Strict rate limiter for unauthenticated playlist creation (5 per day)
 const playlistCreateRateLimiter = new Ratelimit({
   redis: Redis.fromEnv(),
-  limiter: Ratelimit.slidingWindow(3, '24 h'),
+  limiter: Ratelimit.slidingWindow(2, '24 h'),
+  analytics: true,
+  prefix: 'ratelimit:playlist-create',
+})
+
+const authPlaylistCreateRateLimiter = new Ratelimit({
+  redis: Redis.fromEnv(),
+  limiter: Ratelimit.slidingWindow(5, '24 h'),
   analytics: true,
   prefix: 'ratelimit:playlist-create',
 })
@@ -24,9 +31,7 @@ export async function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname
   const method = request.method
 
-  // Only rate limit specific write operations
-
-  // 1. Playlist creation - strict limit for unauthenticated users
+  
   if (path === '/api/spotify/playlists/create' && method === 'POST') {
     // Check if user is authenticated with NextAuth
     const sessionToken = request.cookies.get('next-auth.session-token') ??
@@ -35,7 +40,7 @@ export async function proxy(request: NextRequest) {
     const isAuthenticated = !!sessionToken
 
     if (!isAuthenticated) {
-      const { success, limit, reset, remaining } = await playlistCreateRateLimiter.limit(ip)
+      const { success, limit, reset, remaining } = await authPlaylistCreateRateLimiter.limit(ip)
 
       if (!success) {
         return NextResponse.json(
@@ -55,6 +60,26 @@ export async function proxy(request: NextRequest) {
           }
         )
       }
+    } else {
+      const { success, limit, reset, remaining } = await playlistCreateRateLimiter.limit(ip)
+
+      return NextResponse.json(
+        {
+          error: 'Daily playlist creation limit reached. Please sign in with Spotify or try again tomorrow.',
+          limit,
+          remaining: 0,
+          resetAt: new Date(reset).toISOString(),
+        },
+        {
+          status: 429,
+          headers: {
+            'X-RateLimit-Limit': limit.toString(),
+            'X-RateLimit-Remaining': '0',
+            'X-RateLimit-Reset': new Date(reset).toISOString(),
+          }
+        }
+      )
+
     }
   }
 
@@ -88,12 +113,12 @@ export async function proxy(request: NextRequest) {
         )
       }
     }
-    }
-
-    // All other routes pass through without rate limiting
-    return NextResponse.next()
   }
 
-  export const config = {
-    matcher: '/api/:path*',
-  }
+  // All other routes pass through without rate limiting
+  return NextResponse.next()
+}
+
+export const config = {
+  matcher: '/api/:path*',
+}
