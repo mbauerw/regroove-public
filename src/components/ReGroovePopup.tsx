@@ -14,7 +14,7 @@ interface ReGroovePopupProps {
   setDisplayPlaylist: (displayPlaylist: SpotifyPlaylist) => void;
   isSpinning?: boolean;
   setIsSpinning?: (state: boolean) => void;
-  handleClearRecommends: () => void;
+  handleClearRecommends?: () => void;
 
 }
 
@@ -48,7 +48,7 @@ const ReGroovePopup: React.FC<ReGroovePopupProps> = ({ setDisplayPlaylist, handl
           className=" absolute left-1/2 -translate-x-1/2 bottom-full mb-3 bg-gray-800 text-white text-sm px-2 py-1 rounded whitespace-nowrap
                 opacity-0 group-hover:opacity-100 transition-opacity duration-100 delay-0 group-hover:delay-[1000ms] pointer-events-none z-100"
         >
-          ReGroove previewed playlist
+          ReGroove this playlist
         </div>
         <button
           onClick={handleRegroove}
@@ -64,7 +64,9 @@ const ReGroovePopup: React.FC<ReGroovePopupProps> = ({ setDisplayPlaylist, handl
         >
           Clear Playlist
         </div>
-        <X onClick={handleClearRecommends} className="w-6 text-gray-200 hover:-translate-y-1 cursor-pointer transition-all duration-600" strokeWidth={3}></X>
+        {handleClearRecommends && 
+          <X onClick={handleClearRecommends} className="w-6 text-gray-200 hover:-translate-y-1 cursor-pointer transition-all duration-600" strokeWidth={3}></X>
+        }
       </div>
     </div>
   );

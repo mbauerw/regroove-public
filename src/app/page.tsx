@@ -31,6 +31,7 @@ import { PayPalScriptProvider } from "@paypal/react-paypal-js";
 import RandomnessDropdown from '@/components/dropzone/RandomnessDropdown';
 import FeedbackModal from '@/components/FeedbackModal';
 import ReGroovePopup from '@/components/ReGroovePopup';
+import VisitRegroove from '@/components/front-page/VisitRegroove';
 
 
 function HomeContent() {
@@ -373,8 +374,11 @@ function HomeContent() {
 
           {/* Recent Playlists */}
           <div>
-            <RecentPlaylists handleChangeTrack={handleChangeTrack}></RecentPlaylists>
+            <RecentPlaylists handleChangeTrack={handleChangeTrack} setDisplayPlaylist={setDisplayPlaylist} handleClearRecommends={handleClearSelected}></RecentPlaylists>
 
+          </div>
+          <div>
+            <VisitRegroove></VisitRegroove>
           </div>
 
 

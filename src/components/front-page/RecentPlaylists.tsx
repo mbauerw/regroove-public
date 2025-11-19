@@ -9,9 +9,12 @@ import { IoMdArrowDropupCircle } from "react-icons/io";
 import { motion, AnimatePresence } from 'framer-motion';
 import PlaylistHero from '../displays/PlaylistHero';
 import PlaylistTable from '../displays/PlaylistTable';
+import ReGroovePopup from '../ReGroovePopup';
 
 interface RecentPlaylistsProps {
   handleChangeTrack: (trackId: string) => void;
+  setDisplayPlaylist: (displayPlaylist: SpotifyPlaylist) => void;
+  handleClearRecommends: () => void;
 }
 
 interface EnrichedPlaylistData {
@@ -19,7 +22,7 @@ interface EnrichedPlaylistData {
   tracks: MultipleTracks;
 }
 
-const RecentPlaylists: React.FC<RecentPlaylistsProps> = ({ handleChangeTrack }) => {
+const RecentPlaylists: React.FC<RecentPlaylistsProps> = ({ handleChangeTrack, setDisplayPlaylist, handleClearRecommends }) => {
   const [currentPage, setCurrentPage] = useState(0);
   const [direction, setDirection] = useState(0);
   const [displayPlaylists, setDisplayPlaylists] = useState<SpotifyPlaylist[]>([]);
@@ -200,7 +203,10 @@ const RecentPlaylists: React.FC<RecentPlaylistsProps> = ({ handleChangeTrack }) 
                     playlist={displayPlaylists[currentPage]}
                     preloadedData={enrichedPlaylists.get(displayPlaylists[currentPage].id)}
                     handleChangeTrack={handleChangeTrack}
-                  />
+                  > 
+                    <ReGroovePopup playlist={displayPlaylists[currentPage]} setDisplayPlaylist={setDisplayPlaylist} />
+
+                  </PlaylistHero>
                 )}
               </div>
             </motion.div>
