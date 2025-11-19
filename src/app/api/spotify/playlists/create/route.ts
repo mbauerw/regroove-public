@@ -49,7 +49,7 @@ export async function POST(request: Request) {
 
     // Sanitize user input BEFORE validation
     const sanitizedName = sanitizeInput(body.name || '');
-    const sanitizedDescription = body.description ? sanitizeInput(body.description) : undefined;
+    const sanitizedDescription = body.description ? sanitizeInput(body.description) : ' ';
 
     // Validate the sanitized playlist name
     try {
@@ -74,7 +74,7 @@ export async function POST(request: Request) {
     const playlistData = {
       ...body,
       name: sanitizedName,
-      description: sanitizedDescription,
+      description: sanitizedDescription ? sanitizedDescription : ' ',
     };
 
     try {
@@ -88,7 +88,7 @@ export async function POST(request: Request) {
         data: {
           userId: userId,
           playlistName: playlist.name,
-          description: playlist.description,
+          description: playlist.description ? playlist.description : ' ',
           isPublic: playlist.public,
           collaborative: playlist.collaborative,
           spotifyPlaylistId: playlist.id,

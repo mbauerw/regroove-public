@@ -32,7 +32,7 @@ import RandomnessDropdown from '@/components/dropzone/RandomnessDropdown';
 import FeedbackModal from '@/components/FeedbackModal';
 import ReGroovePopup from '@/components/ReGroovePopup';
 import VisitRegroove from '@/components/front-page/VisitRegroove';
-
+import DarkThemeModal from '@/components/ChoiceModal';
 
 function HomeContent() {
   const { data: session, status } = useSession();
@@ -293,6 +293,7 @@ function HomeContent() {
             <div className='w-full h-full py-20 px-5 gap-x-5 gap-y-20 md:gap-y-5 grid grid-cols-1 md:grid-cols-[1fr_minmax(350px,3fr)_minmax(300px,1fr)] items-start relative bg-black backdrop-blur-xl'>
 
               <div className='w-full'>
+                {/* <DarkThemeModal></DarkThemeModal> */}
 
               </div>
               <div className='relative flex justify-center items-center'>

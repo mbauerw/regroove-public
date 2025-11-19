@@ -8,6 +8,7 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { Suspense } from 'react';
+import AccessRequest from '@/components/AccessRequest';
 
 const testimonials = [
   {
@@ -190,16 +191,7 @@ function LoginContent() {
 
                   <div className="flex flex-col gap-5">
                     {/* Spotify Sign In */}
-                    <button
-                      onClick={() => signIn('spotify')}
-                      disabled={loading}
-                      className="relative w-full flex items-center justify-center space-x-2 text-base px-4 py-2 h-[42px] rounded-md border border-gray-700 bg-gray-800 hover:bg-gray-750 text-white transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
-                    >
-                      <Image src='/Spotify_Primary_Logo_RGB_Green.png' alt='' height={35} width={35} />
-                      <span className="truncate">
-                        {isRegistering ? 'Sign up with' : 'Connect'} Spotify for full features
-                      </span>
-                    </button>
+                    <AccessRequest></AccessRequest>
 
 
                     {/* Google Sign In */}

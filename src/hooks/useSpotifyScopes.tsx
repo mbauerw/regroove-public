@@ -4,6 +4,7 @@ export const dynamic = 'force-dynamic';
 
 import React, { useState, useCallback, useEffect } from 'react';
 import { useSession, signIn } from 'next-auth/react';
+import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import {
   SpotifyScope,
@@ -54,7 +55,7 @@ export function useSpotifyScopes(): UseScopesReturn {
   }, [grantedScopes]);
 
   const requestScopes = useCallback(async (requiredScopes: SpotifyScope[]) => {
-    // Check if user is signed in
+
     if (status === 'unauthenticated' || !session) {
       console.log('❌ No session found, redirecting to sign in');
       setIsRequesting(true);
@@ -123,11 +124,13 @@ export function withSpotifyScopes<P extends object>(
     const ConnectButton = () => {
       return (
 
-
-        <button
+        <Link
+        href="/login"
+        className="text-gray-300 hover:text-white px-3 py-2 rounded-md text-[9px] xs:text-xs md:text-sm font-medium transition-colors"
+      >
+          <button
           onClick={() => {
             setHasRequestedOnce(true);
-            requestFeature(requiredFeature);
           }}
           disabled={isRequesting}
           className="group relative h-12 bg-green-500 hover:bg-green-600 backdrop-blur-xl outline outline-1 outline-green-500 text-white  py-1 px-1 sm:py-2 sm:px-1 md:px-4 md:py-3 rounded-lg disabled:opacity-50 !overflow-visible"
@@ -140,6 +143,7 @@ export function withSpotifyScopes<P extends object>(
             Connect Spotify to add playlists directly
           </div>
         </button>
+        </Link>
 
 
       )
