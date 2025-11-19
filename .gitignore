@@ -49,4 +49,15 @@ next-env.d.ts
 
 /prisma/private
 
-/public
+
+public/
+app/api/auth/
+scripts/
+
+**/--tests--
+**/spotify-token.ts
+**/testDb.ts
+**/useGetRecommendations.ts
+**/useCreatePlaylist.ts/hooks/useGetRecommendations.ts
+/hooks/useCreatePlaylist.ts
+
