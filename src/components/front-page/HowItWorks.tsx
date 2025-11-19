@@ -114,8 +114,8 @@ const HowItWorks = () => {
           </div>
           <h3 className="text-xl font-semibold text-white mb-2">Connect Spotify</h3>
           <p className="text-gray-300">
-            {`Connect your Spotify Account to have the playlist uploaded directly to your profile. If you'd rather not connect your account, upload the playlist to the public `} <br/>
-            <span><Link href="https://open.spotify.com/user/31f6f6d7iovpo5mj4y4fxd4lyqjq" target="_blank" className="text-cyan-600">ReGroove account </Link></span>{`and access it from there!`}
+            {`Connect your Spotify Account to have the playlist uploaded directly to your profile. If you'd rather not connect your account, your playlist will automatically be uploaded to the public `}
+            <span><Link href="https://open.spotify.com/user/31f6f6d7iovpo5mj4y4fxd4lyqjq" target="_blank" className="text-cyan-600">ReGroove account </Link></span>{`and you can access it from there!`}
           </p>
         </motion.div>
       </div>

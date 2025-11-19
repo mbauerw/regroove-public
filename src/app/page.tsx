@@ -231,7 +231,7 @@ function HomeContent() {
                   duration={1800}
                   delay={300}
                   offset={200}
-                  className="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-md text-sm font-medium transition-colors cursor-pointer"
+                  className="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-md text-[9px] xs:text-xs md:text-sm font-medium transition-colors cursor-pointer"
                 >
                   Get Started
                 </ScrollLink>
@@ -239,7 +239,7 @@ function HomeContent() {
                 <>
                   <Link
                     href="/login"
-                    className="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors"
+                    className="text-gray-300 hover:text-white px-3 py-2 rounded-md text-[9px] xs:text-xs md:text-sm font-medium transition-colors"
                   >
                     Sign In
                   </Link>
@@ -249,7 +249,7 @@ function HomeContent() {
                     duration={1800}
                     delay={300}
                     offset={200}
-                    className="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-md text-sm font-medium transition-colors cursor-pointer"
+                    className="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-md text-[9px] xs:text-xs md:text-sm font-medium transition-colors cursor-pointer"
                   >
                     Get Started
                   </ScrollLink>

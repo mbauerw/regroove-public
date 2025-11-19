@@ -19,7 +19,7 @@ const VisitRegroove = () => {
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
           <Link href="https://open.spotify.com/user/31f6f6d7iovpo5mj4y4fxd4lyqjq" target="_blank" rel="noopener noreferrer">
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-center group text-green-500 transition-colors cursor-pointer leading-relaxed">
+            <h2 className="text-4xl md:text-5xl font-bold text-center group text-green-500 transition-colors cursor-pointer leading-relaxed">
               Visit <span className="group-hover:text-cyan-500 text-cyan-600 transition-colors">ReGroove</span> <br />Spotify Profile
             </h2>
           </Link>
