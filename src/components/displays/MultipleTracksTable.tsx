@@ -112,12 +112,14 @@ const MultipleTracksTable: React.FC<MultipleTracksTableProps> = ({children, trac
   
   return (
     <div className={`${bgTable} rounded-lg shadow-xl mt-6 border overflow-hidden border-gray-700`}>
-      <div className="px-2 sm:px-5 md:px-10 py-6 space-x-5 sm:space-x-10 md:space-x-20 border-b border-gray-700 flex flex-row justify-start items-center">
-        <Image src={displayImage} alt="Recommendations Image" height={120} width={120} />
-        <h3 className="text-2xl sm:text-3xl md:text-5xl font-bold text-gray-100">
-          {title}
-        </h3>
-        <div className='flex justify-end h-full w-full'>
+      <div className="px-4 py-4 grid grid-cols-1 min-[600px]:grid-cols-[minmax(360px,2fr)_minmax(150px,1fr)] justify-between gap-5">
+        <div className='flex flex-row gap-5'>
+          <Image src={displayImage} alt="Recommendations Image" height={120} width={150} />
+          <h3 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-100">
+            {title}
+          </h3>
+        </div>
+        <div className='flex justify-end h-full w-full px-5'>
           {children}
         </div>
         

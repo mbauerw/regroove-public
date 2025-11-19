@@ -149,7 +149,7 @@ const CurrentUserPlaylistSelector: React.FC<CurrentUserPlaylistSelectorProps> = 
 
   if (!currentPlaylists) {
     return (
-      <div className={`${bgTable} scrollbar-hide rounded-lg shadow overflow-visible max-w-[260px] lg:!max-w-[360px] outline outline-2  ${outlineTable}`}>
+      <div className={`${bgTable} scrollbar-hide rounded-lg shadow overflow-visible max-w-full lg:!max-w-[360px] outline outline-2  ${outlineTable}`}>
         <div className={`px-6 py-4 border-b-2 border-cyan-900`}>
           <h3 className={`text-2xl font-bold ${textColor}`}>
             Your Spotify Playlists
@@ -170,7 +170,7 @@ const CurrentUserPlaylistSelector: React.FC<CurrentUserPlaylistSelectorProps> = 
 
   return (
     <div className=''>
-      <div className={`${bgTable} rounded-lg outline outline-2  ${outlineTable}  overflow-hidden max-w-[260px] md: max-w-full z-50`}>
+      <div className={`${bgTable} rounded-lg outline outline-2  ${outlineTable}  overflow-hidden max-w-full z-50`}>
         <div className={`px-6 py-4 `}>
           <h3 className={`text-lg font-bold ${textColor}`}>
             Your Playlists ({currentPlaylists.total} total)
