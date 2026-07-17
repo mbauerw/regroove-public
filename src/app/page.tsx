@@ -281,7 +281,7 @@ function HomeContent() {
               style={{ width: '400px' }}
             >
               <div onClick={handlePlayerClick} className='absolute right-0 z-100 hover:cursor-pointer h-[100px] w-[74%] '></div>
-              <SpotifyPlayer trackId={playerLink} shouldPause={shouldPause} handleChangeTrack={handleChangeTrack} width={400} height={160} className='z-40' />
+              {/* <SpotifyPlayer trackId={playerLink} shouldPause={shouldPause} handleChangeTrack={handleChangeTrack} width={400} height={160} className='z-40' /> */}
             </div>
           
 

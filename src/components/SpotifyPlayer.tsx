@@ -86,7 +86,7 @@ const SpotifyPlayer: React.FC<SpotifyPlayerProps> = ({
       const defaultUri = trackId ? `spotify:track:${trackId.split('?')[0].trim()}` : '';
 
       const options = {
-        uri: defaultUri || 'https://open.spotify.com/track/2bNCdW4rLnCTzgqUXTTDO1',
+        uri: defaultUri || 'https://open.spotify.com/track/5CsQiYEc9glNTs8h7GygyC?si=887141beed754804',
         width: width,
         height: height,
       };

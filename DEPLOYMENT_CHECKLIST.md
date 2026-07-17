@@ -3,7 +3,6 @@
 ## Before First Deploy
 
 ### Security
-- [ x] Rate limiting implemented and tested
 - [ x] Input validation added to all API routes
 - [ x] XSS sanitization in place
 - [ x] NEXTAUTH_SECRET generated (32+ characters)
@@ -30,7 +29,6 @@
 ### Testing
 - [ ] Run production check: `npm run production-check`
 - [ ] Test build locally: `npm run build:prod`
-- [ ] Test rate limiting works
 - [ ] Test authentication flow
 - [ ] Test playlist creation (authenticated & unauthenticated)
 
@@ -59,7 +57,6 @@
    - [ ] Visit your site (HTTPS working)
    - [ ] Test login with Spotify
    - [ ] Test playlist creation
-   - [ ] Check rate limiting (try exceeding limits)
    - [ ] Monitor error logs
 
 ## Post-Deployment
@@ -68,7 +65,6 @@
 - [ ] Configure custom domain (if applicable)
 - [ ] Set up automated backups for database
 - [ ] Document any production issues
-- [ ] Monitor Upstash Redis usage
 
 ## Rollback Plan
 
